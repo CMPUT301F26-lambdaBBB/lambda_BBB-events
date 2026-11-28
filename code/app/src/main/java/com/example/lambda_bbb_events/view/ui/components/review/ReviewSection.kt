@@ -128,7 +128,7 @@ fun ReviewSection(
 
         val shownReviews = if (showAll) reviews else reviews.take(REVIEWS_SHOWN_AT_FIRST)
         for (review in shownReviews) {
-            ReviewCard(
+            ReactableReviewCard(
                 review = review,
                 reviewer = controllers.users.getCachedUser(review.reviewerId),
                 onDelete = if (controllers.reviews.canDelete(review, user)) {
@@ -138,7 +138,11 @@ fun ReviewSection(
                     }
                 } else {
                     null
-                }
+                },
+                user = user,
+                replies = controllers.reviewReplies,
+                reactions = controllers.reviewReactions,
+                nameOf = { controllers.users.getCachedUser(it)?.name }
             )
         }
 

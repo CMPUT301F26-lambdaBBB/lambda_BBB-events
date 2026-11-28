@@ -40,13 +40,15 @@ import java.util.Locale
  * @param reviewer The user who wrote it, or `null` if their account was deleted.
  * @param onDelete Called when the delete button is tapped, or `null` to show no button.
  * @param modifier Customizes the card's layout.
+ * @param footer Shown at the bottom of the card, such as the review's reactions and replies.
  */
 @Composable
 fun ReviewCard(
     review: Review,
     reviewer: User?,
     onDelete: (() -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    footer: @Composable () -> Unit = {}
 ) {
     Card(
         modifier = modifier
@@ -110,6 +112,8 @@ fun ReviewCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
+
+            footer()
         }
     }
 }
