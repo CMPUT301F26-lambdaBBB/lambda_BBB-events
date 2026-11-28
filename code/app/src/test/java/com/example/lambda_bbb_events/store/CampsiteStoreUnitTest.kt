@@ -17,11 +17,11 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/** Verifies how campsite store operations affect its cached listings. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class CampsiteStoreUnitTest {
     private val repo = mockk<CampsiteRepository>()
