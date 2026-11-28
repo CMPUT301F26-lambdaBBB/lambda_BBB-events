@@ -45,9 +45,6 @@ import kotlinx.coroutines.launch
 /*
  * Displays campsite details and provides management actions
  * for owners in managing lotteries.
- *
- * TODO: Make the QR code scannable and navigate to campsite details.
- * TODO: Implement campsite deletion with confirmation.
  */
 
 /**

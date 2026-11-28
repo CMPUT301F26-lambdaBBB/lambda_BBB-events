@@ -31,9 +31,6 @@ import com.example.lambda_bbb_events.view.ui.components.common.CampsiteThumbnail
 
 /*
  * Defines the campsite owner's lottery management screen.
- *
- * TODO: Implement the View Booked Dates and Create Lottery buttons.
- * TODO: Display the campsite's actual image.
  */
 
 /**

@@ -36,9 +36,6 @@ import com.example.lambda_bbb_events.view.ui.components.map.CampsiteMap
 /*
  * Displays campsite information, including ratings, location,
  * tags, description, and reservation availability.
- *
- * TODO: Make the QR code scannable and navigate to campsite details.
- * TODO: Display the campsite location using Google Maps.
  */
 
 /**
