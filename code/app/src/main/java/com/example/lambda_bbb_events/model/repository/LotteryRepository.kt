@@ -21,7 +21,6 @@ import java.util.Date
 
 /*
  * Manages lottery and waitlist data in Firestore.
- * TODO: Remove waitlist entry records when entries are deleted.
  */
 
 

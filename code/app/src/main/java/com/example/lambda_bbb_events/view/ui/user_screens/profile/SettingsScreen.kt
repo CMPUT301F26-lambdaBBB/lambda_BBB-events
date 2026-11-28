@@ -38,7 +38,9 @@ import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 /*
  * Displays more detailed account and app settings.
  *
- * TODO: no test tags for log out or delete dialogs yet
+ * Test tags: each row is "settings_<route>" (for example "settings_log_out"), and the
+ * dialogs are "dialog_log_out" and "dialog_delete_account", with "_confirm" and "_cancel"
+ * added for their buttons.
  */
 
 /**
@@ -60,6 +62,13 @@ private val DESTRUCTIVE_ROUTES = setOf("log_out", "delete_account")
  *
  * @param navController Handles navigation.
  * @param controllers Provides the current user.
+ *
+ * Reference:
+ * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+ * https://claude.com/claude-code
+ * Changed with the help of this AI tool (test tags for rows and dialogs).
+ * Prompts:
+ * - "Can you finish the to do in settings screen"
  */
 @Composable
 fun Settings(
@@ -178,6 +187,7 @@ fun Settings(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 60.dp)
+                                    .testTag("settings_$route")
                                     .clickable {
                                         when (route) {
                                             "delete_account" -> {
@@ -281,7 +291,8 @@ fun Settings(
             confirmText = "Delete",
             dismissState = { showDeleteDialog = false },
             cancelText = "Cancel",
-            modifier = Modifier
+            modifier = Modifier,
+            testTag = "dialog_delete_account"
         )
     }
 
@@ -297,7 +308,8 @@ fun Settings(
             confirmText = "Log Out",
             dismissState = { showLogOutDialog = false },
             cancelText = "Cancel",
-            modifier = Modifier
+            modifier = Modifier,
+            testTag = "dialog_log_out"
         )
     }
 
