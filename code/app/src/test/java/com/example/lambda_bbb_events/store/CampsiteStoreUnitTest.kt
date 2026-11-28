@@ -12,6 +12,7 @@ import io.mockk.just
 import io.mockk.mockk
 import io.mockk.runs
 import io.mockk.slot
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -21,6 +22,7 @@ import org.junit.Before
 import org.junit.Test
 
 /** Verifies how campsite store operations affect its cached listings. */
+@OptIn(ExperimentalCoroutinesApi::class)
 class CampsiteStoreUnitTest {
     private val repo = mockk<CampsiteRepository>()
     private val lotteries = mockk<LotteryRepository>()
