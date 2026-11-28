@@ -109,6 +109,38 @@ service cloud.firestore {
         );
     }
 
+    // One emoji reaction per user and review.
+    match /reviewReactions/{id} {
+
+      allow read, delete: if true;
+
+      allow create, update:
+        if id == request.resource.data.reviewId
+                 + '_'
+                 + request.resource.data.reactorId
+        && request.resource.data.reactionId == id
+        && request.resource.data.emoji in ['👍', '❤️', '😂', '😮', '😢', '👎']
+        && exists(
+          /databases/$(database)/documents/reviews/$(request.resource.data.reviewId)
+        );
+    }
+
+    // Replies to reviews.
+    match /reviewReplies/{id} {
+
+      allow read, delete: if true;
+
+      allow create, update:
+        if request.resource.data.replyId == id
+        && request.resource.data.authorId is string
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 300
+        && exists(
+          /databases/$(database)/documents/reviews/$(request.resource.data.reviewId)
+        );
+    }
+
     // Campsite management.
     match /campsites/{id} {
       allow read, write: if true;
@@ -196,6 +228,16 @@ service cloud.firestore {
       allow read, create, update: if true;
 
       allow delete: if false;
+    }
+
+    // Firebase Cloud Messaging registration tokens.
+    // Prevents unauthorized clients from reading,
+    // modifying, or deleting device registration tokens.
+    //
+    // Trusted backend services using the Firebase Admin SDK
+    // can still access this collection.
+    match /fcmTokens/{deviceId} {
+      allow read, write: if false;
     }
   }
 }
