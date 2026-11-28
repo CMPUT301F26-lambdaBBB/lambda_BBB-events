@@ -22,6 +22,7 @@ enum class ReservationFilter {
  * @property reservationRepository The repository for [Reservation].
  */
 class ReservationController(
+    /** The repository used to load and persist reservations. */
     val reservationRepository: ReservationRepository
 ) {
     /**
@@ -41,6 +42,16 @@ class ReservationController(
      */
     suspend fun cancelReservation(reservation: Reservation) {
         val updated = reservation.copy(status = ReservationStatus.CANCELLED)
+        reservationRepository.updateReservation(updated)
+    }
+
+    /**
+     * Cancels a reservation by updating its status to REJECTED.
+     *
+     * @param reservation The reservation to cancel.
+     */
+    suspend fun rejectReservation(reservation: Reservation) {
+        val updated = reservation.copy(status = ReservationStatus.REJECTED)
         reservationRepository.updateReservation(updated)
     }
 
