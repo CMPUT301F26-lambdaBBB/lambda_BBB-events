@@ -11,25 +11,34 @@ import androidx.navigation.NavController
 import com.example.lambda_bbb_events.controller.AppControllers
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigationBar
-import com.example.lambda_bbb_events.view.ui.components.profile.ToggleButton
+import com.example.lambda_bbb_events.view.ui.components.profile.ChoiceToggle
 /*
-Provides togglable button to switch between dark and light mode throughout the app
+Provides togglable buttons to switch between light mode, dark mode, and Android's setting
  */
 
 /**
- * Displays togglable appearance settings for switching themes.
+ * Displays togglable appearance settings for switching themes: light, dark,
+ * or System, which follows Android's dark mode setting.
  *
  * @param navController Handles navigation.
  * @param controllers Application controllers.
- * @param darkTheme Whether dark mode is enabled.
- * @param onDarkThemeChange Updates the app theme.
+ * @param darkTheme The theme the user picked: `true` for dark, `false` for light,
+ * or `null` to follow Android's setting.
+ * @param onDarkThemeChange Updates the app theme with the picked option.
+ *
+ * Reference:
+ * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+ * https://claude.com/claude-code
+ * Changed with the help of this AI tool (added the System option).
+ * Prompts:
+ * - "And then add a third button to the settings as system settings."
  */
 @Composable
 fun Theme_Toggle(
     navController: NavController,
     controllers: AppControllers,
-    darkTheme: Boolean,
-    onDarkThemeChange: (Boolean) -> Unit
+    darkTheme: Boolean?,
+    onDarkThemeChange: (Boolean?) -> Unit
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -52,14 +61,11 @@ fun Theme_Toggle(
             )
 
             Spacer(modifier = Modifier.height(24.dp))
-            // use button function, default value set to light-mode on
-            ToggleButton(
-                isOn = !darkTheme,
-                onToggle = { isLightMode ->
-                    onDarkThemeChange(!isLightMode)
-                },
-                onText = "Light Mode",
-                offText = "Dark Mode",
+            ChoiceToggle(
+                options = listOf(false to "Light", true to "Dark", null to "System"),
+                selected = darkTheme,
+                onSelect = onDarkThemeChange,
+                optionPadding = 20.dp,
                 modifier = Modifier.testTag("toggle_theme")
             )
         }
