@@ -71,7 +71,7 @@ fun CampsiteWinnerAvailabilityScreen(
     var isConfirming by remember { mutableStateOf(false) }
 
     // Find the days this campsite is already full on.
-    LaunchedEffect(campsiteId, campsite != null) {
+    LaunchedEffect(campsiteId, campsite != null, entry?.numberOfGuests) {
         val maxOccupancy = campsite?.maxOccupancy ?: return@LaunchedEffect
 
         unavailableDates = try {
@@ -80,7 +80,8 @@ fun CampsiteWinnerAvailabilityScreen(
                     campsiteId,
                     ReservationFilter.ALL
                 ),
-                maxOccupancy
+                maxOccupancy,
+                entry?.numberOfGuests ?: 1
             )
         } catch (e: Exception) { // if fails then no unavailable
             emptySet()
