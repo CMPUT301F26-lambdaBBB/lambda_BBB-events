@@ -16,6 +16,8 @@ import com.example.lambda_bbb_events.model.services.PlaceSearch
  * @property waitlistEntries Controller for waitlist operations.
  * @property images Service for image processing.
  * @property reviews Controller for campsite reviews.
+ * @property reviewReplies Controller for the replies under reviews.
+ * @property reviewReactions Controller for the emoji reactions to reviews.
  * @property places Searches for places by name.
  * @property messages Controller for messaging operations.
  * @property notificationPreferences Controller for notification preferences.
@@ -31,6 +33,8 @@ class AppControllers(
     val waitlistEntries: WaitlistEntryController,
     val images: ImageProcessor,
     val reviews: ReviewController,
+    val reviewReplies: ReviewReplyController = ReviewReplyController(),
+    val reviewReactions: ReviewReactionController = ReviewReactionController(),
     val places: PlaceSearch = FallbackPlaceSearch(),
     val notifications: NotificationController,
     val messages: MessageController = MessageController(users),
