@@ -48,14 +48,6 @@ import com.example.lambda_bbb_events.view.ui.components.lottery.formatSingleDate
 import kotlinx.coroutines.launch
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
-/*
- * Defines the campsite owner's screen for one lottery, showing the lottery
- * and the entrants on its waitlist.
- *
- * TODO: Implement Edit Lottery (US 02.04.06, final checkpoint).
- * TODO: Show the winners once winners can be drawn (US 02.05.01).
- */
-
 /**
  * Displays a lottery and the list of entrants who joined its waitlist.
  *
