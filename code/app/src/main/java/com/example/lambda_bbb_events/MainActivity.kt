@@ -32,6 +32,7 @@ import com.example.lambda_bbb_events.controller.NotificationController
 import com.example.lambda_bbb_events.model.local.LocalDatabase
 import com.example.lambda_bbb_events.model.local.SharedPreferencesSessionStore
 import com.example.lambda_bbb_events.model.local.SqliteRecentlyViewedStore
+import com.example.lambda_bbb_events.model.local.SqliteThemePreferenceStore
 import com.example.lambda_bbb_events.model.repository.LotteryRepository
 import com.example.lambda_bbb_events.model.repository.ReservationRepository
 import com.example.lambda_bbb_events.model.repository.ReviewRepository
@@ -80,6 +81,24 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    /**
+     * Builds the repositories and controllers, then shows the app.
+     *
+     * Opens one [LocalDatabase] shared by the recently viewed campsites and the
+     * saved theme. The theme the user picked in the app (light, dark, or System to
+     * follow Android) is loaded from it before the first frame, and saved to it in
+     * the background whenever they change it.
+     *
+     * Reference:
+     * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+     * https://claude.com/claude-code
+     * Changed with the help of this AI tool (saving the theme choice, System option).
+     * Prompts:
+     * - "Okay so one thing I found was that dark mode doesn't stay if you select dark mode within
+     *   the app. it disapears after app resets. Let's save it into the sqlite3 db we already have."
+     * - "Please make sure to also document and cite your changes."
+     * - "And then add a third button to the settings as system settings."
+     */
     @SuppressLint("HardwareIds")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,6 +123,9 @@ class MainActivity : ComponentActivity() {
         val waitlistEntryRepository = WaitlistEntryRepository()
         val reviewRepository = ReviewRepository()
         val imageProcessor = ImageProcessor()
+        val localDatabase = LocalDatabase(applicationContext)
+        val themePreferenceStore = SqliteThemePreferenceStore(localDatabase)
+        val savedDarkTheme = themePreferenceStore.load()
         val userController = UserController(userRepository, deviceId,SharedPreferencesSessionStore(applicationContext))
         val notifications = NotificationController(applicationContext,userController)
         notifications.createNotificationChannel()
@@ -121,9 +143,7 @@ class MainActivity : ComponentActivity() {
             users = userController,
             campsites = CampsiteController(
                 campsiteStore,
-                SqliteRecentlyViewedStore(
-                    LocalDatabase(applicationContext)
-                ),
+                SqliteRecentlyViewedStore(localDatabase),
                 lotteriesForCampsite = lotteryRepository::getLotteriesForCampsite
             ),
             lotteries = LotteryController(lotteryRepository),
@@ -244,10 +264,11 @@ class MainActivity : ComponentActivity() {
 
             // Follow Android's dark mode setting, unless the
             // user picked a theme in the app.
-            // Only their choice is saved, so changing Android's
-            // setting still takes effect.
+            // Only their choice is saved (in the local SQLite
+            // database), so changing Android's setting still
+            // takes effect until they pick one.
             var chosenDarkTheme by rememberSaveable {
-                mutableStateOf<Boolean?>(null)
+                mutableStateOf(savedDarkTheme)
             }
 
             val darkTheme =
@@ -276,9 +297,12 @@ class MainActivity : ComponentActivity() {
             ) {
                 LambdaEventsApp(
                     controllers = controllers,
-                    darkTheme = darkTheme,
-                    onDarkThemeChange = {
-                        chosenDarkTheme = it
+                    darkTheme = chosenDarkTheme,
+                    onDarkThemeChange = { choice ->
+                        chosenDarkTheme = choice
+                        lifecycleScope.launch(Dispatchers.IO) {
+                            themePreferenceStore.save(choice)
+                        }
                     }
                 )
             }
