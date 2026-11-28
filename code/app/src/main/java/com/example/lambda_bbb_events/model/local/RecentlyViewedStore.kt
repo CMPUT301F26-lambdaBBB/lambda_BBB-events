@@ -64,8 +64,22 @@ class InMemoryRecentlyViewedStore : RecentlyViewedStore {
 /**
  * The app's local SQLite database on this device.
  *
+ * Tables:
+ * - [RECENTLY_VIEWED_TABLE]: campsites viewed on this device, used by [SqliteRecentlyViewedStore].
+ * - [SETTINGS_TABLE]: device settings as key-value pairs, such as the theme saved by
+ *   [SqliteThemePreferenceStore]. Added in version 2.
+ *
  * @param context The application context.
  * @param name The database file name, or `null` for a database held in memory.
+ *
+ * Reference:
+ * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+ * https://claude.com/claude-code
+ * Changed with the help of this AI tool (settings table, version 2 upgrade).
+ * Prompts:
+ * - "Okay so one thing I found was that dark mode doesn't stay if you select dark mode within
+ *   the app. it disapears after app resets. Let's save it into the sqlite3 db we already have."
+ * - "Please make sure to also document and cite your changes."
  */
 class LocalDatabase(
     context: Context,
@@ -74,11 +88,15 @@ class LocalDatabase(
 
     companion object {
         const val DATABASE_NAME = "lambda_local.db"
-        const val DATABASE_VERSION = 1
+        const val DATABASE_VERSION = 2
 
         const val RECENTLY_VIEWED_TABLE = "recently_viewed"
         const val COLUMN_CAMPSITE_ID = "campsite_id"
         const val COLUMN_VIEWED_AT = "viewed_at"
+
+        const val SETTINGS_TABLE = "settings"
+        const val COLUMN_KEY = "key"
+        const val COLUMN_VALUE = "value"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -90,11 +108,33 @@ class LocalDatabase(
             )
             """.trimIndent()
         )
+        createSettingsTable(db)
     }
 
+    /**
+     * Adds the settings table to databases made before version 2,
+     * keeping the recently viewed campsites already saved.
+     */
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $RECENTLY_VIEWED_TABLE")
-        onCreate(db)
+        if (oldVersion < 2) {
+            createSettingsTable(db)
+        }
+    }
+
+    /**
+     * Creates the table of device settings, one value per key.
+     *
+     * @param db The database to create the table in.
+     */
+    private fun createSettingsTable(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS $SETTINGS_TABLE (
+                $COLUMN_KEY TEXT PRIMARY KEY NOT NULL,
+                $COLUMN_VALUE TEXT NOT NULL
+            )
+            """.trimIndent()
+        )
     }
 }
 

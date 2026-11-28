@@ -40,6 +40,21 @@ import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
  *
  * TODO: no test tags for log out or delete dialogs yet
  */
+
+/**
+ * Settings routes for account actions that are shown in the error colour,
+ * matching the Logout icon on the profile screen.
+ *
+ * Reference:
+ * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+ * https://claude.com/claude-code
+ * Written with the help of this AI tool.
+ * Prompts:
+ * - "One thing is that in the edit profile screen vs settings screen the logout colour for icon
+ *   is different. we want to make them the same also to set the same colour for delete account."
+ */
+private val DESTRUCTIVE_ROUTES = setOf("log_out", "delete_account")
+
 /**
  * Displays user information and app settings.
  *
@@ -187,7 +202,11 @@ fun Settings(
                                     modifier = Modifier
                                         .size(38.dp)
                                         .background(
-                                            MaterialTheme.colorScheme.primaryContainer,
+                                            if (route in DESTRUCTIVE_ROUTES) {
+                                                MaterialTheme.colorScheme.errorContainer
+                                            } else {
+                                                MaterialTheme.colorScheme.primaryContainer
+                                            },
                                             CircleShape
                                         ),
                                     contentAlignment = Alignment.Center
@@ -196,7 +215,11 @@ fun Settings(
                                         imageVector = icon,
                                         contentDescription = null,
                                         modifier = Modifier.size(20.dp),
-                                        tint = MaterialTheme.colorScheme.primary
+                                        tint = if (route in DESTRUCTIVE_ROUTES) {
+                                            MaterialTheme.colorScheme.error
+                                        } else {
+                                            MaterialTheme.colorScheme.primary
+                                        }
                                     )
                                 }
 

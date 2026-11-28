@@ -92,14 +92,15 @@ import com.example.lambda_bbb_events.view.ui.user_screens.explore.SeeAllCampsite
  * Manages application startup such as loading, signup, or main application screens.
  *
  * @param controllers Shared application controllers.
- * @param darkTheme Whether dark mode is enabled.
- * @param onDarkThemeChange Updates the application's theme.
+ * @param darkTheme The theme the user picked: `true` for dark, `false` for light,
+ * or `null` to follow Android's setting.
+ * @param onDarkThemeChange Updates the application's theme with the picked option.
  */
 @Composable
 fun LambdaEventsApp(
     controllers: AppControllers,
-    darkTheme: Boolean,
-    onDarkThemeChange: (Boolean) -> Unit
+    darkTheme: Boolean?,
+    onDarkThemeChange: (Boolean?) -> Unit
 ) {
     if (!controllers.users.usersFullyLoaded) {
         // Shown while checking whether this device already has an account
@@ -156,14 +157,15 @@ fun LambdaEventsApp(
  * Defines routes for browsing, bookings, and account management.
  *
  * @param controllers Shared application controllers.
- * @param darkTheme Whether dark mode is enabled.
- * @param onDarkThemeChange Updates the application's theme.
+ * @param darkTheme The theme the user picked: `true` for dark, `false` for light,
+ * or `null` to follow Android's setting.
+ * @param onDarkThemeChange Updates the application's theme with the picked option.
  */
 @Composable
 private fun MainApp(
     controllers: AppControllers,
-    darkTheme: Boolean,
-    onDarkThemeChange: (Boolean) -> Unit
+    darkTheme: Boolean?,
+    onDarkThemeChange: (Boolean?) -> Unit
 ) {
     val navController = rememberNavController()
     val currentUser = controllers.users.currentUser
