@@ -59,7 +59,6 @@ fun AdminProfileListCard(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // TODO: replace with user's profile picture when user pfp's is implemented
             if (user.profilePictureImageId.isBlank()) {
                 Surface(
                     shape = CircleShape,
