@@ -300,77 +300,19 @@ fun RegistrationStatusScreen(
             if (entry.status == WaitlistStatus.WON) {
 
                 Button(
-                    onClick = confirmClick@{
-
-                        val selectedCampsiteId =
-                            campsiteId ?: return@confirmClick
-
-                        val selectedFromDate =
-                            fromDate ?: return@confirmClick
-
-                        val selectedEndDate =
-                            endDate ?: return@confirmClick
-
-                        val confirmReservation =
-                            onConfirmReservation
-
-                        if (confirmReservation == null) {
-                            errorMessage =
-                                "Reservation confirmation is not connected yet."
-                            return@confirmClick
-                        }
-
-                        if (isConfirming) return@confirmClick
-
-                        isConfirming = true
-                        errorMessage = null
-
-                        scope.launch {
-                            try {
-
-                                // Save the confirmed reservation.
-                                confirmReservation(
-                                    entryId,
-                                    selectedCampsiteId,
-                                    selectedFromDate,
-                                    selectedEndDate,
-                                    entry.numberOfGuests
-                                )
-
-                                // Navigate directly to Booking Receipt.
-                                navController.navigate("booking_receipt/lottery_$entryId") {
-                                    popUpTo("registrationStatus/{entryId}") {
-                                        inclusive = true
-                                    }
-
-                                    launchSingleTop = true
-                                }
-
-                            } catch (e: CancellationException) {
-                                throw e
-
-                            } catch (e: Exception) {
-                                errorMessage = e.message
-                                    ?: "Failed to confirm reservation."
-
-                            } finally {
-                                isConfirming = false
-                            }
+                    onClick = {
+                        val selectedCampsiteId = campsiteId
+                        if (selectedCampsiteId != null) {
+                            navController.navigate(
+                                "winner_availability/$entryId/$selectedCampsiteId"
+                            )
                         }
                     },
-                    enabled = !isConfirming &&
-                            !isDeclining &&
-                            campsiteId != null &&
-                            fromDate != null &&
-                            endDate != null,
+                    enabled = !isDeclining && campsiteId != null,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = if (isConfirming) {
-                            "Confirming..."
-                        } else {
-                            "Confirm Reservation"
-                        },
+                        text = "Choose Reservation Dates",
                         style = MaterialTheme.typography.labelLarge
                     )
                 }
