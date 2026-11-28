@@ -42,7 +42,7 @@ import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 /*
  * Displays the current user's profile information and account settings.
  *
- * TODO: no test tags for log out dialog yet and log out does not allow re log-in
+ * TODO: no test tags for log out dialog yet
  */
 
 /**
@@ -162,7 +162,7 @@ fun ProfileScreen(
                 }
             )
 
-            // prompts alert dialog when log-out is clicked
+            // prompts alert dialogue when log-out is clicked
             if (showDialog) {
                 ShowAlertDialog(
                     dialogLabel = "Log Out?",
