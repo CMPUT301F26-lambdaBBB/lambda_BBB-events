@@ -76,6 +76,7 @@ import com.example.lambda_bbb_events.view.ui.user_screens.notification.ChatRoute
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.rememberCoroutineScope
 import com.example.lambda_bbb_events.view.ui.owner_screens.LotteryRequestsScreen
+import com.example.lambda_bbb_events.view.ui.user_screens.bookings.CampsiteWinnerAvailabilityScreen
 import kotlinx.coroutines.launch
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.CampsiteSection
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.SeeAllCampsitesScreen
@@ -283,6 +284,12 @@ private fun MainApp(
                         )
                     }
                 )
+            }
+
+            composable("winner_availability/{entryId}/{campsiteId}") { backStackEntry ->
+                val entryId = backStackEntry.arguments?.getString("entryId") ?: ""
+                val campsiteId = backStackEntry.arguments?.getString("campsiteId") ?: ""
+                CampsiteWinnerAvailabilityScreen(navController, controllers, entryId, campsiteId)
             }
 
             composable("booking_receipt/{reservationId}") { backStackEntry ->

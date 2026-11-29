@@ -141,11 +141,18 @@ class ReservationController(
      *
      * @param reservations The reservations of the campsite.
      * @param maxOccupancy The max occupancy of the campsite.
+     * @param newGuests How many more guests need room. A day is unavailable if its booked
+     * guests plus these would go over the max occupancy. The default of 1 gives the days
+     * that are completely full.
      * @return The set of fully booked days.
      *
      * Reference: Claude created this function.
      */
-    fun getFullyBookedDates(reservations: List<Reservation>, maxOccupancy: Int): Set<LocalDate> {
+    fun getFullyBookedDates(
+        reservations: List<Reservation>,
+        maxOccupancy: Int,
+        newGuests: Int = 1
+    ): Set<LocalDate> {
         val guestsPerDay = mutableMapOf<LocalDate, Int>()
 
         for (reservation in reservations) {
@@ -162,7 +169,8 @@ class ReservationController(
             }
         }
 
-        return guestsPerDay.filter { it.value >= maxOccupancy }.keys
+        // guests can't reserve date if their num of guests + current booked guests in that day is over max capacity
+        return guestsPerDay.filter { it.value + newGuests > maxOccupancy }.keys
     }
 
 

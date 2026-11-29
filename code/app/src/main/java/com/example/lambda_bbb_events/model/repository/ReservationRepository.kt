@@ -164,21 +164,12 @@ class ReservationRepository(
                 "Invalid campsite or campsite selection required."
             }
 
-            // Convert the lottery booking dates to LocalDate.
-            val bookingStart = lottery.bookingStart
-                .toInstant()
-                .atZone(ZoneId.systemDefault())
-                .toLocalDate()
+            val bookingStart = LocalDate.parse(fromDate)
+            val bookingEnd = LocalDate.parse(endDate)
 
-            val bookingEnd = lottery.bookingEnd
-                .toInstant()
-                .atZone(ZoneId.systemDefault())
-                .toLocalDate()
-
-            // Validate the requested reservation dates.
             require(
-                LocalDate.parse(fromDate) == bookingStart &&
-                        LocalDate.parse(endDate) == bookingEnd
+                !bookingEnd.isBefore(bookingStart) &&
+                        !bookingStart.isBefore(LocalDate.now())
             ) {
                 "Invalid reservation dates."
             }
