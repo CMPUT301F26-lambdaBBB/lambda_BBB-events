@@ -49,10 +49,11 @@ private val MARKER_SIZE = 28.dp
 
 /**
  * Gets the alignment that keeps a photo's focus point in view when the photo is cropped to
- * fill a space. A focus of (0.5, 0.5) is the centre of the photo.
+ * fill a space. A focus of (0.5, 0.5) is the center of the photo.
  *
  * @param focusX How far across the photo the focus point is, from 0 to 1.
  * @param focusY How far down the photo the focus point is, from 0 to 1.
+ * @return The alignment that keeps the photo's focus point in view.
  */
 fun focusAlignment(focusX: Float, focusY: Float): Alignment {
     // Alignment uses -1 for the left or top edge and 1 for the right or bottom edge

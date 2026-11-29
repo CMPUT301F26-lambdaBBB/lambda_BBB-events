@@ -1,11 +1,15 @@
 package com.example.lambda_bbb_events.model.services
 
 import android.util.Log
-import com.example.lambda_bbb_events.model.notification.Notification
+import com.example.lambda_bbb_events.model.notifications.Notification
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+
+/*
+ * Receives Firebase Cloud Messaging messages and handles token updates.
+ */
 
 /**
  * Receives incoming Firebase Cloud Messaging messages
@@ -20,10 +24,16 @@ class FirebaseNotificationService : FirebaseMessagingService() {
                 extraBufferCapacity = 16
             )
 
+        /** A flow of incoming notifications received by the service. */
         val incomingNotifications =
             _incomingNotifications.asSharedFlow()
     }
 
+    /**
+     * Handles an incoming Firebase Cloud Messaging message.
+     *
+     * @param message The message received from Firebase.
+     */
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
 
@@ -45,6 +55,11 @@ class FirebaseNotificationService : FirebaseMessagingService() {
         Log.d("FCM", "Notification received")
     }
 
+    /**
+     * Saves the new Firebase Cloud Messaging registration token.
+     *
+     * @param token The updated FCM registration token.
+     */
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         val deviceId = android.provider.Settings.Secure.getString(

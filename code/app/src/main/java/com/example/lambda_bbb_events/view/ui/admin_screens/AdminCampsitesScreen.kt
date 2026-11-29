@@ -36,6 +36,10 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.common.SearchBar
 import com.example.lambda_bbb_events.view.ui.components.filter.HomeCampsiteFilter
 
+/*
+ * Displays and filters campsite listings in the admin screen.
+ */
+
 /**
  * Displays all user campsites created in the app. Can search with search bar.
  *

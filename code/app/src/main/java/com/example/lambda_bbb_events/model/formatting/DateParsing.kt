@@ -3,6 +3,10 @@ package com.example.lambda_bbb_events.model.formatting
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
+/*
+ * Provides date parsing text into LocalDate values.
+ */
+
 /**
  * Reads a date written as "yyyy-MM-dd", such as "2026-07-01".
  *
@@ -10,9 +14,9 @@ import java.time.format.DateTimeParseException
  * @return The date, or `null` if the text is not a valid date.
  */
 fun parseDateOrNull(text: String): LocalDate? {
-    try {
-        return LocalDate.parse(text)
+    return try {
+        LocalDate.parse(text)
     } catch (e: DateTimeParseException) {
-        return null
+        null
     }
 }

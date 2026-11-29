@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.controller.NotificationController
-import com.example.lambda_bbb_events.model.notification.NotificationHistory
+import com.example.lambda_bbb_events.model.notifications.NotificationHistory
 import java.text.DateFormat
 import java.util.Date
 

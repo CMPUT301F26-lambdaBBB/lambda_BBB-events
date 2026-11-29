@@ -14,7 +14,7 @@ import java.util.Calendar
  * @param context The context used to display the date picker dialog.
  * @param onDateSelected A lambda function that is called when a date is selected.
  */
-fun PopUpShowDatePicker(context: Context, onDateSelected: (String) -> Unit) {
+fun popUpShowDatePicker(context: Context, onDateSelected: (String) -> Unit) {
     val calendar = Calendar.getInstance()
     DatePickerDialog(
         context,

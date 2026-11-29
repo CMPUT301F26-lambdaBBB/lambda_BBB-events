@@ -7,13 +7,17 @@ import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 
+/*
+ * Manages a user's notification preferences in Firestore.
+ */
+
 /**
  * Manages notification preferences associated with a user.
  *
  * Supports temporary muting, indefinite muting,
  * and enabling notifications from specific contacts.
  *
- * @param userId Device ID of the current user.
+ * @param userId Unique ID of the current user.
  * @param db Firestore database instance.
  */
 class NotificationPreferenceRepository(

@@ -28,6 +28,8 @@ class WrongAdminPasswordException : Exception("The admin password was not accept
 
 /**
  * Handles the data in the Firestore database for the [User] class.
+ *
+ * @param db The Firestore database instance
  */
 class UserRepository(
     db: FirebaseFirestore = Firebase.firestore
@@ -40,12 +42,19 @@ class UserRepository(
     val users: List<User>
         get() = cached
 
+    /**
+     * Gets the device ID of a user.
+     *
+     * @param item The user.
+     * @return The user's device ID.
+     */
     override fun idOf(item: User) = item.deviceId
 
     /**
      * Converts a Firestore document into the appropriate User subtype
      * based on its role field.
      *
+     * @param document The Firestore document to be converted
      * @return The deserialized User, or null if the role is unknown.
      */
     override fun fromDocument(document: DocumentSnapshot): User? =
@@ -56,6 +65,11 @@ class UserRepository(
             else -> null
         }
 
+    /**
+     * Logs an error that occurs while listening for Firestore updates.
+     *
+     * @param error The Firestore error.
+     */
     override fun onListenError(error: FirebaseFirestoreException) {
         Log.e("UserRepository", "listener error", error)
     }

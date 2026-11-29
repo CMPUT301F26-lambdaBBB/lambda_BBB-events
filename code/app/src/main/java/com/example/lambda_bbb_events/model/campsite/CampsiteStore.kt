@@ -11,7 +11,19 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
-/** Maintains the observable campsite cache and coordinates persistence with the repositories. */
+/*
+ * Maintains the observable campsite cache and coordinates persistence with the repositories.
+ */
+
+/**
+ * Maintains the observable campsite cache and coordinates persistence with the repositories.
+ *
+ * @property campsiteRepo Repository for campsite data.
+ * @property scope Coroutine scope used for background operations.
+ * @property lotteryRepository Repository for lottery data.
+ *
+ * Reference: Merge conflict with main resolved with help from Claude (Anthropic), 2026-11-29.
+ */
 class CampsiteStore(
     val campsiteRepo: CampsiteRepository = CampsiteRepository(),
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
@@ -45,7 +57,28 @@ class CampsiteStore(
         }
     }
 
-    /** Adds a campsite to the cache and schedules its creation in the repository. */
+    /**
+     * Adds a campsite to the cache and schedules its creation in the repository.
+     *
+     * @param campsiteId The ID of the campsite.
+     * @param ownerId The device ID of the owner.
+     * @param campsiteName The campsite's name.
+     * @param description The campsite description.
+     * @param address The campsite address.
+     * @param latitude The campsite's latitude.
+     * @param longitude The campsite's longitude.
+     * @param maxOccupancy The maximum number of guests.
+     * @param rulesPolicies The campsite's rules and policies.
+     * @param amenities The campsite's amenities.
+     * @param tags The campsite's tags.
+     * @param imageIds The campsite's images.
+     * @param rating The campsite's average rating.
+     * @param ratingCount The number of ratings.
+     * @param availability The campsite's availability schedule.
+     * @param active Whether the campsite is active.
+     * @param returnMessage Holds an error message if creation fails.
+     * @return `true` if the campsite is added successfully, `false` if otherwise.
+     */
     fun addCampsite(
         campsiteId: String = "",
         ownerId: String = "", // CampsiteOwner deviceId
@@ -96,7 +129,13 @@ class CampsiteStore(
         return true
     }
 
-    /** Deletes the campsite and its lotteries before removing it from the cache. */
+    /**
+     * Deletes the campsite and its lotteries before removing it from the cache.
+     *
+     * @param campsiteId The ID of the campsite to delete.
+     * @param returnMessage Holds an error message if deletion fails.
+     * @return `true` if the campsite is deleted successfully, `false` otherwise.
+     */
     suspend fun removeCampsite(
         campsiteId: String,
         returnMessage: MutableState<String>
@@ -129,7 +168,14 @@ class CampsiteStore(
         }
     }
 
-    /** Replaces the cached listing and schedules its persistence. */
+    /**
+     * Replaces the cached listing and schedules its persistence.
+     *
+     * @param campsiteID The ID of the campsite to update.
+     * @param campsite The updated campsite.
+     * @param returnMessage Holds a status or error message.
+     * @return `true` if the update is successful, `false` if otherwise.
+     */
     fun updateCampsite(campsiteID: String, campsite: Campsite, returnMessage: MutableState<String>): Boolean {
         try {
             campsites.remove(campsiteID)

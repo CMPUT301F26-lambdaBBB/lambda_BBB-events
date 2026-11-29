@@ -23,7 +23,11 @@ data class ReviewReply(
     val text: String = "",
     val repliedAt: Date = Date()
 ) {
-    /** Whether the reply has its IDs, and text that is not blank or too long. */
+    /**
+     * Whether the reply has its IDs, and text that is not blank or too long.
+     *
+     * @return 'true' if the reply is valid, and 'false' if otherwise.
+     */
     @Exclude
     fun isValid(): Boolean {
         return replyId.isNotBlank() && reviewId.isNotBlank() && authorId.isNotBlank() &&

@@ -47,6 +47,9 @@ import com.example.lambda_bbb_events.view.ui.components.common.SearchBar
 import com.example.lambda_bbb_events.view.ui.components.common.StoredImage
 import com.example.lambda_bbb_events.view.ui.components.profile.ShowAlertDialog
 import kotlinx.coroutines.launch
+/*
+ * Displays and manages campsite and user images for administrator moderation.
+ */
 
 /**
  * The image data for an image in the gallery.
@@ -54,6 +57,8 @@ import kotlinx.coroutines.launch
  * @property imageId The ID of the image.
  * @property label The label under the image.
  * @property isUserPicture `true` if profile picture, `false` if campsite photo.
+ * @property campsiteId The ID of the campsite containing the image.
+ * @property userId The ID of the user associated with the profile picture.
  * @property focusX Offset of the image in the X direction (left/right).
  * @property focusY Offset of the image in the Y direction (up/down).
  */
@@ -67,7 +72,12 @@ private data class GalleryImage(
     val focusY: Float = 0.5f
 )
 
-/** Displays campsite images for administrator review and moderation. */
+/**
+ * Displays campsite images for administrator review and moderation.
+ *
+ * @param navController Handles screen navigation.
+ * @param controllers Manages the app controllers.
+ */
 @Composable
 fun AdminImagesScreen(
     navController: NavController,

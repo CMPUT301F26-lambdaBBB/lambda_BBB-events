@@ -35,7 +35,7 @@ class CampsitePhotoController(
      *
      * @param campsiteId The ID of the campsite.
      * @param uploaderId The ID of the user adding the photo.
-     * @param photo The photo.
+     * @param photo The photo to be added.
      * @throws IllegalStateException if the campsite already has [MAX_PHOTOS] photos.
      * @throws Exception if the photo could not be uploaded or saved.
      */
@@ -64,6 +64,8 @@ class CampsitePhotoController(
      * Removes a photo from a campsite, then deletes it. If deleting it fails, it is still
      * removed from the campsite.
      *
+     * @param campsiteId The ID of the campsite.
+     * @param imageId The ID of the photo to be removed.
      * @throws Exception if the change could not be saved, in which case the photo is kept.
      */
     suspend fun removePhoto(campsiteId: String, imageId: String) {
@@ -74,6 +76,8 @@ class CampsitePhotoController(
     /**
      * Moves a photo to the front, making it the thumbnail. The others keep their order.
      *
+     * @param campsiteId The ID of the campsite.
+     * @param imageId The ID of the photo to be removed.
      * @throws Exception if the change could not be saved.
      */
     suspend fun makeThumbnail(campsiteId: String, imageId: String) {
@@ -83,6 +87,10 @@ class CampsitePhotoController(
     /**
      * Changes the part of a photo that stays in view when it is cropped.
      *
+     * @param campsiteId The ID of the campsite.
+     * @param imageId The ID of the photo.
+     * @param focusX The horizontal focus position.
+     * @param focusY The vertical focus position.
      * @throws Exception if the change could not be saved.
      */
     suspend fun changeFocus(campsiteId: String, imageId: String, focusX: Float, focusY: Float) {

@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.controller.NotificationController
 import com.example.lambda_bbb_events.controller.NotificationPreferenceController
 import com.example.lambda_bbb_events.model.message.NotificationPreference
-import com.example.lambda_bbb_events.model.notification.NotificationCategory
-import com.example.lambda_bbb_events.model.notification.NotificationMode
+import com.example.lambda_bbb_events.model.notifications.NotificationCategory
+import com.example.lambda_bbb_events.model.notifications.NotificationMode
 import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 import com.example.lambda_bbb_events.view.ui.components.notification.MuteOption
 import com.example.lambda_bbb_events.view.ui.components.notification.NotificationMuteDialog

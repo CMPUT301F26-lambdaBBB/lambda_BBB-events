@@ -1,7 +1,7 @@
 package com.example.lambda_bbb_events.model.repository
 
-import com.example.lambda_bbb_events.model.Conversation
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Conversation
+import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.LotteryStatus
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
@@ -17,6 +17,10 @@ import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.tasks.await
 import java.util.Date
 
+/*
+ * Handles storing, retrieving, and deleting messages within a conversation.
+ */
+
 /**
  * Handles message data stored within a conversation
  * in the Firestore database.
@@ -24,7 +28,7 @@ import java.util.Date
  * Synchronizes messages with Firestore and maintains
  * a local cache of conversation messages.
  *
- * @param conversationId Unique identifier of the conversation.
+ * @property conversationId Unique identifier of the conversation.
  * @param db Firestore database instance.
  */
 class MessageRepository(
@@ -85,7 +89,7 @@ class MessageRepository(
      * Changed with the help of this AI tool.
      * Prompts:
      * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
+     *   Also, please fix the way the admins work since it seems all admins share an account. One
      *   more thing is to fix the notification page so that the spacing looks right."
      * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
      *   chats per admin".
@@ -161,15 +165,6 @@ class MessageRepository(
      * @param requesterId Device ID of the person deleting it.
      * @param isAdmin Whether that person is an administrator.
      * @throws IllegalStateException If the message does not exist or the person may not delete it.
-     *
-     * Reference:
-     * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
-     * https://claude.com/claude-code
-     * Written with the help of this AI tool.
-     * Prompts:
-     * - "Also please clean up a database and offer a way for users to delete messages with a
-     *   message deleted plus. Show also that messages are active."
-     * - "So to clarify I want to allow users and admins to remove messages."
      */
     suspend fun deleteMessage(
         messageId: String,
@@ -227,19 +222,18 @@ class MessageRepository(
      *
      * @param entrantId Device ID of the entrant.
      * @param ownerId Device ID of the campsite owner.
-     * @return True if the entrant remains eligible for owner messaging.
-     *
-     * Reference:
-     * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
-     * https://claude.com/claude-code
-     * Written with the help of this AI tool.
-     * Prompts:
-     * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
-     *   more thing is to fix the notification page so that the spacing looks right."
-     * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
-     *   chats per admin".
+     * @return True if the entrant remains eligible for owner messaging
      */
+//    Reference:
+//    Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+//    https://claude.com/claude-code
+//    Written with the help of this AI tool.
+//    Prompts:
+//    - "Now on the notification page as well. Please also remove the profile duplication bug.
+//       Also, please fix the way the admins work since it seems all admins share an account. One
+//       more thing is to fix the notification page so that the spacing looks right."
+//    - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
+//       chats per admin".
     suspend fun hasEligibleOwnerAccess(
         entrantId: String,
         ownerId: String

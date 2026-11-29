@@ -88,16 +88,17 @@ class MainActivity : ComponentActivity() {
      * follow Android) is loaded from it before the first frame, and saved to it in
      * the background whenever they change it.
      *
-     * Reference:
-     * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
-     * https://claude.com/claude-code
-     * Changed with the help of this AI tool (saving the theme choice, System option).
-     * Prompts:
-     * - "Okay so one thing I found was that dark mode doesn't stay if you select dark mode within
-     *   the app. it disapears after app resets. Let's save it into the sqlite3 db we already have."
-     * - "Please make sure to also document and cite your changes."
-     * - "And then add a third button to the settings as system settings."
+     * @param savedInstanceState Previously saved activity state.
      */
+//     Reference:
+//     Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+//     https://claude.com/claude-code
+//     Changed with the help of this AI tool (saving the theme choice, System option).
+//     Prompts:
+//     - "Okay so one thing I found was that dark mode doesn't stay if you select dark mode within
+//        the app. it disappears after app resets. Let's save it into the sqlite3 db we already have."
+//     - "Please make sure to also document and cite your changes."
+//     - "And then add a third button to the settings as system settings."
     @SuppressLint("HardwareIds")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -327,6 +328,5 @@ class MainActivity : ComponentActivity() {
                 startupNotifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
-
     }
 }

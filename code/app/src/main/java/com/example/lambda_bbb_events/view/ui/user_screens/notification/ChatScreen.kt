@@ -12,7 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.controller.MessageController
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.view.ui.components.profile.ShowAlertDialog
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle

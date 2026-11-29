@@ -8,7 +8,7 @@ import android.content.Context
 import androidx.core.app.NotificationManagerCompat
 
 /*
- * creates notification channel so controller can build upon it
+ * Creates notification channels and posts notifications through the Android push notifications.
  */
 
 /**
@@ -57,7 +57,6 @@ class NotificationRepository(
      * @param notification The built notification from controller.
      */
     // suppress warning in repository as checks happen in controller
-    /** Posts [notification] using [id] after the caller has checked notification permissions. */
     @SuppressLint("MissingPermission")
     fun showNotification(id: Int, notification: Notification) {
         NotificationManagerCompat.from(context).notify(id, notification)

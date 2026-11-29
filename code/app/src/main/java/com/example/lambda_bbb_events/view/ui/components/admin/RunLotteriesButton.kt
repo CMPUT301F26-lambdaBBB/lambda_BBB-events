@@ -27,6 +27,10 @@ import androidx.compose.ui.unit.sp
 import com.example.lambda_bbb_events.controller.AdminLotteryController
 import kotlinx.coroutines.launch
 
+/*
+ * Allows administrators to manually run all lotteries after confirmation.
+ */
+
 /** Logcat tag for run-lotteries failures. */
 private const val LOG_TAG = "RunLotteries"
 
@@ -86,7 +90,7 @@ fun RunLotteriesButton(
  * Asks the admin to confirm running every lottery now.
  *
  * @param onConfirm Called when the admin confirms.
- * @param onDismiss Called when the dialog is cancelled.
+ * @param onDismiss Called when the dialog is canceled.
  */
 @Composable
 private fun RunLotteriesConfirmDialog(

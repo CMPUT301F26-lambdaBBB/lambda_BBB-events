@@ -15,6 +15,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.campsite.Campsite
 
+/*
+ * Defines a vertically arranged section of campsite cards with a title and a "See All" action
+ * that allows the user to see all cards in selection.
+ */
+
 /**
  * Displays a section of vertically arranged campsite cards.
  *

@@ -10,6 +10,10 @@ import androidx.core.graphics.scale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/*
+ * Decodes photos selected by the user into bitmaps.
+ */
+
 /**
  * Reads a photo the user picked into a bitmap. Reading a large photo is slow, so it is done
  * off the main thread to keep the screen responsive.

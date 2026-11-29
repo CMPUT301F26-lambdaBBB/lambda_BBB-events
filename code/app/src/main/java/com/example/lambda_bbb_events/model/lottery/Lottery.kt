@@ -14,7 +14,7 @@ enum class LotteryStatus {
     OPEN,      // accepting entries
     CLOSED,    // not accepting entries
     DRAWN,     // lottery winners have been picked
-    CANCELLED  // owner cancelled the lottery
+    CANCELLED  // owner canceled the lottery
 }
 
 /**
@@ -24,7 +24,7 @@ enum class LotteryStatus {
  * @property campsiteIds IDs of the campsites included in this lottery. Must not be empty.
  * @property ownerIds The IDs of the campsite owners listed in the lottery.
  * @property pendingOwnerIds Owners who were invited to the multiple campsite lottery but
- * haven't accepted yet. The lottery registration is can open when this is empty.
+ * hasn't been accepted yet. The lottery registration is can open when this is empty.
  * @property registrationStart The date when entrants can start joining the waitlist.
  * @property registrationEnd The date when the waitlist stops accepting entrants.
  * @property bookingStart The date when winners can start booking.

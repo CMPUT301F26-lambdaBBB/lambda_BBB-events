@@ -22,6 +22,8 @@ import kotlin.math.roundToInt
  * Campsites store their average rating and number of reviews, so every change to a review also
  * updates its campsite. Both are written in one transaction, so they always agree, even when
  * several users review a campsite at the same time.
+ *
+ * @param db The Firestore database instance.
  */
 class ReviewRepository(
     db: FirebaseFirestore = Firebase.firestore
@@ -31,11 +33,28 @@ class ReviewRepository(
         startListening()
     }
 
+    /**
+     * Gets the ID of a review.
+     *
+     * @param item The review.
+     * @return The review ID.
+     */
     override fun idOf(item: Review) = item.reviewId
 
+    /**
+     * Converts a Firestore document into a review.
+     *
+     * @param document The Firestore document to convert.
+     * @return The review, or null if conversion fails or if the review is invalid.
+     */
     override fun fromDocument(document: DocumentSnapshot): Review? =
         document.toObject(Review::class.java)?.takeIf { it.isValid() }
 
+    /**
+     * Logs an error that occurs while listening for Firestore updates.
+     *
+     * @param error The Firestore error.
+     */
     override fun onListenError(error: FirebaseFirestoreException) {
         Log.e("ReviewRepository", "listener error", error)
     }

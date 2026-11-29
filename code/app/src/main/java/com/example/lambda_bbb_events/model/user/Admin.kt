@@ -1,7 +1,5 @@
 package com.example.lambda_bbb_events.model.user
 
-//import com.example.lambda_bbb_events.model.Image //maybe used later
-
 /*
  * Defines admin within the user model.
  */
@@ -9,12 +7,12 @@ package com.example.lambda_bbb_events.model.user
 /**
  * Admins are users who can review logs and remove users, campsites, and images.
  *
- * @property deviceId The unique ID of the user's device.
- * @property name The user's real name, may be visible to other users.
- * @property email The user's email address, not visible to others.
- * @property phone The user's phone number, not visible to others.
- * @property profilePictureImageId The user's profile picture imageId.
- * @property notificationsEnabled Whether the user wants to receive notifications.
+ * @param deviceId The unique ID of the user's device.
+ * @param name The user's real name, may be visible to other users.
+ * @param email The user's email address, not visible to others.
+ * @param phone The user's phone number, not visible to others.
+ * @param profilePictureImageId The user's profile picture image ID.
+ * @param notificationsEnabled Whether the user wants to receive notifications.
  */
 class Admin(
     deviceId: String = "",

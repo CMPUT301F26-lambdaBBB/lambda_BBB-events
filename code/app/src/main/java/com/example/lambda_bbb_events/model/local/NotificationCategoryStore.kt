@@ -1,12 +1,14 @@
 package com.example.lambda_bbb_events.model.local
 
 import android.content.Context
-import com.example.lambda_bbb_events.model.notification.NotificationCategory
-import com.example.lambda_bbb_events.model.notification.NotificationMode
+import com.example.lambda_bbb_events.model.notifications.NotificationCategory
+import com.example.lambda_bbb_events.model.notifications.NotificationMode
 import java.util.concurrent.TimeUnit
 
 /**
  * Stores notification category preferences for each user.
+ *
+ * @param context The Android context for accessing preferences.
  */
 class NotificationCategoryStore(context: Context) {
 
@@ -24,6 +26,10 @@ class NotificationCategoryStore(context: Context) {
 
     /**
      * Retrieves the notification mode for a category.
+     *
+     * @param userId The ID of the user.
+     * @param category The notification category.
+     * @return The saved notification mode, or the default mode if none is saved.
      */
     fun getMode(
         userId: String,
@@ -49,6 +55,10 @@ class NotificationCategoryStore(context: Context) {
 
     /**
      * Updates a notification category preference.
+     *
+     * @param userId The ID of the user.
+     * @param category The notification category.
+     * @param mode The notification mode to save.
      */
     fun setMode(
         userId: String,
@@ -68,6 +78,9 @@ class NotificationCategoryStore(context: Context) {
 
     /**
      * Records a notification for a weekly summary.
+     *
+     * @param userId The ID of the user.
+     * @param category The notification category.
      */
     fun addPending(
         userId: String,
@@ -95,6 +108,10 @@ class NotificationCategoryStore(context: Context) {
 
     /**
      * Returns the pending count if a weekly summary is due.
+     *
+     * @param userId The ID of the user.
+     * @param category The notification category.
+     * @return The pending count if a weekly summary is due, or 0 if otherwise.
      */
     fun getDueCount(
         userId: String,
@@ -126,6 +143,9 @@ class NotificationCategoryStore(context: Context) {
 
     /**
      * Clears pending notifications after displaying a summary.
+     *
+     * @param userId The ID of the user.
+     * @param category The notification category.
      */
     fun clearPending(
         userId: String,

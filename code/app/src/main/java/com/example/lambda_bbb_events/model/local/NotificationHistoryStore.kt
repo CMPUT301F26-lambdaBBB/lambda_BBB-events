@@ -1,15 +1,21 @@
 package com.example.lambda_bbb_events.model.local
 
 import android.content.Context
-import com.example.lambda_bbb_events.model.notification.NotificationHistory
+import com.example.lambda_bbb_events.model.notifications.NotificationHistory
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.callbackFlow
 import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
+/*
+ * Stores notification history locally for each user.
+ */
+
 /**
  * Stores notification history locally for each user.
+ *
+ * @param context The Android context used to access shared preferences.
  */
 class NotificationHistoryStore(context: Context) {
 
@@ -20,6 +26,9 @@ class NotificationHistoryStore(context: Context) {
 
     /**
      * Retrieves saved notifications for a user.
+     *
+     * @param userId The ID of the user.
+     * @return The user's saved notification history.
      */
     fun getHistory(userId: String): List<NotificationHistory> {
 
@@ -43,6 +52,9 @@ class NotificationHistoryStore(context: Context) {
 
     /**
      * Saves a new notification.
+     *
+     * @param userId The ID of the user.
+     * @param notification The notification to save.
      */
     fun add(
         userId: String,
@@ -74,6 +86,9 @@ class NotificationHistoryStore(context: Context) {
 
     /**
      * Observes changes to notification history.
+     *
+     * @param userId The ID of the user.
+     * @return a flow that emits user's notification history whenever it changes.
      */
     fun observeHistory(userId: String) = callbackFlow {
 
@@ -101,6 +116,8 @@ class NotificationHistoryStore(context: Context) {
 
     /**
      * Clears the notification history for a user.
+     *
+     * @param userId The ID of the user.
      */
     fun clear(userId: String) {
 
