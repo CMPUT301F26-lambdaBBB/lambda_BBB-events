@@ -12,14 +12,14 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.lambda_bbb_events.MainActivity
 import com.example.lambda_bbb_events.R
-import com.example.lambda_bbb_events.model.notification.Notification
+import com.example.lambda_bbb_events.model.notifications.Notification
 import com.example.lambda_bbb_events.model.repository.NotificationRepository
 import com.example.lambda_bbb_events.model.local.NotificationHistoryStore
-import com.example.lambda_bbb_events.model.notification.NotificationHistory
+import com.example.lambda_bbb_events.model.notifications.NotificationHistory
 import java.util.UUID
 import com.example.lambda_bbb_events.model.local.NotificationCategoryStore
-import com.example.lambda_bbb_events.model.notification.NotificationCategory
-import com.example.lambda_bbb_events.model.notification.NotificationMode
+import com.example.lambda_bbb_events.model.notifications.NotificationCategory
+import com.example.lambda_bbb_events.model.notifications.NotificationMode
 
 /**
  * Builds notification and delivery as wel as preferences and history

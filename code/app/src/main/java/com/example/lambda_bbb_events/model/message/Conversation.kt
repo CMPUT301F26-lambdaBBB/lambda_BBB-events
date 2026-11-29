@@ -22,7 +22,7 @@ import com.google.firebase.Timestamp
  * Represents a private conversation between a camper and one other person: a campsite
  * owner or a specific administrator.
  *
- * There is one conversation per pair of people, no matter how many of the owner's
+ * There is one conversation per a pair of people, no matter how many of the owner's
  * campsites the camper is enrolled in, so each contact appears once. Each conversation
  * contains multiple messages stored in a Firestore subcollection.
  *
@@ -65,6 +65,7 @@ class Conversation(
      * Whether [personId] is one of the two people in this conversation.
      *
      * @param personId Device ID to check.
+     * @return `true` if the person is a participant, `false` if otherwise.
      */
     fun hasParticipant(personId: String): Boolean {
         return personId.isNotBlank() &&
@@ -74,6 +75,8 @@ class Conversation(
     /**
      * Whether this conversation uses the one-per-pair ID scheme. Conversations from before
      * it were kept per campsite and shared by all administrators, and are no longer shown.
+     *
+     * @return `true` if the conversation uses the current ID, `false` if otherwise.
      */
     fun hasCurrentId(): Boolean {
         val expectedId = when (type) {
@@ -91,6 +94,7 @@ class Conversation(
          *
          * @param userId Device ID of the camper.
          * @param ownerId Device ID of the campsite owner.
+         * @return The generated owner conversation ID.
          */
         fun ownerConversationId(userId: String, ownerId: String): String =
             "owner_${userId}_${ownerId}"
@@ -100,6 +104,7 @@ class Conversation(
          *
          * @param userId Device ID of the camper.
          * @param adminId Device ID of the administrator.
+         * @return The generated administrator conversation ID.
          */
         fun adminConversationId(userId: String, adminId: String): String =
             "admin_${userId}_${adminId}"

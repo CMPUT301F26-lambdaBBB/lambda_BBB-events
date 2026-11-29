@@ -68,7 +68,7 @@ enum class ImageFraming {
 
     /**
      * Shows exactly what the campsite's thumbnail shows, the same shape cropped around the
-     * same focus point, with a blurred copy filling the space around it.
+     * same focus point, with a blurred copy filling the surrounding space.
      */
     THUMBNAIL
 }
@@ -79,6 +79,8 @@ private val sharedImageProcessor = ImageProcessor()
 /**
  * Loads a stored image no wider or taller than [maxSize] pixels, such as for editing it.
  *
+ * @param imageId The ID of the image to load.
+ * @param maxSize The maximum width and height of the image in pixels.
  * @return The image, or `null` if it could not be loaded.
  */
 suspend fun loadStoredImage(imageId: String, maxSize: Int): Bitmap? {
@@ -91,7 +93,7 @@ suspend fun loadStoredImage(imageId: String, maxSize: Int): Bitmap? {
  * The image is decoded at the size it is drawn at, and a themed loading indicator or
  * error icon fills the same space until it is ready. [modifier] should give a bounded size.
  *
- * By default the image is cropped to fill the space, keeping its focus point in view. See
+ * By default, the image is cropped to fill the space, keeping its focus point in view. See
  * [ImageFraming] for the other ways it can fit.
  *
  * @param imageId The ID of the image to display.
@@ -382,7 +384,7 @@ private fun CarouselButton(
 
 /**
  * Displays a user's profile picture as a circle, or a default icon if they have none. The
- * picture fills the circle, cropped around its centre.
+ * picture fills the circle, cropped around its center.
  *
  * @param imageId The ID of the user's profile picture, blank if they have none.
  * @param size The diameter of the picture.

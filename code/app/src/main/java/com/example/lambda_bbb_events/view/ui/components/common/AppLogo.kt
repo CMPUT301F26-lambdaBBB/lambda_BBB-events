@@ -10,6 +10,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.R
 
+/*
+ * Displays the Lambda Camping app logo.
+ */
+
 /**
  * Displays the Lambda Camping logo: a tent shaped like the letter lambda under a night sky.
  *

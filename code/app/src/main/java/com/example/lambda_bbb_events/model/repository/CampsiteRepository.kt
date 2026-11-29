@@ -13,6 +13,10 @@ import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
 
+/*
+ * Defines Firestore campsite data models and handles campsite data conversion and storage.
+ */
+
 /**
  * Represents a Firestore campsite listing.
  *
@@ -57,7 +61,11 @@ data class FirestoreCampsite(
     val createdAt: Long = 0L
 )
 
-/** Represents campsite availability with string date keys for Firestore serialization. */
+/**
+ * Represents campsite availability with string date keys for Firestore serialization.
+ *
+ * @property dates The campsite's available dates and their booking counts.
+ */
 data class FirestoreAvailabilitySchedule(
     var dates: MutableMap<String, Int> = mutableMapOf()
 )
@@ -65,6 +73,8 @@ data class FirestoreAvailabilitySchedule(
 /**
  * Converts a [Campsite] into its Firestore representation. Availability dates are stored
  * as ISO-8601 strings since Firestore cannot store [LocalDate] keys.
+ *
+ * @return The Firestore representation of the campsite.
  */
 fun Campsite.toFirestore() = FirestoreCampsite(
     campsiteId = campsiteId,
@@ -92,6 +102,7 @@ fun Campsite.toFirestore() = FirestoreCampsite(
  * Converts a [FirestoreCampsite] back into a [Campsite].
  *
  * @param id The ID of the campsite, defaults to the stored campsite ID.
+ * @return The campsite represented by this Firestore object.
  * @throws java.time.format.DateTimeParseException if an availability date is malformed.
  */
 fun FirestoreCampsite.toCampsite(id: String = campsiteId) = Campsite(
@@ -118,18 +129,43 @@ fun FirestoreCampsite.toCampsite(id: String = campsiteId) = Campsite(
 
 /**
  * Handles the data in the Firestore database for the [Campsite] class.
+ *
+ * @param db The Firestore database instance.
  */
 class CampsiteRepository(
     db: FirebaseFirestore = Firebase.firestore
 ) : Repository<Campsite>("campsites", db) {
 
+    /**
+     * Gets the ID of a campsite.
+     *
+     * @param item The campsite.
+     * @return The campsite ID.
+     */
     override fun idOf(item: Campsite) = item.campsiteId
 
+    /**
+     * Converts a Firestore document into a campsite.
+     *
+     * @param document The Firestore document to convert.
+     * @return The campsite, or null if it cannot be converted.
+     */
     override fun fromDocument(document: DocumentSnapshot): Campsite? =
         document.toObject(FirestoreCampsite::class.java)?.toCampsite(document.id)
 
+    /**
+     * Converts a campsite into its Firestore representation.
+     *
+     * @param item The campsite to convert.
+     * @return The Firestore representation of the campsite.
+     */
     override fun toDocument(item: Campsite): Any = item.toFirestore()
 
+    /**
+     * Logs an error that occurs while listening for Firestore updates.
+     *
+     * @param error The Firestore error.
+     */
     override fun onListenError(error: FirebaseFirestoreException) {
         Log.e("CampsiteRepository", "listener error", error)
     }
@@ -148,7 +184,12 @@ class CampsiteRepository(
      */
     suspend fun deleteCampsite(campsiteID: String) = delete(campsiteID)
 
-    /** Deletes a campsite and queues deletion of its lotteries in the same Firestore batch. */
+    /**
+     * Deletes a campsite and queues deletion of its lotteries in the same Firestore batch.
+     *
+     * @param campsiteId The ID of the campsite to delete.
+     * @param lotteryRepository The repository used to queue lottery deletions.
+     */
     suspend fun deleteCampsiteWithLotteries(
         campsiteId: String,
         lotteryRepository: LotteryRepository
@@ -241,6 +282,8 @@ class CampsiteRepository(
 
     /**
      * Grabs all campsites that exist and returns them keyed by campsite ID.
+     *
+     * @return A map of campsite IDs to their corresponding campsites.
      */
     suspend fun getAllCampsites(): MutableMap<String, Campsite> {
         val campsites = mutableMapOf<String, Campsite>()

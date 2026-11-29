@@ -20,6 +20,8 @@ import androidx.navigation.NavController
  * Displays the role switcher, title and the notifications button.
  *
  * @param navController Handles screen navigation.
+ * @param title The title displayed on the screen.
+ * @param showNotifications Whether to display the notifications button.
  */
 @Composable
 fun AdminScreenTitleWithRoleSwitcher(

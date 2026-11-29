@@ -60,6 +60,8 @@ data class PlaceSuggestion(
 /**
  * A place's location and address.
  *
+ * @property latitude The latitude of the place.
+ * @property longitude The longitude of the place.
  * @property address The full address. May be empty.
  * @property postalCode The postal code, or empty if the place does not have one.
  */
@@ -103,6 +105,7 @@ interface PlaceSearch {
      * @throws PlaceSearchSwitchedException if the place is from a service no longer used.
      * @throws PlaceSearchLimitException if the usage limit is reached.
      * @throws IOException if the request fails for another reason, or the place has no location.
+     * @return The location and address of the place.
      */
     @Throws(IOException::class)
     suspend fun getPlace(suggestion: PlaceSuggestion, sessionToken: String): PlaceDetails
@@ -111,8 +114,8 @@ interface PlaceSearch {
 /**
  * Finds places by name with Google.
  *
- * @param apiKey The Maps API key, which must allow the Places API (New).
- * @param app Sent with each request, which a key restricted to Android apps requires. Leave it
+ * @property apiKey The Maps API key, which must allow the Places API (New).
+ * @property app Sent with each request, which a key restricted to Android apps requires. Leave it
  * `null` for a key without that restriction.
  */
 class GooglePlaceSearch(
@@ -120,6 +123,15 @@ class GooglePlaceSearch(
     private val app: AndroidAppIdentity? = null
 ) : PlaceSearch {
 
+    /**
+     * Searches for place suggestions using Google's Places API.
+     *
+     * @param query What the user has typed.
+     * @param nearLatitude Latitude to prefer places near.
+     * @param nearLongitude Longitude to prefer places near.
+     * @param sessionToken Identifies the current search.
+     * @return The matching place suggestions.
+     */
     override suspend fun suggest(
         query: String,
         nearLatitude: Double,
@@ -146,6 +158,13 @@ class GooglePlaceSearch(
         return parseSuggestions(response)
     }
 
+    /**
+     * Gets the location and address of a recommended place.
+     *
+     * @param suggestion The place.
+     * @param sessionToken The token used for the search that recommended the place.
+     * @return The location and address of the place.
+     */
     override suspend fun getPlace(suggestion: PlaceSuggestion, sessionToken: String): PlaceDetails {
         val response = request(
             url = "$PLACES_URL/${encode(suggestion.placeId)}?sessionToken=${encode(sessionToken)}",
@@ -159,6 +178,7 @@ class GooglePlaceSearch(
     /**
      * Sends a request to the Places API off the main thread.
      *
+     * @param url The url of connection
      * @param fields The parts of the response that are needed, which Google requires.
      * @param body Sent as a POST request, or `null` to send a GET request.
      */
@@ -204,6 +224,7 @@ class GooglePlaceSearch(
  * @param status The response's HTTP status.
  * @param error The response's text. Wrong keys have the same status as other bad requests, so
  * they are recognized by the reason Google gives, such as "API_KEY_INVALID".
+ * @return The appropriate exception for the failed request.
  */
 internal fun googleFailure(status: Int, error: String): IOException = when {
     status == TOO_MANY_REQUESTS -> PlaceSearchLimitException()
@@ -215,6 +236,9 @@ internal fun googleFailure(status: Int, error: String): IOException = when {
 
 /**
  * Reads the places in an autocomplete response. Entries without an ID or name are skipped.
+ *
+ * @param response The JSON response from Google.
+ * @return The parsed place suggestions.
  */
 internal fun parseSuggestions(response: JSONObject): List<PlaceSuggestion> {
     val places = mutableListOf<PlaceSuggestion>()
@@ -238,6 +262,8 @@ internal fun parseSuggestions(response: JSONObject): List<PlaceSuggestion> {
 /**
  * Reads the place in a place details response.
  *
+ * @param response The JSON response from Google.
+ * @return The place's location and address.
  * @throws IOException if the place has no location.
  */
 internal fun parsePlace(response: JSONObject): PlaceDetails {

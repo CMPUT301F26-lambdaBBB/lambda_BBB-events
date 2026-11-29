@@ -6,13 +6,17 @@ import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 
+/*
+ * Manages a user's campsite messaging access records in Firestore.
+ */
+
 /**
  * Manages messaging access records associated with a user.
  *
  * Synchronizes campsite messaging access with Firestore
  * and provides information about available contacts.
  *
- * @param userId Device ID of the user.
+ * @param userId Unique ID of the user.
  * @param db Firestore database instance.
  */
 class MessagingAccessRepository(

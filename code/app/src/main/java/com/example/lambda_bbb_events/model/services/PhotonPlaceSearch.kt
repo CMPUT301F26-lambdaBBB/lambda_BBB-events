@@ -33,6 +33,15 @@ private val LIMIT_STATUSES = setOf(429, 403)
  */
 class PhotonPlaceSearch : PlaceSearch {
 
+    /**
+     * Searches OpenStreetMap for place suggestions using Photon.
+     *
+     * @param query The place name or search text.
+     * @param nearLatitude The latitude to search near.
+     * @param nearLongitude The longitude to search near.
+     * @param sessionToken The session token for the search.
+     * @return The matching place suggestions.
+     */
     override suspend fun suggest(
         query: String,
         nearLatitude: Double,
@@ -61,6 +70,13 @@ class PhotonPlaceSearch : PlaceSearch {
         }
     }
 
+    /**
+     * Gets the details of a selected place suggestion.
+     *
+     * @param suggestion The place suggestion to retrieve.
+     * @param sessionToken The session token for the search.
+     * @return The details of the selected place.
+     */
     // Photon's suggestions already have their details, so this does not need a request
     override suspend fun getPlace(suggestion: PlaceSuggestion, sessionToken: String): PlaceDetails =
         suggestion.details ?: throw IOException("The place has no location")
@@ -69,6 +85,9 @@ class PhotonPlaceSearch : PlaceSearch {
 /**
  * Reads the places in a Photon response. Places without a name or location are skipped, and so
  * are places that would look the same as an earlier one.
+ *
+ * @param response The JSON response from Photon.
+ * @return The parsed place suggestions.
  */
 internal fun parsePhotonPlaces(response: JSONObject): List<PlaceSuggestion> {
     val places = mutableListOf<PlaceSuggestion>()

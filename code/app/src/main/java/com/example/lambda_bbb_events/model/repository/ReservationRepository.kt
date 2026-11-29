@@ -15,8 +15,11 @@ import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
-import java.time.ZoneId
 import java.util.Date
+
+/*
+ * Manages campsite reservations in Firestore and maintains messaging eligibility.
+ */
 
 /**
  * Handles reservation data and cached records using Firestore.
@@ -34,9 +37,21 @@ class ReservationRepository(
         startListening()
     }
 
+    /**
+     * Gets the ID of a reservation.
+     *
+     * @param item The reservation.
+     * @return The reservation ID.
+     */
     override fun idOf(item: Reservation) =
         item.reservationId
 
+    /**
+     * Converts a Firestore document into a reservation.
+     *
+     * @param document The Firestore document to convert.
+     * @return The reservation, or null if conversion fails.
+     */
     override fun fromDocument(
         document: DocumentSnapshot
     ): Reservation? =
@@ -149,7 +164,7 @@ class ReservationRepository(
                     "Lottery not found."
                 )
 
-            // Prevent reservations for cancelled lotteries.
+            // Prevent reservations for canceled lotteries.
             check(lottery.status != LotteryStatus.CANCELLED) {
                 "This lottery has been cancelled."
             }

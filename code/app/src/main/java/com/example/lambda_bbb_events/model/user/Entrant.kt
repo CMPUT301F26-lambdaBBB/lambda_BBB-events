@@ -1,7 +1,5 @@
 package com.example.lambda_bbb_events.model.user
 
-//import com.example.lambda_bbb_events.model.Image maybe used later
-
 /*
  * Defines entrant within the user model.
  */

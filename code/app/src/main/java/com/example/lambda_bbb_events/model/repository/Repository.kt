@@ -10,6 +10,10 @@ import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.tasks.await
 
+/*
+ * Provides common Firestore operations and caching for repository subclasses.
+ */
+
 /**
  * Base class for every repository backed by a single Firestore collection.
  *
@@ -22,7 +26,7 @@ import kotlinx.coroutines.tasks.await
  *
  * @param T The model class stored in the collection.
  * @param collectionName The name of the Firestore collection.
- * @param db The Firestore instance to use.
+ * @property db The Firestore instance used by repository.
  */
 abstract class Repository<T : Any>(
     collectionName: String,
@@ -180,6 +184,8 @@ abstract class Repository<T : Any>(
 
     /**
      * Inserts an item into the cache, replacing any cached item with the same ID.
+     *
+     * @param item item to put in cache
      */
     protected fun putInCache(item: T) {
         val id = idOf(item)
@@ -195,6 +201,8 @@ abstract class Repository<T : Any>(
 
     /**
      * Removes the item with the given ID from the cache.
+     *
+     * @param id The ID of the item to remove from cache
      */
     protected fun removeFromCache(id: String) {
         synchronized(_cache) {
@@ -211,17 +219,22 @@ abstract class Repository<T : Any>(
 
     /**
      * Converts a document into an item, or returns `null` if it is not a valid item.
+     *
+     * @param document document to convert to an item or 'null' if it is not a valid item
      */
     private fun convert(document: DocumentSnapshot): T? {
-        try {
-            return fromDocument(document)
+        return try {
+            fromDocument(document)
         } catch (e: Exception) {
-            return null
+            null
         }
     }
 
     /**
      * Converts every document into an item, skipping documents that are not valid items.
+     *
+     * @param documents List of documents to convert to an item, skips documents that
+     * cannot be converted to item
      */
     private fun convertAll(documents: List<DocumentSnapshot>): List<T> {
         val items = mutableListOf<T>()

@@ -18,6 +18,10 @@ import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.view.ui.components.common.CampsiteThumbnail
 import com.example.lambda_bbb_events.view.ui.components.rating.formatRating
 
+/*
+ * Defines a campsite card used in expanded campsite list.
+ */
+
 /**
  * Displays a campsite in an expanded campsite list.
  *

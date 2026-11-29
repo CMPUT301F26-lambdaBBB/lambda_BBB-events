@@ -23,6 +23,10 @@ import com.example.lambda_bbb_events.view.ui.components.logs.LogSearchBar
 import com.example.lambda_bbb_events.view.ui.components.logs.LogTabSelector
 import kotlinx.coroutines.CancellationException
 
+/*
+ * Displays administrative notification and message logs.
+ */
+
 /**
  * Displays notification and message logs for administrators.
  *

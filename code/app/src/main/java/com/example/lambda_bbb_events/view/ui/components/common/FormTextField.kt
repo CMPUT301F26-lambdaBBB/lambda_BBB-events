@@ -26,6 +26,13 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Displays a single-line input field.
+ *
+ * @param value Current input value.
+ * @param onValueChange Callback for text changes.
+ * @param placeholder Placeholder displayed when empty.
+ * @param modifier Modifier applied to the input field.
+ * @param keyboardOptions Keyboard type and actions for the input field.
+ * @param leadingIcon Optional icon displayed at the start of the field.
  */
 @Composable
 fun FormTextField(
@@ -57,6 +64,8 @@ fun FormTextField(
 
 /**
  * Gets the colors shared by the app's form text fields.
+ *
+ * @return The colors used by the form text fields.
  */
 @Composable
 fun formTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
@@ -120,6 +129,11 @@ fun FormTextFieldWithTitle(
 
 /**
  * Displays a multi-line input field for longer text.
+ *
+ * @param value Current input value.
+ * @param onValueChange Callback for text changes.
+ * @param placeholder Placeholder displayed when empty.
+ * @param modifier Modifier applied to the input field.
  */
 @Composable
 fun FormTextFieldMultiLine(

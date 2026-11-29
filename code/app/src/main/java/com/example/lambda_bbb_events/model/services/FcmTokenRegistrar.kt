@@ -2,11 +2,13 @@ package com.example.lambda_bbb_events.model.services
 
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
-import com.example.lambda_bbb_events.BuildConfig
 import com.google.firebase.Firebase
-import com.google.firebase.FirebaseApp
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.firestore
+
+/*
+ * Registers and saves the device's Firebase Cloud Messaging token.
+ */
 
 /**
  * Retrieves the Firebase Cloud Messaging registration token

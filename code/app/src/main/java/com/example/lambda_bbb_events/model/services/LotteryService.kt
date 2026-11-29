@@ -2,11 +2,15 @@ package com.example.lambda_bbb_events.model.services
 
 import com.example.lambda_bbb_events.model.lottery.Lottery
 
+/*
+ * The function for drawing lottery winners and losers.
+ */
 
 /**
  * Draws lottery winners and losers
  *
  * @param lottery Lottery to be drawn
+ * @return A list containing the winners followed by the losers.
  */
 
 fun draw_winners(lottery: Lottery): MutableList< MutableList<String> >{

@@ -1,7 +1,7 @@
 package com.example.lambda_bbb_events.model.local
 
 import android.content.Context
-import com.example.lambda_bbb_events.model.notification.NotificationHistory
+import com.example.lambda_bbb_events.model.notifications.NotificationHistory
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.callbackFlow
 import android.content.SharedPreferences

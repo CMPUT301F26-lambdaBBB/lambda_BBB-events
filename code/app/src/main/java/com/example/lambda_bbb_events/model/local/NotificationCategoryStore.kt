@@ -1,8 +1,8 @@
 package com.example.lambda_bbb_events.model.local
 
 import android.content.Context
-import com.example.lambda_bbb_events.model.notification.NotificationCategory
-import com.example.lambda_bbb_events.model.notification.NotificationMode
+import com.example.lambda_bbb_events.model.notifications.NotificationCategory
+import com.example.lambda_bbb_events.model.notifications.NotificationMode
 import java.util.concurrent.TimeUnit
 
 /**

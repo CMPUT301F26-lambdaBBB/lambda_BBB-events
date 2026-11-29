@@ -36,12 +36,10 @@ import java.util.Locale
  * @param startDate The selected start date, or null.
  * @param endDate The selected end date, or null.
  * @param onDateRangeChange Callback for updating the date range.
- * @param modifier Customizes the calendar layout.
  * @param initialMonth The initially displayed month.
  * @param selectable `true` (for entrant) lets the user pick a date range. `false` (owner) shows
  * the booked dates only.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CampsiteAvailabilityCalendar(
     unavailableDates: Set<LocalDate>,
