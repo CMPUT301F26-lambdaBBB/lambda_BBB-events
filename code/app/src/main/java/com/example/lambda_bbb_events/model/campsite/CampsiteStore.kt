@@ -1,9 +1,7 @@
-package com.example.lambda_bbb_events.store
+package com.example.lambda_bbb_events.model.campsite
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateMapOf
-import com.example.lambda_bbb_events.model.campsite.AvailabilitySchedule
-import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.model.repository.CampsiteRepository
 import com.example.lambda_bbb_events.model.repository.LotteryRepository
@@ -162,10 +160,5 @@ class CampsiteStore(
         // were just put over it
         val campsite = campsites.remove(campsiteId) ?: return
         campsites[campsiteId] = campsite.copy(imageIds = photos)
-    }
-
-    /** Looks up a campsite using [ownerId] as the cache key and throws if the key is absent. */
-    fun getByOwner(ownerId: String): Campsite {
-        return campsites[ownerId] ?: throw IllegalArgumentException("Campsite not found")
     }
 }

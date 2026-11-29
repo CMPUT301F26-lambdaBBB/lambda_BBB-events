@@ -2,6 +2,7 @@ package com.example.lambda_bbb_events.store
 
 import androidx.compose.runtime.mutableStateOf
 import com.example.lambda_bbb_events.model.campsite.Campsite
+import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.model.repository.CampsiteRepository
 import com.example.lambda_bbb_events.model.repository.LotteryRepository

@@ -96,7 +96,7 @@ private class ScrollGuardMapView(context: Context, options: GoogleMapOptions) : 
  * @param content The markers on the map.
  */
 @Composable
-private fun AppGoogleMap(
+internal fun AppGoogleMap(
     cameraPositionState: CameraPositionState,
     modifier: Modifier,
     onMapClick: ((LatLng) -> Unit)? = null,

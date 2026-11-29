@@ -74,7 +74,7 @@ import com.google.android.gms.maps.model.LatLng as GoogleLatLng
 private const val OSM_PICKER_ZOOM = 13.0
 
 /** The ID of the source and layer that hold the markers. */
-private const val MARKERS = "markers"
+internal const val MARKERS = "markers"
 
 /** How far in pixels from a marker a tap still selects it. */
 private const val TAP_SLOP_PX = 32f
@@ -92,7 +92,7 @@ private val osmHttpClient: OkHttpClient by lazy {
 }
 
 /** A point on the map, as the marker source needs it. */
-private fun markerPoint(latitude: Double, longitude: Double): Point = Point.fromLngLat(longitude, latitude)
+internal fun markerPoint(latitude: Double, longitude: Double): Point = Point.fromLngLat(longitude, latitude)
 
 /** Where the campsite is on the map. */
 private fun Campsite.osmPosition(): LatLng = LatLng(latitude, longitude)
@@ -147,7 +147,7 @@ private class OsmMapView(context: Context, start: CameraPosition) : MapView(
  * @param onReady Sets up the map's markers and listeners.
  */
 @Composable
-private fun OsmMap(
+internal fun OsmMap(
     start: CameraPosition,
     modifier: Modifier,
     overlay: @Composable BoxScope.() -> Unit = {},

@@ -2,6 +2,15 @@ package com.example.lambda_bbb_events.view.ui.components.map
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -94,6 +103,8 @@ fun LocationSearchBar(
     // The text being searched for again, because its place could not be looked up
     var searchedAgain by remember { mutableStateOf<String?>(null) }
     var choosing by remember { mutableStateOf<Job?>(null) }
+    var fieldSize by remember { mutableStateOf(IntSize.Zero) }
+    var isFocused by remember { mutableStateOf(false) }
     val isLoading = isSuggesting || choosing?.isActive == true
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
@@ -156,75 +167,68 @@ fun LocationSearchBar(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = {
-                message = null
-                searchedAgain = null
-                typedQuery = it
-                onQueryChange(it)
-            },
-            placeholder = { Text("Search location...") },
-            leadingIcon = {
-                Icon(
-                    Icons.Default.Search,
-                    contentDescription = "Search"
-                )
-            },
-            trailingIcon = {
-                if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp
+        Box {
+            OutlinedTextField(
+                value = query,
+                onValueChange = {
+                    message = null
+                    searchedAgain = null
+                    typedQuery = it
+                    onQueryChange(it)
+                },
+                placeholder = { Text("Search location...") },
+                leadingIcon = {
+                    Icon(
+                        Icons.Default.Search,
+                        contentDescription = "Search"
                     )
-                } else if (query.isNotEmpty()) {
-                    IconButton(
-                        onClick = {
-                            message = null
-                            typedQuery = ""
-                            onQueryChange("")
-                        },
-                        modifier = Modifier.testTag("locationSearchClear")
-                    ) {
-                        Icon(
-                            Icons.Default.Clear,
-                            contentDescription = "Clear search"
+                },
+                trailingIcon = {
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp
                         )
+                    } else if (query.isNotEmpty()) {
+                        IconButton(
+                            onClick = {
+                                message = null
+                                typedQuery = ""
+                                onQueryChange("")
+                            },
+                            modifier = Modifier.testTag("locationSearchClear")
+                        ) {
+                            Icon(
+                                Icons.Default.Clear,
+                                contentDescription = "Clear search"
+                            )
+                        }
                     }
-                }
-            },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(
-                onSearch = {
-                    val first = suggestions.firstOrNull()
-                    if (isSearching && first != null && suggestedFor == typedQuery.trim()) {
-                        choose(first)
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(
+                    onSearch = {
+                        val first = suggestions.firstOrNull()
+                        if (isSearching && first != null && suggestedFor == typedQuery.trim()) {
+                            choose(first)
+                        }
                     }
-                }
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("locationSearchInput"),
-            shape = RoundedCornerShape(16.dp)
-        )
-
-        if (isSearching && suggestions.isNotEmpty()) {
-            Card(
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("locationSuggestions"),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    .onSizeChanged { fieldSize = it }
+                    .onFocusChanged { isFocused = it.isFocused }
+                    .testTag("locationSearchInput"),
+                shape = RoundedCornerShape(16.dp)
+            )
+
+            if (isSearching && suggestions.isNotEmpty() && (isFocused || searchedAgain != null)) {
+                SuggestionsPopup(
+                    suggestions = suggestions,
+                    fieldSize = fieldSize,
+                    onChoose = { choose(it) }
                 )
-            ) {
-                for (suggestion in suggestions) {
-                    SuggestionRow(
-                        suggestion = suggestion,
-                        onClick = { choose(suggestion) }
-                    )
-                }
             }
         }
 
@@ -238,6 +242,57 @@ fun LocationSearchBar(
         }
     }
 }
+
+/**
+ * Displays the recommended places in a popup just under the search field, drawn over whatever
+ * is below it, such as the map, instead of pushing it down. The popup does not take focus, so
+ * the keyboard stays open for typing. It is shown while the field is focused, or while a place
+ * must be chosen again after the search switched services.
+ *
+ * @param suggestions The places to recommend.
+ * @param fieldSize The search field's size, so the popup sits under it at the same width.
+ * @param onChoose Called with the place that is tapped.
+ */
+@Composable
+private fun SuggestionsPopup(
+    suggestions: List<PlaceSuggestion>,
+    fieldSize: IntSize,
+    onChoose: (PlaceSuggestion) -> Unit
+) {
+    val density = LocalDensity.current
+    val gapPx = with(density) { SUGGESTIONS_GAP.roundToPx() }
+    val width = with(density) { fieldSize.width.toDp() }
+
+    Popup(
+        alignment = Alignment.TopStart,
+        offset = IntOffset(0, fieldSize.height + gapPx),
+        properties = PopupProperties(focusable = false)
+    ) {
+        Card(
+            modifier = Modifier
+                .width(width)
+                .testTag("locationSuggestions"),
+            shape = RoundedCornerShape(12.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = SUGGESTIONS_ELEVATION)
+        ) {
+            for (suggestion in suggestions) {
+                SuggestionRow(
+                    suggestion = suggestion,
+                    onClick = { onChoose(suggestion) }
+                )
+            }
+        }
+    }
+}
+
+/** Space between the search field and the suggestions under it. */
+private val SUGGESTIONS_GAP = 4.dp
+
+/** Shadow under the suggestions, so they stand out from the map they cover. */
+private val SUGGESTIONS_ELEVATION = 6.dp
 
 /** Displays one recommended place. */
 @Composable

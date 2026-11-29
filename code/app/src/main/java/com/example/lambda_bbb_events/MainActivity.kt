@@ -45,7 +45,7 @@ import com.example.lambda_bbb_events.model.services.GooglePlaceSearch
 import com.example.lambda_bbb_events.model.services.ImageProcessor
 import com.example.lambda_bbb_events.model.services.IncomingMessageListener
 import com.example.lambda_bbb_events.model.user.UserRole
-import com.example.lambda_bbb_events.store.CampsiteStore
+import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import com.example.lambda_bbb_events.view.ui.theme.Lambda_BBBeventsTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -55,7 +55,6 @@ import kotlinx.coroutines.launch
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.lambda_bbb_events.model.services.FirebaseNotificationService
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.delay
 
 /*
