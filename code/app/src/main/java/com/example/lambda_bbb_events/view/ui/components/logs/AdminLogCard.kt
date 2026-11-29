@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.model.AdminLog
-import com.example.lambda_bbb_events.model.LogType
+import com.example.lambda_bbb_events.model.admin.AdminLog
+import com.example.lambda_bbb_events.model.admin.LogType
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

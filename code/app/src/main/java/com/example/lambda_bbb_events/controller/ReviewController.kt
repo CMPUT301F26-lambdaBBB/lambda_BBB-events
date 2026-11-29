@@ -117,10 +117,7 @@ class ReviewController(
      * deleting it failed.
      */
     suspend fun deleteReview(review: Review, user: User?): Boolean {
-        if (!canDelete(review, user)) {
-            return false
-        }
-        return try {
+        return canDelete(review, user) && try {
             reviewRepository.delete(review.reviewId)
             true
         } catch (_: Exception) {

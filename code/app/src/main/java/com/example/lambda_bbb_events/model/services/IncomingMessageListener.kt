@@ -4,8 +4,8 @@ import android.content.Context
 import android.util.Log
 import com.example.lambda_bbb_events.controller.MessageController
 import com.example.lambda_bbb_events.controller.MessageNotificationController
-import com.example.lambda_bbb_events.model.Conversation
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Conversation
+import com.example.lambda_bbb_events.model.message.Message
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore

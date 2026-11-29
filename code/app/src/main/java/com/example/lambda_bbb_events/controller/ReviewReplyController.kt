@@ -18,6 +18,7 @@ class ReviewReplyController(
      * Gets the replies to a review, oldest first, so they read like a conversation.
      *
      * @param review The review.
+     * @return The replies of the review (sorted by oldest to newest)
      */
     fun getReplies(review: Review): List<ReviewReply> {
         return replyRepository.getRepliesFor(review.reviewId).sortedBy { it.repliedAt }
@@ -27,6 +28,7 @@ class ReviewReplyController(
      * Checks if a user can reply to reviews. Anyone who is signed in can.
      *
      * @param user The user, or `null` if nobody is signed in.
+     * @return `true` if the user is signed in, `false` otherwise (null).
      */
     fun canReply(user: User?): Boolean = user != null
 
@@ -78,10 +80,7 @@ class ReviewReplyController(
      * deleting it failed.
      */
     suspend fun deleteReply(reply: ReviewReply, user: User?): Boolean {
-        if (!canDeleteReply(reply, user)) {
-            return false
-        }
-        return try {
+        return canDeleteReply(reply, user) && try {
             replyRepository.delete(reply.replyId)
             true
         } catch (_: Exception) {

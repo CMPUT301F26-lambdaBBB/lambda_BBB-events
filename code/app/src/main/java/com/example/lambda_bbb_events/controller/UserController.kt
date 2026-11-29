@@ -44,8 +44,8 @@ class UserController(
     val hasAccountOnDevice: Boolean
         get() = userRepository.getCachedUser(deviceId) != null
 
-    // use this var for signed in user. only use inside the main app when a user exists
-    // so we dont need to consider null exceptions
+    // use this var for signed-in user. only use inside the main app when a user exists
+    // so we don't need to consider null exceptions
     /** The signed-in user; throws if none exists. */
     val user: User
         get() = currentUser ?: error("No signed-in user")
@@ -112,6 +112,7 @@ class UserController(
         saveLoggedOut(true)
     }
 
+    /** Save logged out value */
     private fun saveLoggedOut(value: Boolean) {
         loggedOut = value
         sessionStore.loggedOut = value
@@ -187,13 +188,13 @@ class UserController(
 
     /**
      * Syncs the result of Android's notification permission prompt shown at app launch.
-     * Uses the account on this device even if the user is logged out, because the
+     * Uses preference of the account on this device even if the user is logged out, because the
      * prompt appears before login.
      *
      * Updates for cases where notification setting is desynced with app permission when user
      * changes permission from android settings before relaunch
      *
-     * @param allow`true` if the user allowed notifications in app settings, `false` if they denied.
+     * @param allow `true` if the user allowed notifications in app settings, `false` if they denied.
      */
     suspend fun syncNotificationPermissionFromSystem(allow: Boolean) {
         val account = userRepository.getCachedUser(deviceId) ?: return
@@ -225,6 +226,9 @@ class UserController(
     /**
      * Checks if the name, email, and phone fields are blank.
      *
+     * @param name The user's name.
+     * @param email The user's email address.
+     * @param phone The user's phone number.
      * @return `true` if they are not blank (valid), `false` otherwise.
      */
     private fun isValidProfile(name: String, email: String, phone: String): Boolean {
@@ -273,7 +277,7 @@ class UserController(
      * Removes another user's profile. Only admins can remove profiles, and they cannot
      * remove their own this way; see [deleteAccount] for that.
      *
-     * Only the profile is removed. The user's lotteries should be cancelled and their
+     * Only the profile is removed. The user's lotteries should be canceled and their
      * campsites archived first, with [LotteryController.cancelLotteriesOfDeletedOwner] and
      * [CampsiteController.archiveCampsitesByOwner], so they are not left without an owner.
      *
@@ -337,7 +341,7 @@ class UserController(
      * Deletes the current user's own account. Admins remove other users' accounts with
      * [removeUser].
      *
-     * Only the account is deleted. The user's lotteries should be cancelled and their
+     * Only the account is deleted. The user's lotteries should be canceled and their
      * campsites archived first, with [LotteryController.cancelLotteriesOfDeletedOwner] and
      * [CampsiteController.archiveCampsitesByOwner], so they are not left without an owner.
      *

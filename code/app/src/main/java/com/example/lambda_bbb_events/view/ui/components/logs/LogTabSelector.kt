@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.model.LogType
+import com.example.lambda_bbb_events.model.admin.LogType
 
 /**
  * Displays a segmented tab selector for the admin logs screen.

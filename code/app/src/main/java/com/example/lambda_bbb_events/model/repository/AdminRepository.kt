@@ -1,7 +1,7 @@
 package com.example.lambda_bbb_events.model.repository
 
-import com.example.lambda_bbb_events.model.AdminLog
-import com.example.lambda_bbb_events.model.LogType
+import com.example.lambda_bbb_events.model.admin.AdminLog
+import com.example.lambda_bbb_events.model.admin.LogType
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore

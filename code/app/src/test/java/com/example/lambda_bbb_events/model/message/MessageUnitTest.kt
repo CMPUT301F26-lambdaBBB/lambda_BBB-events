@@ -1,6 +1,5 @@
 package com.example.lambda_bbb_events.model.message
 
-import com.example.lambda_bbb_events.model.Message
 import com.google.firebase.Timestamp
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,4 +1,4 @@
-package com.example.lambda_bbb_events.model
+package com.example.lambda_bbb_events.model.message
 
 import com.google.firebase.Timestamp
 

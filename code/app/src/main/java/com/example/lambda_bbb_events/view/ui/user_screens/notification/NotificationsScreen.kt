@@ -10,13 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.controller.MessageController
 import com.example.lambda_bbb_events.controller.NotificationPreferenceController
-import com.example.lambda_bbb_events.model.Conversation
+import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.model.repository.MessagingAccessRepository
 import com.example.lambda_bbb_events.model.user.User
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigationBar
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import com.example.lambda_bbb_events.controller.NotificationController

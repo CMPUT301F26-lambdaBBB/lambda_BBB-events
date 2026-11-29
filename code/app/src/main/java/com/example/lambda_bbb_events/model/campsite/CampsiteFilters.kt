@@ -6,6 +6,11 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 
+/*
+ * Defines filters for browsing campsites and checks campsite availability
+ * through lotteries.
+ */
+
 /**
  * The filters applied when browsing campsites. By default, nothing is filtered.
  *

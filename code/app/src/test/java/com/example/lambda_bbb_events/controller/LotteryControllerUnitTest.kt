@@ -3,7 +3,7 @@ package com.example.lambda_bbb_events.controller
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.LotteryStatus
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.model.repository.LotteryRepository
 import io.mockk.coEvery
 import io.mockk.coVerify

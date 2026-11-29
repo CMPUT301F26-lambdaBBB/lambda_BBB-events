@@ -217,6 +217,9 @@ fun formatLocalNumber(country: CountryCode, digits: String): String {
 /**
  * Gets the most digits a local number can have in [country]. Phone numbers have at most
  * 15 digits including the country code, and Canadian and US numbers always have 10.
+ *
+ * @param country The country the number belongs to.
+ * @return The maximum number of local digits.
  */
 fun maxLocalNumberLength(country: CountryCode): Int {
     if (country.dialCode == "+1") {
@@ -230,6 +233,7 @@ fun maxLocalNumberLength(country: CountryCode): Int {
  * Gets an example mobile number for [country], formatted for display, such as
  * "7400 123456" for the United Kingdom.
  *
+ * @param country The country to get an example number for.
  * @return The example, or an empty string if none is known for the country.
  */
 fun exampleLocalNumber(country: CountryCode): String {

@@ -3,8 +3,8 @@ package com.example.lambda_bbb_events.controller
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.example.lambda_bbb_events.model.Message
-import com.example.lambda_bbb_events.model.Conversation
+import com.example.lambda_bbb_events.model.message.Message
+import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.model.message.ConversationType
 import com.example.lambda_bbb_events.model.repository.MessageRepository
 import com.example.lambda_bbb_events.model.repository.ConversationRepository
@@ -22,8 +22,7 @@ import kotlinx.coroutines.flow.Flow
  * current user and their role.
  *
  * @param userController Controller responsible for user operations.
- * @param conversationRepository Repository responsible
- * for managing conversations.
+ * @param conversationRepository Repository responsible for managing conversations.
  */
 class MessageController(
     private val userController: UserController,
@@ -61,6 +60,7 @@ class MessageController(
      * @param contactId Device ID of the campsite owner or administrator.
      * @param type Type of conversation.
      * @return Unique identifier of the conversation.
+     * @throws IllegalStateException If no user is signed in.
      *
      * Reference:
      * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
@@ -68,7 +68,7 @@ class MessageController(
      * Changed with the help of this AI tool.
      * Prompts:
      * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
+     *   Also, please fix the way the admins work since it seems all admins share an account. One
      *   more thing is to fix the notification page so that the spacing looks right."
      * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
      *   chats per admin".
@@ -136,6 +136,7 @@ class MessageController(
      * Should only be called after conversation access is checked.
      *
      * @param conversationId Unique identifier of the conversation.
+     * @throws IllegalStateException If no user is signed in.
      */
     fun openConversation(conversationId: String) {
         check(userController.currentUser != null) {
@@ -171,7 +172,7 @@ class MessageController(
      * Changed with the help of this AI tool.
      * Prompts:
      * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
+     *   Also, please fix the way the admins work since it seems all admins share an account. One
      *   more thing is to fix the notification page so that the spacing looks right."
      * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
      *   chats per admin".
@@ -193,7 +194,7 @@ class MessageController(
      * message in their conversations.
      *
      * @param messageId Unique identifier of the message.
-     * @throws IllegalStateException If no conversation is open
+     * @throws IllegalStateException If no conversation is open, no user signed in,
      * or the current user may not delete the message.
      *
      * Reference:
@@ -220,6 +221,7 @@ class MessageController(
      * Whether the current user may delete [message].
      *
      * @param message The message to check.
+     * @return `true` if the current user may delete the message, `false` if otherwise.
      *
      * Reference:
      * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
@@ -247,7 +249,7 @@ class MessageController(
      * Changed with the help of this AI tool.
      * Prompts:
      * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
+     *   Also, please fix the way the admins work since it seems all admins share an account. One
      *   more thing is to fix the notification page so that the spacing looks right."
      * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
      *   chats per admin".
@@ -295,7 +297,7 @@ class MessageController(
      * Changed with the help of this AI tool.
      * Prompts:
      * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
+     *   Also, please fix the way the admins work since it seems all admins share an account. One
      *   more thing is to fix the notification page so that the spacing looks right."
      * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
      *   chats per admin".
@@ -340,7 +342,7 @@ class MessageController(
      * Changed with the help of this AI tool.
      * Prompts:
      * - "Now on the notification page as well. Please also remove the profile duplication bug.
-     *   Also please fix the way the admins work since it seems all admins share an account. One
+     *   Also, please fix the way the admins work since it seems all admins share an account. One
      *   more thing is to fix the notification page so that the spacing looks right."
      * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
      *   chats per admin".

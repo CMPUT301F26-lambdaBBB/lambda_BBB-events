@@ -1,5 +1,6 @@
 
 package com.example.lambda_bbb_events.controller
+
 /*
  * builds notifications and verifies if app and user preference both have notification enabled
  */
@@ -21,7 +22,9 @@ import com.example.lambda_bbb_events.model.notification.NotificationCategory
 import com.example.lambda_bbb_events.model.notification.NotificationMode
 
 /**
- * Builds and displays notifications
+ * Builds notification and delivery as wel as preferences and history
+ *
+ * Checks user and Android notification settings before displaying notifications.
  *
  * @property context Context used for system services
  * @property users Used to verify user notification preference
@@ -44,6 +47,7 @@ class NotificationController(
     /**
      * Shows a notification if the user and system both allow it.
      * @param notification The notification content.
+     * @param category Category used to determine the delivery.
      */
     fun showNotification(
         notification: Notification,
@@ -85,6 +89,14 @@ class NotificationController(
         }
     }
 
+    /**
+     * Helper function that checks notification permission and builds the notification.
+     *
+     * High priority notifications go to a separate channel ID.
+     *
+     * @param notification The notification content.
+     * @param mode The notification delivery mode.
+     */
     private fun postNotification(
         notification: Notification,
         mode: NotificationMode
@@ -177,7 +189,12 @@ class NotificationController(
         }
     }
 
-    /** Observes changes to the saved notification history for [userId]. */
+    /**
+     * Observes changes to the notification history for a user.
+     *
+     * @param userId ID of the user whose notification history is observed.
+     * @return A flow of the user's notification history.
+     */
     fun observeHistory(userId: String) =
         historyStore.observeHistory(userId)
 
@@ -189,7 +206,13 @@ class NotificationController(
         historyStore.clear(userId)
     }
 
-    /** Returns the delivery mode for the given user and notification category. */
+    /**
+     * Returns the delivery mode for a user's notification category.
+     *
+     * @param userId ID of the user whose preference is retrieved.
+     * @param category Notification category.
+     * @return The saved notification delivery mode.
+     */
     fun getCategoryMode(
         userId: String,
         category: NotificationCategory
@@ -197,7 +220,12 @@ class NotificationController(
         return categoryStore.getMode(userId, category)
     }
 
-    /** Saves a category delivery preference for the signed-in user. */
+    /**
+     * Saves a notification delivery preference for the signed-in user.
+     *
+     * @param category Notification category.
+     * @param mode Delivery mode to save.
+     */
     fun setCategoryMode(
         category: NotificationCategory,
         mode: NotificationMode
