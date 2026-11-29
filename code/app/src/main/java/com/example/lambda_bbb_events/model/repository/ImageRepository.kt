@@ -9,17 +9,35 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.tasks.await
 
+/*
+ * Image functions such as storing, retrieving and deleting metadata and chunks in Firestore.
+ */
+
 /**
  * Handles the data in the Firestore database for images. Each image's [ImageMetaData] is
  * stored as a document, and its [ImageChunk]s are stored in that document's `chunks`
  * subcollection.
+ *
+ * @param db The Firestore database instance.
  */
 class ImageRepository(
     db: FirebaseFirestore = Firebase.firestore
 ) : Repository<ImageMetaData>("images", db) {
 
+    /**
+     * Gets the ID of an image.
+     *
+     * @param item The image metadata.
+     * @return The image ID.
+     */
     override fun idOf(item: ImageMetaData) = item.imageId
 
+    /**
+     * Converts a Firestore document into image metadata.
+     *
+     * @param document The Firestore document to convert.
+     * @return The image metadata, or null if conversion fails.
+     */
     override fun fromDocument(document: DocumentSnapshot): ImageMetaData? =
         document.toObject(ImageMetaData::class.java)
 
@@ -39,7 +57,13 @@ class ImageRepository(
         super.delete(id)
     }
 
-    /** Saves image metadata and the chunks that make up the encoded image. */
+    /**
+     * Saves image metadata and the chunks that make up the encoded image.
+     *
+     * @param metadata The image metadata to save.
+     * @param chunks The image chunks to upload.
+     * @return true if the upload succeeds, false if otherwise.
+     */
     suspend fun uploadImage(
         metadata: ImageMetaData,
         chunks: List<ImageChunk>
@@ -59,7 +83,12 @@ class ImageRepository(
         }
     }
 
-    /** Loads an image's chunks in priority order, returning an empty list if the read fails. */
+    /**
+     * Loads an image's chunks in priority order, returning an empty list if the read fails.
+     *
+     * @param imageId The ID of the image.
+     * @return The image chunks, ordered by priority.
+     */
     suspend fun getImageChunks(
         imageId: String
     ): List<ImageChunk> {
@@ -70,10 +99,7 @@ class ImageRepository(
 
             for (document in documents) {
                 // Skip chunks that are missing their image data
-                val blob = document.getBlob("imageBytes")
-                if (blob == null) {
-                    continue
-                }
+                val blob = document.getBlob("imageBytes") ?: continue
 
                 chunks.add(
                     ImageChunk(
@@ -91,7 +117,12 @@ class ImageRepository(
         }
     }
 
-    /** Loads the stored metadata for [imageId], if available. */
+    /**
+     * Loads the stored metadata for [imageId], if available.
+     *
+     * @param imageId The ID of the image.
+     * @return The image metadata, or null if it fails.
+     */
     suspend fun getImageMetadata(
         imageId: String
     ): ImageMetaData? {
@@ -103,7 +134,13 @@ class ImageRepository(
         }
     }
 
-    /** Loads the ordered chunks for an image with stored metadata. */
+    /**
+     * Loads the ordered chunks for an image with stored metadata.
+     *
+     * @param imageId The ID of the image.
+     * @return The image chunks, ordered by priority.
+     * @throws IllegalStateException if the metadata is missing or some chunks are missing.
+     */
     suspend fun getImage(
         imageId: String
     ): List<ImageChunk> {
@@ -119,7 +156,12 @@ class ImageRepository(
         return chunks
     }
 
-    /** Deletes the image and its chunks, returning whether the operation succeeded. */
+    /**
+     * Deletes the image and its chunks, returning whether the operation succeeded.
+     *
+     * @param imageId The ID of the image to delete.
+     * @return true if the deletion succeeds, false otherwise.
+     */
     suspend fun deleteImage(
         imageId: String
     ): Boolean {

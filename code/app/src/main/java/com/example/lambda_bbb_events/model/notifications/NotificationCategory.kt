@@ -1,4 +1,8 @@
-package com.example.lambda_bbb_events.model.notification
+package com.example.lambda_bbb_events.model.notifications
+
+/*
+ * Defines notification categories and delivery modes.
+ */
 
 /**
  * Represents the categories of system notifications.

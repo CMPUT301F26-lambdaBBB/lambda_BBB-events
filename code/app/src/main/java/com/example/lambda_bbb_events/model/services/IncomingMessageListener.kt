@@ -21,13 +21,17 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
+/*
+ * Listens for incoming chat messages and triggers Android notifications.
+ */
+
 /**
  * Listens for incoming chat messages while the application
  * is running and triggers Android notifications.
  *
- * @param messageController Controller for messaging operations.
- * @param notificationController Controller for message notifications.
- * @param db Firestore database instance.
+ * @property messageController Controller for messaging operations.
+ * @property notificationController Controller for message notifications.
+ * @property db Firestore database instance.
  */
 class IncomingMessageListener(
     private val messageController: MessageController,
@@ -39,7 +43,7 @@ class IncomingMessageListener(
      * Observes conversations associated with the current user
      * and starts listening for new messages.
      *
-     * Listeners are removed when the coroutine is cancelled.
+     * Listeners are removed when the coroutine is canceled.
      *
      * @param context Android application context.
      * @param isAdmin Whether the current user is an administrator.

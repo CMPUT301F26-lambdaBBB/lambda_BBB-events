@@ -65,9 +65,7 @@ data class Reservation(
      */
     @Exclude
     fun isMessagingEligible(): Boolean {
-        if (!isActive()) return false
-
-        return try {
+        return isActive() && try {
             !LocalDate.parse(endDate).isBefore(LocalDate.now())
         } catch (e: DateTimeParseException) {
             false

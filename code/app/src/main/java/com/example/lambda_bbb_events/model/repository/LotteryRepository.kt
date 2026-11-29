@@ -23,9 +23,10 @@ import java.util.Date
  * Manages lottery and waitlist data in Firestore.
  */
 
-
 /**
  * Handles the data in the Firestore database for the [Lottery] class.
+ *
+ * @param db The Firestore database instance.
  */
 class LotteryRepository(
     db: FirebaseFirestore = Firebase.firestore
@@ -35,8 +36,20 @@ class LotteryRepository(
         startListening()
     }
 
+    /**
+     * Gets the ID of a lottery.
+     *
+     * @param item The lottery.
+     * @return The lottery ID.
+     */
     override fun idOf(item: Lottery) = item.lotteryId
 
+    /**
+     * Converts a Firestore document into a lottery.
+     *
+     * @param document The Firestore document to convert.
+     * @return The lottery, or null if conversion fails.
+     */
     override fun fromDocument(document: DocumentSnapshot): Lottery? =
         document.toObject(Lottery::class.java)
 
@@ -158,7 +171,12 @@ class LotteryRepository(
         return notified
     }
 
-    /** Adds deletion operations for the campsite's lotteries to the caller's Firestore batch. */
+    /**
+     *  Adds deletion operations for the campsite's lotteries to the caller's Firestore batch.
+     *
+     * @param batch The Firestore batch to add the deletion operations to.
+     * @param campsiteId The ID of the campsite whose lotteries are being deleted.
+     */
     internal suspend fun queueCampsiteLotteryDeletions(
         batch: WriteBatch,
         campsiteId: String
@@ -514,7 +532,7 @@ class LotteryRepository(
 
                 val entry = transaction.get(entryDocument.reference)
                     .toObject(WaitlistEntry::class.java)
-                    ?: return@runTransaction Unit
+                    ?: return@runTransaction
 
                 if (entry.entrantId != entrantId) {
                     return@runTransaction Unit

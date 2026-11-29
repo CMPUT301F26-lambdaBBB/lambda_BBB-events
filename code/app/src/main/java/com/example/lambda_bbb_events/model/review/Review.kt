@@ -28,6 +28,8 @@ data class Review(
     /**
      * Whether the review has the right ID for its campsite and reviewer, a rating in range,
      * and a comment that is not too long.
+     *
+     * @return 'true' if the review is valid, and 'false' if otherwise.
      */
     @Exclude
     fun isValid(): Boolean {
@@ -38,7 +40,9 @@ data class Review(
     }
 
     companion object {
+        /** The minimum rating a review can have. */
         const val MIN_RATING = 1
+        /** The maximum rating a review can have. */
         const val MAX_RATING = 5
 
         /** The longest comment a review can have, in characters. */

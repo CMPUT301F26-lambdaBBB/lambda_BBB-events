@@ -2,6 +2,10 @@ package com.example.lambda_bbb_events.model.message
 
 import com.google.firebase.Timestamp
 
+/*
+ * Stores notification preferences for individual contacts.
+ */
+
 /**
  * Represents a user's notification preferences for a contact.
  *
@@ -26,10 +30,8 @@ class NotificationPreference(
      * or the temporary mute has not expired.
      */
     fun isMuted(): Boolean {
-        if (!muted) return false
-
-        return mutedUntil?.let {
-            it.compareTo(Timestamp.now()) > 0
+        return muted && mutedUntil?.let {
+            it > Timestamp.now()
         } ?: true
     }
 }

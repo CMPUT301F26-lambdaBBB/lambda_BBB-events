@@ -7,17 +7,24 @@ import androidx.compose.foundation.text.input.insert
 import com.example.lambda_bbb_events.model.formatting.CountryCode
 import com.example.lambda_bbb_events.model.formatting.formatLocalNumber
 
+/*
+ * Defines transformations for phone number fields.
+ */
+
 /**
  * Keeps only digits in a phone number field, up to [maxLength] of them.
  *
  * Runs on everything typed or pasted, so "(780) 555-0123" is kept as "7805550123".
  *
- * @param maxLength The most digits the number can have.
+ * @property maxLength The most digits the number can have.
  */
 class PhoneDigitsInputTransformation(
     private val maxLength: Int
 ) : InputTransformation {
 
+    /**
+     * Removes non-digit characters and limits the number to [maxLength] digits.
+     */
     override fun TextFieldBuffer.transformInput() {
         val typed = asCharSequence().toString()
         val digits = typed.filter { it.isDigit() }.take(maxLength)

@@ -22,6 +22,10 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
+/*
+ * Displays a reusable screen title with optional navigation and notification buttons.
+ */
+
 /**
  * Displays a screen title with optional back and notification buttons.
  *

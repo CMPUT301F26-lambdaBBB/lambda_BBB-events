@@ -21,6 +21,8 @@ import kotlinx.coroutines.tasks.await
 
 /**
  * Handles the data in the Firestore database for the [WaitlistEntry] class.
+ *
+ * @param db The Firestore database instance.
  */
 class WaitlistEntryRepository(
     db: FirebaseFirestore = Firebase.firestore
@@ -30,11 +32,28 @@ class WaitlistEntryRepository(
         startListening()
     }
 
+    /**
+     * Gets the ID of a waitlist entry.
+     *
+     * @param item The waitlist entry.
+     * @return The entry ID.
+     */
     override fun idOf(item: WaitlistEntry) = item.entryId
 
+    /**
+     * Converts a Firestore document into a waitlist entry.
+     *
+     * @param document The Firestore document to convert.
+     * @return The waitlist entry, or null if conversion fails.
+     */
     override fun fromDocument(document: DocumentSnapshot): WaitlistEntry? =
         document.toObject(WaitlistEntry::class.java)
 
+    /**
+     * Logs an error that occurs while listening for Firestore updates.
+     *
+     * @param error The Firestore error.
+     */
     override fun onListenError(error: FirebaseFirestoreException) {
         Log.e("WaitlistEntryRepo", "listener error", error)
     }

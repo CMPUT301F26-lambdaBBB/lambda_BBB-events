@@ -28,6 +28,7 @@ data class AndroidAppIdentity(val packageName: String, val certificateSha1: Stri
         /**
          * Reads the identity of the running app.
          *
+         * @param context The Android context used to read the app's signing certificate.
          * @return The identity, or `null` if the app's signature cannot be read.
          */
         fun of(context: Context): AndroidAppIdentity? {
@@ -51,7 +52,12 @@ data class AndroidAppIdentity(val packageName: String, val certificateSha1: Stri
             return info.signatures?.firstOrNull()
         }
 
-        /** Formats the SHA-1 of [bytes] the way Google expects it. */
+        /**
+         * Formats the SHA-1 of [bytes] the way Google expects it.
+         *
+         * @param bytes The certificate bytes to hash.
+         * @return The SHA-1 hash in uppercase hexadecimal.
+         */
         internal fun sha1Hex(bytes: ByteArray): String =
             MessageDigest.getInstance("SHA-1").digest(bytes).joinToString("") { "%02X".format(it) }
     }

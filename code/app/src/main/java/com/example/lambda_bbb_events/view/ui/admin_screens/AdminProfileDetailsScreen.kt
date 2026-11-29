@@ -70,7 +70,7 @@ import kotlinx.coroutines.launch
  * It is not offered on the admin's own profile.
  *
  * Promoting is only offered for users who are not admins yet, and needs the admin password.
- * Afterwards the screen stays open and shows the new role.
+ * Afterwards, the screen stays open and shows the new role.
  *
  * Removing also deletes the user's active lotteries and archives their campsites, then goes
  * back to the previous screen.
@@ -80,15 +80,14 @@ import kotlinx.coroutines.launch
  * @param navController Handles screen navigation.
  * @param controllers All the app controllers, for reading and changing the user.
  * @param userId The device ID of the user to show.
- *
- * Reference:
- * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
- * https://claude.com/claude-code
- * The Message button was added with the help of this AI tool.
- * Prompts:
- * - "Okay so there are no conversations yet so can I have admins be able to message users from
- *   the profile admin screen"
  */
+//Reference:
+//Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+//https://claude.com/claude-code
+//The Message button was added with the help of this AI tool.
+//Prompts:
+//- "Okay so there are no conversations yet so can I have admins be able to message users from
+//   the profile admin screen"
 @Composable
 fun AdminProfileDetailsScreen(
     navController: NavController,

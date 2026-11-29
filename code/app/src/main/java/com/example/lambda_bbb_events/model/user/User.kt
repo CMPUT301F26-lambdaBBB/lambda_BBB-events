@@ -9,8 +9,13 @@ package com.example.lambda_bbb_events.model.user
  * Defines the roles available to users in the application.
  */
 enum class UserRole {
+    /** A user who uses the app as a customer, searching for campsites and making reservations. */
     ENTRANT,
+
+    /** A user who made campsite listings. */
     OWNER,
+
+    /** A user who has admin permission to manage the application and campsites. */
     ADMIN
 }
 

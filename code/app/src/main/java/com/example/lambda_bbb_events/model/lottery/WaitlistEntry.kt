@@ -40,8 +40,9 @@ data class WaitlistEntry (
     init {
         require(numberOfGuests >= 1) { "numberOfGuests must be at least 1" }
     }
+
     /**
-     * Updates the waitlist entry status to "declined".
+     * Updates the waitlist entry status to [WaitlistStatus.DECLINED].
      */
     fun declineEntry() {
         status = WaitlistStatus.DECLINED

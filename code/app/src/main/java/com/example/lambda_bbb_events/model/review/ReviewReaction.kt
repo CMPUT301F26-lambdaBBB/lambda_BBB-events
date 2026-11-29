@@ -20,7 +20,11 @@ data class ReviewReaction(
     val reactorId: String = "",
     val emoji: String = ""
 ) {
-    /** Whether the reaction has the right ID for its review and user, and an allowed emoji. */
+    /**
+     * Whether the reaction has the right ID for its review and user, and an allowed emoji.
+     *
+     * @return 'true' if reaction is valid, and 'false' if otherwise.
+     */
     @Exclude
     fun isValid(): Boolean {
         return reviewId.isNotBlank() && reactorId.isNotBlank() &&

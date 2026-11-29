@@ -30,6 +30,10 @@ import com.example.lambda_bbb_events.view.ui.components.admin.AdminScreenTitleWi
 import com.example.lambda_bbb_events.view.ui.components.admin.AdminToolTile
 import com.example.lambda_bbb_events.view.ui.components.admin.NoAccessMessage
 
+/*
+ * Displays the admin home screen and provides navigation to admin tools.
+ */
+
 /**
  * Displays the home screen for admins. Contains admin tools and recent activity sections.
  *

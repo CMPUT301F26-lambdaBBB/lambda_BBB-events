@@ -33,7 +33,7 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigat
 import com.example.lambda_bbb_events.view.ui.components.profile.ToggleButton
 import com.example.lambda_bbb_events.view.ui.components.common.quickToast
 import kotlinx.coroutines.launch
-import com.example.lambda_bbb_events.model.notification.Notification
+import com.example.lambda_bbb_events.model.notifications.Notification
 
 /*
 Provides togglable button to turn on or turn off notifications

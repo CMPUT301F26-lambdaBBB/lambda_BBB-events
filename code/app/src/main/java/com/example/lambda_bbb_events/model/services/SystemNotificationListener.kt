@@ -4,8 +4,8 @@ import android.util.Log
 import com.example.lambda_bbb_events.controller.NotificationController
 import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
 import com.example.lambda_bbb_events.model.reservation.ReservationStatus
-import com.example.lambda_bbb_events.model.notification.Notification
-import com.example.lambda_bbb_events.model.notification.NotificationCategory
+import com.example.lambda_bbb_events.model.notifications.Notification
+import com.example.lambda_bbb_events.model.notifications.NotificationCategory
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.MetadataChanges
@@ -24,9 +24,9 @@ import kotlinx.coroutines.launch
  * Displays Android notifications according to the user's
  * notification category preferences.
  *
- * @param notificationController Controller responsible for
+ * @property notificationController Controller responsible for
  * displaying system notifications.
- * @param db Firestore database instance.
+ * @property db Firestore database instance.
  */
 class SystemNotificationListener(
     private val notificationController: NotificationController,
@@ -36,7 +36,7 @@ class SystemNotificationListener(
     /**
      * Starts listening for system notification events.
      *
-     * Listeners are removed when the coroutine is cancelled.
+     * Listeners are removed when the coroutine is canceled.
      *
      * @param userId Device ID of the current user.
      */

@@ -14,8 +14,14 @@ import com.example.lambda_bbb_events.model.repository.ImageRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/*
+ * Prepares images for storage and loads them back for display.
+ */
+
 /**
  * Prepares images for storage and loads them back for display.
+ *
+ * @property imageRepository The repository used to store and retrieve image data.
  */
 class ImageProcessor(
     private val imageRepository: ImageRepository = ImageRepository()
@@ -29,6 +35,10 @@ class ImageProcessor(
          * [targetWidth] by [targetHeight] pixel area. A `null` or non-positive target places
          * no limit on that dimension.
          *
+         * @param sourceWidth The original image width in pixels.
+         * @param sourceHeight The original image height in pixels.
+         * @param targetWidth The target width, or null for no width limit.
+         * @param targetHeight The target height, or null for no height limit.
          * @return The sample size, or 1 if neither target is given.
          */
         fun sampleSizeFor(sourceWidth: Int, sourceHeight: Int, targetWidth: Int?, targetHeight: Int?): Int {
@@ -51,7 +61,10 @@ class ImageProcessor(
     }
 
     /**
+     * Scales an image down to fit within the maximum dimensions.
      *
+     * @param image The image to scale.
+     * @return The scaled image.
      */
     fun downscaleImage(image: Bitmap): Bitmap {
         val maxWidth = 1440
@@ -62,7 +75,11 @@ class ImageProcessor(
     }
 
     /**
+     * Splits an image into JPEG chunks.
      *
+     * @param imageId The ID of the image.
+     * @param bitmap The image to split.
+     * @return The image chunks, ordered by priority.
      */
     fun splitImage(imageId: String, bitmap: Bitmap): List<ImageChunk> {
         if (bitmap.width <= 0 || bitmap.height <= 0) {
@@ -93,6 +110,8 @@ class ImageProcessor(
      *
      * @param chunks The chunks of a single image.
      * @param sampleSize Decodes every chunk at 1/[sampleSize] of its size. Must be a power of 2.
+     * @return The reconstructed image.
+     *
      */
     fun rebuildImage(
         chunks: List<ImageChunk>,
