@@ -231,13 +231,14 @@ service cloud.firestore {
     }
 
     // Firebase Cloud Messaging registration tokens.
-    // Prevents unauthorized clients from reading,
-    // modifying, or deleting device registration tokens.
-    //
-    // Trusted backend services using the Firebase Admin SDK
-    // can still access this collection.
+    // The app writes its own token; only Cloud Functions (Admin SDK) read it.
     match /fcmTokens/{deviceId} {
-      allow read, write: if false;
+      allow read, delete: if false;
+      allow create, update:
+        if request.resource.data.keys().hasOnly(['token', 'updatedAt'])
+        && request.resource.data.token is string
+        && request.resource.data.token.size() > 0
+        && request.resource.data.updatedAt == request.time;
     }
   }
 }
