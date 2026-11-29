@@ -1,10 +1,16 @@
 package com.example.lambda_bbb_events.model.repository
 
+import android.util.Log
 import com.example.lambda_bbb_events.model.admin.AdminLog
 import com.example.lambda_bbb_events.model.admin.LogType
+import com.example.lambda_bbb_events.model.user.Admin
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.snapshots
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 /*
  * Retrieves admin notification and message logs from Firebase.
@@ -38,9 +44,15 @@ class AdminLogRepository(
      *
      * @return A list of notification logs.
      */
-    fun getNotificationLogs(): List<AdminLog> {
-        // TODO: Retrieve notification logs once implemented.
-        return emptyList()
+    suspend fun getNotificationLogs(currentOffset: Int, offsetAmount: Int): Flow<MutableList<AdminLog>> {
+        val logs = notificationLogsRef.orderBy("timestamp", Query.Direction.DESCENDING)
+            .startAfter(currentOffset * offsetAmount)
+            .limit(offsetAmount.toLong())
+            .snapshots()
+            .map { doc ->
+                doc.toObjects(AdminLog::class.java)
+            }
+        return logs
     }
 
     /**

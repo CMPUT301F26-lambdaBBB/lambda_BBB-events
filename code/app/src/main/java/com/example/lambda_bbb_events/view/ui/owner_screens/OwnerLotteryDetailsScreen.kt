@@ -45,6 +45,8 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.lottery.EntryStatusPill
 import com.example.lambda_bbb_events.view.ui.components.lottery.OwnerLotteryCard
 import com.example.lambda_bbb_events.view.ui.components.lottery.formatSingleDate
+import com.example.lambda_bbb_events.view.ui.components.messaging.WaitlistMessageButton
+import com.example.lambda_bbb_events.controller.GroupMessageSender
 import kotlinx.coroutines.launch
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
@@ -229,6 +231,15 @@ fun OwnerLotteryDetailsScreen(
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
+                }
+
+                if (entries.isNotEmpty()) {
+                    item {
+                        WaitlistMessageButton(
+                            entries = entries,
+                            sender = remember { GroupMessageSender(controllers.users) }
+                        )
+                    }
                 }
 
                 if (entries.isEmpty()) {

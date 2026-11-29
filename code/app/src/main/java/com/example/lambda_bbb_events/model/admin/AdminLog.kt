@@ -1,5 +1,8 @@
 package com.example.lambda_bbb_events.model.admin
 
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.firestore
+
 /**
  * Represents the types of logs available to an administrator.
  */
@@ -76,4 +79,11 @@ data class AdminLog(
         get() = campsiteName.ifBlank {
             "Unknown campsite"
         }
+
+    /**
+     * Downloads all notification info in selectable amounts.
+     */
+
+    suspend fun downloadNotifications(offsetAmount: Int) {
+    }
 }
