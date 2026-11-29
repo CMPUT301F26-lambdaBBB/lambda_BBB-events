@@ -11,10 +11,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
-/*
- * Maintains the observable campsite cache and coordinates persistence with the repositories.
- */
-
 /**
  * Maintains the observable campsite cache and coordinates persistence with the repositories.
  *

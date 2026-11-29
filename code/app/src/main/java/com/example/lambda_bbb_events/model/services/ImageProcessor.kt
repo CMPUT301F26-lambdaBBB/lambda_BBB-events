@@ -14,10 +14,6 @@ import com.example.lambda_bbb_events.model.repository.ImageRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/*
- * Prepares images for storage and loads them back for display.
- */
-
 /**
  * Prepares images for storage and loads them back for display.
  *

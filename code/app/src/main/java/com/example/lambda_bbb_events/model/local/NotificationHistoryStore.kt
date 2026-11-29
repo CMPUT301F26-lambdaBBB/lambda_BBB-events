@@ -8,10 +8,6 @@ import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
-/*
- * Stores notification history locally for each user.
- */
-
 /**
  * Stores notification history locally for each user.
  *
