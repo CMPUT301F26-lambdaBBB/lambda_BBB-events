@@ -12,8 +12,8 @@ import java.time.LocalDate
 enum class ReservationFilter {
     ALL,        // all reservations
     UPCOMING,   // status: pending or confirmed and the stay has not ended
-    PAST,       // status: not cancelled or rejected and the stay has ended
-    CANCELLED   // status: cancelled by the entrant or rejected by the owner
+    PAST,       // status: not canceled or rejected and the stay has ended
+    CANCELLED   // status: canceled by the entrant or rejected by the owner
 }
 
 /**
@@ -36,7 +36,7 @@ class ReservationController(
     }
 
     /**
-     * Cancels a reservation by updating its status to CANCELLED.
+     * Cancels a reservation by updating its status to "CANCELED".
      *
      * @param reservation The reservation to cancel.
      */
@@ -114,7 +114,7 @@ class ReservationController(
      * @param filter The filter of reservations to return.
      * @return The list of matching reservations.
      */
-    suspend fun getReservationsForCampsite(
+    fun getReservationsForCampsite(
         campsiteId: String,
         filter: ReservationFilter
     ): List<Reservation> {

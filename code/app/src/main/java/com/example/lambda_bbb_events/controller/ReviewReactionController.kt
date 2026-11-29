@@ -17,6 +17,7 @@ class ReviewReactionController(
      * Checks if a user can react to reviews. Anyone who is signed in can.
      *
      * @param user The user, or `null` if nobody is signed in.
+     * @return `true` if the user is signed in, `false` otherwise.
      */
     fun canReact(user: User?): Boolean = user != null
 
@@ -25,6 +26,7 @@ class ReviewReactionController(
      * [ReviewReaction.EMOJIS]. Emojis nobody picked are left out.
      *
      * @param review The review.
+     * @return A map of emojis to their reaction counts.
      */
     fun reactionCounts(review: Review): Map<String, Int> {
         val reactions = reactionRepository.getReactionsFor(review.reviewId)
@@ -77,10 +79,7 @@ class ReviewReactionController(
      * @return `true` if the reaction was removed, `false` otherwise.
      */
     suspend fun removeReaction(review: Review, user: User?): Boolean {
-        if (user == null) {
-            return false
-        }
-        return try {
+        return user != null && try {
             reactionRepository.delete(ReviewReaction.idFor(review.reviewId, user.deviceId))
             true
         } catch (_: Exception) {

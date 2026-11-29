@@ -61,7 +61,7 @@ class AdminLogController(
      * The original identifiers are preserved for internal use.
      *
      * @param logs The logs containing user and campsite identifiers.
-     * @param profileNames A map of user IDs to user names.
+     * @param profileNames A map of user IDs to usernames.
      * @param campsiteNames A map of campsite IDs to campsite names.
      * @return A list of logs containing resolved display names.
      */

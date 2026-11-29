@@ -187,7 +187,7 @@ class LotteryController(
      * @param bookingEnd The end date of the booking period.
      * @param numberOfWinnersString The number of winners of the lottery (as a string).
      * @param waitlistCapacityString The maximum number of entries (as a string).
-     * @return `null` if the lottery was created successfully. An error message otherwise.
+     * @return `null` if the lottery was updated successfully. An error message otherwise.
      */
     suspend fun updateLottery(
         lotteryId: String,
@@ -297,6 +297,7 @@ class LotteryController(
      * Deletes a lottery.
      *
      * @param lottery The lottery to delete.
+     * @throws Exception if deleting lottery fails.
      */
     suspend fun deleteLottery(lottery: Lottery) {
         lotteryRepository.deleteLottery(lottery)
@@ -311,6 +312,7 @@ class LotteryController(
      * @param ownerId The device ID of the owner.
      * @param campsiteName Gets a campsite's name from its ID, for the message, or `null` if unknown.
      * @return The number of winners sent a message.
+     * @throws Exception if retrieving lotteries or cancelling a lottery or notifying winners fails.
      */
     suspend fun cancelLotteriesOfDeletedOwner(
         ownerId: String,
@@ -358,7 +360,7 @@ class LotteryController(
     }
 
     /**
-     * Gets the lotteries of a campsite that match a filter.
+     * Returns  the lotteries of a campsite that match a filter.
      *
      * @param campsiteId The `campsiteId` to search for.
      * @param filter Which lotteries to return. The default is only the active ones.
@@ -459,6 +461,7 @@ class LotteryController(
      *
      * @param lottery The lottery being accepted.
      * @param ownerId The device ID of the owner accepting.
+     * @throws Exception if updating the lottery fails.
      */
     suspend fun acceptLotteryRequest(lottery: Lottery, ownerId: String) {
         lotteryRepository.updateLottery(
@@ -470,6 +473,7 @@ class LotteryController(
      * Declines a lottery request. This cancels the whole lottery.
      *
      * @param lottery The lottery being declined.
+     * @throws Exception if updating the lottery fails.
      */
     suspend fun declineLotteryRequest(lottery: Lottery) {
         lotteryRepository.updateLottery(lottery.copy(status = LotteryStatus.CANCELLED))

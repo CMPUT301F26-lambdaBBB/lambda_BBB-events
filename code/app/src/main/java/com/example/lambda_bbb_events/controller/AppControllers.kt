@@ -19,11 +19,12 @@ import com.example.lambda_bbb_events.model.services.PlaceSearch
  * @property reviewReplies Controller for the replies under reviews.
  * @property reviewReactions Controller for the emoji reactions to reviews.
  * @property places Searches for places by name.
+ * @property notifications Controller for notification operations.
  * @property messages Controller for messaging operations.
- * @property notificationPreferences Controller for notification preferences.
- * @property messageNotifications Controller for incoming message alerts.
+ * @property notificationPreferences Controller for notification preferences from individual messaging contacts
+ * @property messageNotifications Controller for incoming android alerts for eligible incoming messages.
  * @property adminLogs Controller for administrative notification and message logs.
- * @property adminLotteries Controller for admin-only lottery actions.
+ * @property adminLotteries Controller for administrating lottery actions.
  */
 class AppControllers(
     val users: UserController,
@@ -38,13 +39,10 @@ class AppControllers(
     val places: PlaceSearch = FallbackPlaceSearch(),
     val notifications: NotificationController,
     val messages: MessageController = MessageController(users),
-    /** Manages preferences for notifications from individual messaging contacts. */
     val notificationPreferences: NotificationPreferenceController =
         NotificationPreferenceController(users),
-    /** Posts Android notifications for eligible incoming messages. */
     val messageNotifications: MessageNotificationController =
         MessageNotificationController(users),
     val adminLogs: AdminLogController = AdminLogController(),
-    /** Coordinates administrator actions for running lotteries. */
     val adminLotteries: AdminLotteryController = AdminLotteryController()
 )
