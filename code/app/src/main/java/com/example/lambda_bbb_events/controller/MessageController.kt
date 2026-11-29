@@ -3,8 +3,8 @@ package com.example.lambda_bbb_events.controller
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.example.lambda_bbb_events.model.Message
-import com.example.lambda_bbb_events.model.Conversation
+import com.example.lambda_bbb_events.model.message.Message
+import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.model.message.ConversationType
 import com.example.lambda_bbb_events.model.repository.MessageRepository
 import com.example.lambda_bbb_events.model.repository.ConversationRepository

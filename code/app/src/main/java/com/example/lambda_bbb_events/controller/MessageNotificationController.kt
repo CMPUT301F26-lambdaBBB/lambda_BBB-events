@@ -13,8 +13,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.lambda_bbb_events.MainActivity
 import com.example.lambda_bbb_events.R
-import com.example.lambda_bbb_events.model.Conversation
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Conversation
+import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.model.repository.NotificationPreferenceRepository
 
 /**

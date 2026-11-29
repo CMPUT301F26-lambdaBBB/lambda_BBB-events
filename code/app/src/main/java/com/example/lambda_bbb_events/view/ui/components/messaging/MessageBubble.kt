@@ -25,7 +25,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Message
 import java.text.SimpleDateFormat
 
 /**

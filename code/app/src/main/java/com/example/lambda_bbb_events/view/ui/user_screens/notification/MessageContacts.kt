@@ -1,6 +1,6 @@
 package com.example.lambda_bbb_events.view.ui.user_screens.notification
 
-import com.example.lambda_bbb_events.model.Conversation
+import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.model.message.ConversationType
 import com.example.lambda_bbb_events.model.message.MessagingAccess
 import com.example.lambda_bbb_events.model.user.User

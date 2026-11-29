@@ -5,7 +5,7 @@ import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.LotteryStatus
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
 import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.model.reservation.Reservation
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.DocumentSnapshot

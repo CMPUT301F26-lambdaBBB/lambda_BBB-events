@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.model.Conversation
+import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 import java.text.SimpleDateFormat
 

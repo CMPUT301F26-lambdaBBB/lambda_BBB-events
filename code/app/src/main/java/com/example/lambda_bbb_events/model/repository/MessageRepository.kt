@@ -1,7 +1,7 @@
 package com.example.lambda_bbb_events.model.repository
 
-import com.example.lambda_bbb_events.model.Conversation
-import com.example.lambda_bbb_events.model.Message
+import com.example.lambda_bbb_events.model.message.Conversation
+import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.LotteryStatus
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry

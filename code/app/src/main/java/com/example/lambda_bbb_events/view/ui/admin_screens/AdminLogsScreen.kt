@@ -13,8 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.model.AdminLog
-import com.example.lambda_bbb_events.model.LogType
+import com.example.lambda_bbb_events.model.admin.AdminLog
+import com.example.lambda_bbb_events.model.admin.LogType
 import com.example.lambda_bbb_events.model.user.UserRole
 import com.example.lambda_bbb_events.view.ui.components.admin.NoAccessMessage
 import com.example.lambda_bbb_events.view.ui.components.logs.AdminLogCard

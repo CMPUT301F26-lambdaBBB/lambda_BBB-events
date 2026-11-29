@@ -1,6 +1,5 @@
-package com.example.lambda_bbb_events.model
+package com.example.lambda_bbb_events.model.message
 
-import com.example.lambda_bbb_events.model.message.ConversationType
 import com.google.firebase.Timestamp
 
 /*
@@ -8,6 +7,7 @@ import com.google.firebase.Timestamp
  * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
  * https://claude.com/claude-code
  * This whole file was written with the help of this AI tool.
+ * Prompts:
  * Prompts:
  * - "Now on the notification page as well. Please also remove the profile duplication bug. Also
  *   please fix the way the admins work since it seems all admins share an account. One more thing
