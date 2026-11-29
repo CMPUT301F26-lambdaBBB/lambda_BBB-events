@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
 /*
- * Stores the campsites the user has viewed on this device.
+ * Provides local storage for recently viewed campsites and device settings.
  */
 
 /**
@@ -38,16 +38,30 @@ class InMemoryRecentlyViewedStore : RecentlyViewedStore {
     /** When each campsite was last viewed, keyed by campsite ID. */
     private val views = mutableMapOf<String, Long>()
 
+
+    /**
+     * Loads the most recently viewed campsite IDs.
+     *
+     * @param limit The maximum number of IDs to load.
+     * @return The campsite IDs, sorted by most recently viewed.
+     */
     override fun load(limit: Int): List<String> {
         val newestFirst = views.entries.sortedByDescending { it.value }
 
         val ids = mutableListOf<String>()
-        for (entry in newestFirst.take(limit)) {
-            ids.add(entry.key)
+        for ((key) in newestFirst.take(limit)) {
+            ids.add(key)
         }
         return ids
     }
 
+    /**
+     * Records a campsite view, keeping only the most recent views.
+     *
+     * @param campsiteId The ID of the viewed campsite.
+     * @param viewedAt The time the campsite was viewed, in milliseconds.
+     * @param limit The maximum number of views to keep.
+     */
     override fun record(campsiteId: String, viewedAt: Long, limit: Int) {
         views[campsiteId] = viewedAt
 
@@ -71,34 +85,52 @@ class InMemoryRecentlyViewedStore : RecentlyViewedStore {
  *
  * @param context The application context.
  * @param name The database file name, or `null` for a database held in memory.
- *
- * Reference:
- * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
- * https://claude.com/claude-code
- * Changed with the help of this AI tool (settings table, version 2 upgrade).
- * Prompts:
- * - "Okay so one thing I found was that dark mode doesn't stay if you select dark mode within
- *   the app. it disapears after app resets. Let's save it into the sqlite3 db we already have."
- * - "Please make sure to also document and cite your changes."
  */
 class LocalDatabase(
+
+//    Reference:
+//    Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+//    https://claude.com/claude-code
+//    Changed with the help of this AI tool (settings table, version 2 upgrade).
+//    Prompts:
+//      - "Okay so one thing I found was that dark mode doesn't stay if you select dark mode within
+//          the app. it disappears after app resets. Let's save it into the sqlite3 db we already have."
+//      - "Please make sure to also document and cite your changes."
     context: Context,
     name: String? = DATABASE_NAME
 ) : SQLiteOpenHelper(context, name, null, DATABASE_VERSION) {
 
     companion object {
+        /** The name of the local database file. */
         const val DATABASE_NAME = "lambda_local.db"
+
+        /** The current database version. */
         const val DATABASE_VERSION = 2
 
+        /** The recently viewed campsites table. */
         const val RECENTLY_VIEWED_TABLE = "recently_viewed"
+
+        /** The campsite ID column. */
         const val COLUMN_CAMPSITE_ID = "campsite_id"
+
+        /** The column with data when a campsite was viewed. */
         const val COLUMN_VIEWED_AT = "viewed_at"
 
+        /** The device settings table. */
         const val SETTINGS_TABLE = "settings"
+
+        /** The setting's key column. */
         const val COLUMN_KEY = "key"
+
+        /** The setting's value column. */
         const val COLUMN_VALUE = "value"
     }
 
+    /**
+     * Creates the recently viewed and settings tables.
+     *
+     * @param db The database in which to create the tables.
+     */
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """
@@ -114,6 +146,10 @@ class LocalDatabase(
     /**
      * Adds the settings table to databases made before version 2,
      * keeping the recently viewed campsites already saved.
+     *
+     * @param db The database to upgrade.
+     * @param oldVersion The previous database version.
+     * @param newVersion The new database version.
      */
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) {
@@ -143,12 +179,18 @@ class LocalDatabase(
  *
  * Calls read and write the disk, so they should be made off the main thread.
  *
- * @param database The local database to store views in.
+ * @property database The local database used to store campsite views.
  */
 class SqliteRecentlyViewedStore(
     private val database: LocalDatabase
 ) : RecentlyViewedStore {
 
+    /**
+     * Loads the most recently viewed campsite IDs.
+     *
+     * @param limit The maximum number of IDs to load.
+     * @return The campsite IDs, sorted by most recently viewed.
+     */
     override fun load(limit: Int): List<String> {
         val ids = mutableListOf<String>()
         val cursor = database.readableDatabase.query(
@@ -168,6 +210,13 @@ class SqliteRecentlyViewedStore(
         return ids
     }
 
+    /**
+     * Records a campsite view, keeping only the most recent views.
+     *
+     * @param campsiteId The ID of the viewed campsite.
+     * @param viewedAt The time the campsite was viewed, in milliseconds.
+     * @param limit The maximum number of views to keep.
+     */
     override fun record(campsiteId: String, viewedAt: Long, limit: Int) {
         val db = database.writableDatabase
         db.beginTransaction()

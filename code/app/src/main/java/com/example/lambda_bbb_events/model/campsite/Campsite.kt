@@ -49,6 +49,8 @@ data class Campsite(
 ) {
     /**
      * Whether the campsite has a real location. Campsites saved without one have 0, 0.
+     *
+     * @return `true` if the campsite has a location, `false` if otherwise.
      */
     fun hasLocation(): Boolean = latitude != 0.0 || longitude != 0.0
 
@@ -56,9 +58,17 @@ data class Campsite(
      * Gets the total points the campsite has received from reviews: every reviewer's stars
      * added together, which is the average rating times the number of reviews. For example,
      * 30 reviews averaging 4.5 stars give 135 points.
+     *
+     * @return The total review points.
      */
     fun totalPoints(): Float = rating * ratingCount
 
+    /**
+     * Checks whether this campsite is equal to another object.
+     *
+     * @param other The object to compare with 'this' campsite.
+     * @return `true` if the objects are equal, `false` otherwise.
+     */
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is Campsite) return false
@@ -68,6 +78,11 @@ data class Campsite(
                 campsiteName == other.campsiteName
     }
 
+    /**
+     * Generates a hash code for this campsite.
+     *
+     * @return The hash code of this campsite.
+     */
     override fun hashCode(): Int {
         var result = campsiteId.hashCode()
         result = 31 * result + ownerId.hashCode()

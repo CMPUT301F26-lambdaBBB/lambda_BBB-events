@@ -20,7 +20,7 @@ interface SessionStore {
 /**
  * Keeps the logged out state in memory only. Used in tests, where nothing is saved.
  *
- * @param loggedOut Whether the user starts logged out.
+ * @property loggedOut Whether the user is currently logged out.
  */
 class InMemorySessionStore(override var loggedOut: Boolean = false) : SessionStore
 
@@ -33,6 +33,9 @@ class SharedPreferencesSessionStore(context: Context) : SessionStore {
     private val preferences =
         context.getSharedPreferences("session", Context.MODE_PRIVATE)
 
+    /**
+     * Whether the user has logged out on this device.
+     */
     override var loggedOut: Boolean
         get() = preferences.getBoolean(KEY_LOGGED_OUT, false)
         set(value) {

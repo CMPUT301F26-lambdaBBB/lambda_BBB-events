@@ -26,13 +26,26 @@ data class ImageMetaData(
     val focusY: Float = 0.5f
 )
 
-/** Stores one encoded image band and its position in the reconstructed image. */
+/**
+ * Stores one encoded image band and its position in the reconstructed image.
+ *
+ * @property imageId The ID of the image this chunk belongs to.
+ * @property priority The position of this chunk in the reconstructed image.
+ * @property bandHeight The height of this image band.
+ * @property imageBytes The encoded image data.
+ */
 data class ImageChunk(
     val imageId: String = "",
     val priority: Int = 0,
     val bandHeight: Int = 0,
     val imageBytes: ByteArray = byteArrayOf()
 ) {
+    /**
+     * Checks whether this image chunk is equal to another object.
+     *
+     * @param other The object to compare with this image chunk.
+     * @return `true` if both chunks have the same image ID and priority, `false` otherwise.
+     */
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is ImageChunk) return false
@@ -40,6 +53,11 @@ data class ImageChunk(
         return imageId == other.imageId && priority == other.priority
     }
 
+    /**
+     * Generates a hash code based on the image ID and priority.
+     *
+     * @return The hash code of this image chunk.
+     */
     override fun hashCode(): Int {
         var result = imageId.hashCode()
         result = 31 * result + priority
