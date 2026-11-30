@@ -3,6 +3,9 @@ package com.example.lambda_bbb_events.ui.campsites
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -54,8 +57,8 @@ class FilterPageUITest {
         showResultsCalled = false
         // Remembers the filters like the real controller
         every { campsiteController.filters } answers { filters }
-        every { campsiteController.applyFilters(any(), any(), any(), any(), any()) } answers {
-            filters = CampsiteFilters(arg(0), arg(1), arg(2), arg(3), arg(4))
+        every { campsiteController.applyFilters(any(), any(), any(), any(), any(), any()) } answers {
+            filters = CampsiteFilters(arg(0), arg(1), arg(2), arg(3), arg(4), arg(5))
             emptyMap()
         }
         every { campsiteController.guestOptions } answers { guestOptions }
@@ -314,6 +317,7 @@ class FilterPageUITest {
     fun ratingInputWorks() {
         composeTestRule
             .onNodeWithTag("ratingStar3")
+            .performScrollTo()
             .performClick()
 
         composeTestRule.onNodeWithTag("ratingStar1").assertIsSelected()
@@ -335,5 +339,85 @@ class FilterPageUITest {
         composeTestRule.runOnIdle {
             assertTrue(showResultsCalled)
         }
+    }
+
+    /** The text under the area map. */
+    private fun areaSummary(): String =
+        composeTestRule.onNodeWithTag("areaSummary")
+            .fetchSemanticsNode()
+            .config[SemanticsProperties.Text]
+            .joinToString("") { it.text }
+
+    /**
+     * Taps the middle of the area map until an area is placed, since the map takes a moment to
+     * load before it reports taps.
+     */
+    private fun placeArea() {
+        composeTestRule.onNodeWithTag("areaMap").performScrollTo()
+        repeat(MAP_TAP_ATTEMPTS) {
+            composeTestRule.onNodeWithTag("areaMap").performTouchInput { click(center) }
+            composeTestRule.waitForIdle()
+            if (areaSummary().startsWith("Within")) return
+            Thread.sleep(MAP_TAP_WAIT_MS)
+        }
+        throw AssertionError("Tapping the map never placed an area")
+    }
+
+    @Test
+    fun areaStartsUnchosen() {
+        composeTestRule.onNodeWithTag("areaSummary").performScrollTo()
+
+        assertTrue(areaSummary().startsWith("Tap the map"))
+    }
+
+    @Test
+    fun tappingTheMapPlacesAnArea() {
+        placeArea()
+
+        composeTestRule.onNodeWithTag("areaRadiusHandle").assertIsDisplayed()
+    }
+
+    @Test
+    fun draggingTheHandleResizesTheArea() {
+        placeArea()
+        val before = areaSummary()
+
+        composeTestRule.onNodeWithTag("areaRadiusHandle").performTouchInput {
+            swipe(start = center, end = center + Offset(HANDLE_DRAG_PX, 0f), durationMillis = 500)
+        }
+        composeTestRule.waitForIdle()
+
+        assertTrue("Expected the radius to change from \"$before\"", areaSummary() != before)
+    }
+
+    @Test
+    fun resettingTheAreaClearsIt() {
+        placeArea()
+
+        composeTestRule.onNodeWithTag("areaResetButton").performScrollTo().performClick()
+
+        assertTrue(areaSummary().startsWith("Tap the map"))
+    }
+
+    @Test
+    fun showResultsAppliesTheArea() {
+        placeArea()
+
+        composeTestRule.onNodeWithTag("showResultsButton").performScrollTo().performClick()
+
+        composeTestRule.runOnIdle {
+            assertTrue(filters.area != null)
+        }
+    }
+
+    private companion object {
+        /** How many times [placeArea] taps before giving up. */
+        const val MAP_TAP_ATTEMPTS = 15
+
+        /** How long [placeArea] waits between taps for the map to load. */
+        const val MAP_TAP_WAIT_MS = 1000L
+
+        /** How far the handle is dragged outwards in the resize test. */
+        const val HANDLE_DRAG_PX = 150f
     }
 }

@@ -13,6 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.controller.CampsiteController
+import com.example.lambda_bbb_events.model.campsite.SearchArea
+import com.example.lambda_bbb_events.view.ui.components.map.AreaMap
+import java.util.Locale
 import com.example.lambda_bbb_events.model.formatting.parseDateOrNull
 import com.example.lambda_bbb_events.view.ui.components.rating.PickRatingStars
 import com.example.lambda_bbb_events.view.ui.components.calendar.DatePickerField
@@ -48,6 +51,7 @@ fun HomeCampsiteFilter(
     var fromDate by remember { mutableStateOf(applied.startDate?.toString() ?: "") }
     var toDate by remember { mutableStateOf(applied.endDate?.toString() ?: "") }
     var location by remember { mutableStateOf(applied.location) }
+    var area by remember { mutableStateOf(applied.area) }
     var chosenGuests by remember { mutableStateOf(applied.guestRange) }
     var rating by remember { mutableIntStateOf(applied.starRating?.roundToInt() ?: 0) }
 
@@ -206,6 +210,17 @@ fun HomeCampsiteFilter(
                 color = MaterialTheme.colorScheme.outlineVariant
             )
 
+            AreaFilterSection(
+                area = area,
+                onAreaChange = { area = it }
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant
+            )
+
             // Number of guests
             FilterHeader(
                 title = "Number of Guests",
@@ -282,7 +297,8 @@ fun HomeCampsiteFilter(
                         endDate = endDate,
                         location = location.trim(),
                         guestRange = guestRange,
-                        starRating = rating.takeIf { it > 0 }?.toDouble()
+                        starRating = rating.takeIf { it > 0 }?.toDouble(),
+                        area = area
                     )
 
                     onShowResults()
@@ -314,6 +330,59 @@ fun HomeCampsiteFilter(
         }
     }
 }
+
+/**
+ * Displays the area filter: a map where tapping places a circle and dragging its edge resizes
+ * it, with a line saying how far the circle reaches.
+ *
+ * @param area The chosen area, or `null` for anywhere.
+ * @param onAreaChange Called with the new area, or `null` when it is reset.
+ */
+@Composable
+private fun AreaFilterSection(
+    area: SearchArea?,
+    onAreaChange: (SearchArea?) -> Unit
+) {
+    FilterHeader(
+        title = "Area",
+        onReset = { onAreaChange(null) },
+        titleTag = "areaLabel",
+        resetTag = "areaResetButton"
+    )
+
+    AreaMap(
+        area = area,
+        onAreaChange = onAreaChange
+    )
+
+    Text(
+        text = areaSummary(area),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier
+            .padding(top = 8.dp)
+            .testTag("areaSummary")
+    )
+}
+
+/**
+ * Describes [area] for the line under the map, with the radius to one decimal place when it is
+ * under [PRECISE_RADIUS_BELOW_KM] kilometres.
+ */
+private fun areaSummary(area: SearchArea?): String {
+    if (area == null) {
+        return "Tap the map to choose an area, then drag the handle to resize it."
+    }
+    val radius = if (area.radiusKm < PRECISE_RADIUS_BELOW_KM) {
+        String.format(Locale.getDefault(), "%.1f", area.radiusKm)
+    } else {
+        area.radiusKm.roundToInt().toString()
+    }
+    return "Within $radius km of the marker"
+}
+
+/** Radii in kilometres below this are shown to one decimal place, since rounding hides them. */
+private const val PRECISE_RADIUS_BELOW_KM = 10.0
 
 /**
  * Displays a filter section heading with a reset button.

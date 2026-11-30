@@ -90,6 +90,20 @@ class LocationSearchUITest {
         composeTestRule.onNodeWithText("Jasper").assertIsDisplayed()
     }
 
+    /** Where the top of the address field is, in pixels from the top of the screen's content. */
+    private fun addressFieldTop(): Float =
+        composeTestRule.onNodeWithTag("create_address").fetchSemanticsNode().boundsInRoot.top
+
+    @Test
+    fun suggestionsCoverWhatIsBelowInsteadOfPushingItDown() {
+        val before = addressFieldTop()
+
+        type("Lake")
+        waitForSuggestions()
+
+        assertEquals(before, addressFieldTop(), 0.5f)
+    }
+
     @Test
     fun choosingAPlaceFillsInTheLocation() {
         form.postalCode = "X0X 0X0"

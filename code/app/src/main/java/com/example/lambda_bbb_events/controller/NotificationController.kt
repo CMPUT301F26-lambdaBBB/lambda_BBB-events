@@ -46,6 +46,9 @@ class NotificationController(
 
     /**
      * Shows a notification if the user and system both allow it.
+     *
+     * Users who opted out of notifications get nothing, not even an entry in their history.
+     *
      * @param notification The notification content.
      * @param category Category used to determine the delivery.
      */
@@ -55,6 +58,8 @@ class NotificationController(
     ) {
         val user = users.currentUser ?: return
 
+        if (!user.notificationsEnabled) return
+
         historyStore.add(
             userId = user.deviceId,
             notification = NotificationHistory(
@@ -63,8 +68,6 @@ class NotificationController(
                 message = notification.message
             )
         )
-
-        if (!user.notificationsEnabled) return
 
         val mode = categoryStore.getMode(
             user.deviceId,

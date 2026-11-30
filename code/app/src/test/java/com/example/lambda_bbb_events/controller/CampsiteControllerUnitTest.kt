@@ -2,7 +2,7 @@ package com.example.lambda_bbb_events.controller
 
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.local.InMemoryRecentlyViewedStore
-import com.example.lambda_bbb_events.store.CampsiteStore
+import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import io.mockk.every
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertFalse

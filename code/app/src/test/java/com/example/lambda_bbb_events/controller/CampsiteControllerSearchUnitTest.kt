@@ -7,7 +7,7 @@ import com.example.lambda_bbb_events.model.campsite.CampsiteFilters
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.LotteryStatus
-import com.example.lambda_bbb_events.store.CampsiteStore
+import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every

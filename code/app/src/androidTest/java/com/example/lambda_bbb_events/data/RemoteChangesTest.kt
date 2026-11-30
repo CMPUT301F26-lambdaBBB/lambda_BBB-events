@@ -13,7 +13,7 @@ import com.example.lambda_bbb_events.model.repository.CampsiteRepository
 import com.example.lambda_bbb_events.model.repository.UserRepository
 import com.example.lambda_bbb_events.model.user.Entrant
 import com.example.lambda_bbb_events.model.user.UserRole
-import com.example.lambda_bbb_events.store.CampsiteStore
+import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import com.google.firebase.FirebaseApp
 import com.google.firebase.firestore.FirebaseFirestore
 import io.mockk.clearAllMocks

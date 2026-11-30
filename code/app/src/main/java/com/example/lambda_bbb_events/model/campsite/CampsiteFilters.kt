@@ -19,13 +19,15 @@ import java.util.Date
  * @property location Text the campsite's address or name must contain. Empty for anywhere.
  * @property starRating The lowest average rating, or `null` for any rating.
  * @property guestRange The numbers of guests the campsite can allow, or `null` for any number.
+ * @property area The circle on the map the campsite must be inside, or `null` for anywhere.
  */
 data class CampsiteFilters(
     val startDate: LocalDate? = null,
     val endDate: LocalDate? = null,
     val location: String = "",
     val starRating: Double? = null,
-    val guestRange: IntRange? = null
+    val guestRange: IntRange? = null,
+    val area: SearchArea? = null
 )
 
 /**

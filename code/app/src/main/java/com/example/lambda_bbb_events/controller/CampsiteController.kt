@@ -8,10 +8,11 @@ import androidx.compose.runtime.mutableStateOf
 import com.example.lambda_bbb_events.model.campsite.AvailabilitySchedule
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.campsite.CampsiteFilters
+import com.example.lambda_bbb_events.model.campsite.SearchArea
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.model.local.InMemoryRecentlyViewedStore
 import com.example.lambda_bbb_events.model.local.RecentlyViewedStore
-import com.example.lambda_bbb_events.store.CampsiteStore
+import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -336,7 +337,8 @@ class CampsiteController(
         endDate: LocalDate? = null,
         location: String = "",
         starRating: Double? = null,
-        guestRange: IntRange? = null
+        guestRange: IntRange? = null,
+        area: SearchArea? = null
     ): Map<String, Campsite> {
 
         filters = CampsiteFilters(
@@ -344,7 +346,8 @@ class CampsiteController(
             endDate = endDate,
             location = location.trim(),
             starRating = starRating,
-            guestRange = guestRange
+            guestRange = guestRange,
+            area = area
         )
         return filteredCampsites
     }
@@ -379,8 +382,14 @@ class CampsiteController(
         return isAvailable(campsite) &&
                 meetsStarRating(campsite) &&
                 meetsGuestRange(campsite) &&
-                meetsLocation(campsite)
+                meetsLocation(campsite) &&
+                meetsArea(campsite)
     }
+
+    /** Checks the campsite is inside the chosen area, or that no area is chosen. */
+    private fun meetsArea(
+        campsite: Campsite
+    ): Boolean = filters.area?.contains(campsite) ?: true
 
     private fun isAvailable(
         campsite: Campsite

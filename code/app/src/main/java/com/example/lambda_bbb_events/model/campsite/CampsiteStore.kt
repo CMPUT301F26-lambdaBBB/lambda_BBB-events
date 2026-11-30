@@ -1,9 +1,7 @@
-package com.example.lambda_bbb_events.store
+package com.example.lambda_bbb_events.model.campsite
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateMapOf
-import com.example.lambda_bbb_events.model.campsite.AvailabilitySchedule
-import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.model.repository.CampsiteRepository
 import com.example.lambda_bbb_events.model.repository.LotteryRepository
@@ -13,16 +11,14 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
-/*
- * Maintains the observable campsite cache and coordinates persistence with the repositories.
- */
-
 /**
  * Maintains the observable campsite cache and coordinates persistence with the repositories.
  *
  * @property campsiteRepo Repository for campsite data.
  * @property scope Coroutine scope used for background operations.
  * @property lotteryRepository Repository for lottery data.
+ *
+ * Reference: Merge conflict with main resolved with help from Claude (Anthropic), 2026-11-29.
  */
 class CampsiteStore(
     val campsiteRepo: CampsiteRepository = CampsiteRepository(),
@@ -206,15 +202,5 @@ class CampsiteStore(
         // were just put over it
         val campsite = campsites.remove(campsiteId) ?: return
         campsites[campsiteId] = campsite.copy(imageIds = photos)
-    }
-
-    /**
-     * Looks up a campsite using [ownerId] as the cache key and throws if the key is absent
-     *
-     * @param ownerId The ID used to look up the campsite.
-     * @return The campsite associated with the ID.
-     */
-    fun getByOwner(ownerId: String): Campsite {
-        return campsites[ownerId] ?: throw IllegalArgumentException("Campsite not found")
     }
 }
