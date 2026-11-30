@@ -357,17 +357,29 @@ class FilterPageUITest {
     /**
      * Taps the middle of the area map until an area is placed, since the map takes a moment to
      * load before it reports taps.
+     *
+     * The map reports taps late on slow emulators, so it only taps again once a tap has had
+     * [MAP_TAP_WAIT_MS] to land. Tapping sooner can leave a late tap that places the area again
+     * after the test has moved on.
      */
     private fun placeArea() {
         composeTestRule.onNodeWithTag("areaMap").performScrollTo()
         repeat(MAP_TAP_ATTEMPTS) {
             composeTestRule.onNodeWithTag("areaMap").performTouchInput { click(center) }
-            composeTestRule.waitForIdle()
-            if (areaSummary().startsWith("Within")) return
-            Thread.sleep(MAP_TAP_WAIT_MS)
+            if (areaPlacedWithin(MAP_TAP_WAIT_MS)) return
         }
         throw AssertionError("Tapping the map never placed an area")
     }
+
+    /**
+     * Waits up to [timeoutMs] for an area to be placed.
+     *
+     * @return `true` if the summary says an area is chosen before the time runs out.
+     */
+    private fun areaPlacedWithin(timeoutMs: Long): Boolean =
+        runCatching {
+            composeTestRule.waitUntil(timeoutMs) { areaSummary().startsWith("Within") }
+        }.isSuccess
 
     @Test
     fun areaStartsUnchosen() {
