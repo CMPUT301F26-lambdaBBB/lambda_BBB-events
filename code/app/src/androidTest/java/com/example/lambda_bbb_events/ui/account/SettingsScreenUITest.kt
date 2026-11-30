@@ -1,10 +1,11 @@
 package com.example.lambda_bbb_events.ui.account
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -75,12 +76,15 @@ class SettingsScreenUITest {
     }
 
     /**
-     * Taps a settings row by its route.
+     * Taps a settings row by its route, scrolling the list to it first. The list scrolls itself
+     * to the row, because a row just below the screen is already built but not yet placed, and
+     * scrolling to that row directly does not move the list on small screens.
      *
      * @param route The row's route, such as "log_out".
      */
     private fun tapRow(route: String) {
-        composeTestRule.onNodeWithTag("settings_$route").performScrollTo().performClick()
+        composeTestRule.onNodeWithTag("screen_settings").performScrollToNode(hasTestTag("settings_$route"))
+        composeTestRule.onNodeWithTag("settings_$route").performClick()
     }
 
     @Test
