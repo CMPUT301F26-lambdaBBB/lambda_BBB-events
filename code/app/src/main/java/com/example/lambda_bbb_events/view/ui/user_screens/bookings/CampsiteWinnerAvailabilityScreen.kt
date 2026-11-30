@@ -1,4 +1,3 @@
-
 package com.example.lambda_bbb_events.view.ui.user_screens.bookings
 
 import com.example.lambda_bbb_events.model.formatting.parseDateOrNull
