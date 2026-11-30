@@ -38,13 +38,6 @@ jobs:
       - name: Tests
         run: ./code/gradlew -p code test
 
-      - name: Upload test reports
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: unit-test-reports
-          path: code/app/build/reports/tests/
-
       - name: Build
         run: ./code/gradlew -p code assembleDebug
 
@@ -92,6 +85,7 @@ jobs:
           arch: x86_64
           profile: pixel_7_pro
           disable-animations: true
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           script: ./code/gradlew -p code connectedAndroidTest
 
       - name: Upload UI test reports
