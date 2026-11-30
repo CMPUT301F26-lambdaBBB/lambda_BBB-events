@@ -10,6 +10,7 @@ import com.example.lambda_bbb_events.model.local.NotificationLogStore
 import com.example.lambda_bbb_events.model.repository.AdminLogRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 /**
@@ -52,6 +53,16 @@ class AdminLogController(
             syncedCount++
         }
     }
+
+    /**
+     * Observes the notifications an owner sent about one of their campsites, newest first.
+     *
+     * @param ownerId Device ID of the owner.
+     * @param campsiteId The campsite they were about.
+     * @return The owner's sent notifications, each time one is added.
+     */
+    fun observeSentBy(ownerId: String, campsiteId: String): Flow<List<AdminLog>> =
+        repository.observeLogsSentBy(ownerId, campsiteId)
 
     /**
      * Retrieves all owner-to-entrant message logs.

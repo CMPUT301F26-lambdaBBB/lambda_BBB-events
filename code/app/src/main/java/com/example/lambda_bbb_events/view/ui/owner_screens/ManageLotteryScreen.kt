@@ -17,6 +17,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
@@ -28,6 +29,7 @@ import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.lottery.OwnerLotteryCard
 import com.example.lambda_bbb_events.view.ui.components.common.CampsiteThumbnail
+import com.example.lambda_bbb_events.view.ui.components.messaging.SentMessagesSection
 
 /*
  * Defines the campsite owner's lottery management screen.
@@ -224,6 +226,13 @@ fun OwnerManageLotteryScreen(
                     LotterySection("Active Lotteries", activeLotteries, allLotteries, navController, controllers)
                     LotterySection("Past Lotteries", pastLotteries, allLotteries, navController, controllers)
                     LotterySection("Cancelled Lotteries", cancelledLotteries, allLotteries, navController, controllers)
+
+                    HorizontalDivider(Modifier.padding(top = 5.dp))
+                    SentMessagesSection(
+                        sentLogs = remember(campsiteId) {
+                            controllers.adminLogs.observeSentBy(controllers.users.deviceId, campsiteId)
+                        }
+                    )
 
                     Spacer(modifier = Modifier.height(50.dp))
                 }

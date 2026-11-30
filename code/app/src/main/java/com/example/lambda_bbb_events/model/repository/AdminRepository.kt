@@ -96,6 +96,35 @@ class AdminLogRepository(
             }
 
     /**
+     * Observes the notifications one user sent about one campsite, newest first, so an owner
+     * can look back at what they sent. Both filters are equality checks, which Firestore
+     * serves without a composite index, and the logs are sorted on the device.
+     *
+     * @param senderId Device ID of the user who sent them.
+     * @param campsiteId The campsite they were about.
+     * @return Every such log, each time one is added.
+     *
+     * Reference:
+     * Anthropic. (2026). Claude Code (Claude Opus 5.5) [Large language model].
+     * https://claude.com/claude-code
+     * Written with the help of this AI tool.
+     * Prompts:
+     * - "As a campsite owner, I want to view a list of all notifications I have sent."
+     * - "you can manage lottery and there you should be able to see your past notifications
+     *   sent"
+     */
+    fun observeLogsSentBy(senderId: String, campsiteId: String): Flow<List<AdminLog>> =
+        notificationLogsRef
+            .whereEqualTo("senderId", senderId)
+            .whereEqualTo("campsiteId", campsiteId)
+            .snapshots()
+            .map { snapshot ->
+                snapshot.documents
+                    .mapNotNull { toNotificationLog(it) }
+                    .sortedByDescending { it.timestamp }
+            }
+
+    /**
      * Reads a notification log from its document. The ID always comes from the document, so
      * older logs saved without an ID still get a unique one.
      *
