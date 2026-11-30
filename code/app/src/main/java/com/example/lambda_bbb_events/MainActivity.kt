@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.lambda_bbb_events.controller.AdminLogController
 import com.example.lambda_bbb_events.controller.AppControllers
 import com.example.lambda_bbb_events.controller.CampsiteController
 import com.example.lambda_bbb_events.controller.LotteryController
@@ -30,6 +31,7 @@ import com.example.lambda_bbb_events.controller.UserController
 import com.example.lambda_bbb_events.controller.WaitlistEntryController
 import com.example.lambda_bbb_events.controller.NotificationController
 import com.example.lambda_bbb_events.model.local.LocalDatabase
+import com.example.lambda_bbb_events.model.local.SqliteNotificationLogStore
 import com.example.lambda_bbb_events.model.local.SharedPreferencesSessionStore
 import com.example.lambda_bbb_events.model.local.SqliteRecentlyViewedStore
 import com.example.lambda_bbb_events.model.local.SqliteThemePreferenceStore
@@ -158,7 +160,8 @@ class MainActivity : ComponentActivity() {
             places = FallbackPlaceSearch(
                 google = GooglePlaceSearch(app = AndroidAppIdentity.of(applicationContext))
             ),
-            notifications = notifications
+            notifications = notifications,
+            adminLogs = AdminLogController(logStore = SqliteNotificationLogStore(localDatabase))
         )
 
         syncController = controllers

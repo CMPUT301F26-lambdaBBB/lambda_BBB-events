@@ -3,6 +3,7 @@ package com.example.lambda_bbb_events.controller
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
 import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
 import com.example.lambda_bbb_events.model.message.ConversationType
+import com.example.lambda_bbb_events.model.repository.AdminLogRepository
 import com.example.lambda_bbb_events.model.repository.ConversationRepository
 import com.example.lambda_bbb_events.model.repository.MessageRepository
 import kotlin.coroutines.cancellation.CancellationException
@@ -47,8 +48,11 @@ data class GroupMessageResult(
  * conversation with the owner, so replies stay private and each entrant's notification
  * settings, mutes and opt-out still apply.
  *
+ * Each send is logged once for admins to review, listing only the entrants it reached.
+ *
  * @param userController Identifies the signed-in owner.
  * @param conversationRepository Finds or creates each entrant's conversation with the owner.
+ * @param logs Records each send for admins.
  * @param messagesIn Gives the message repository for a conversation ID.
  *
  * Reference:
@@ -64,26 +68,74 @@ data class GroupMessageResult(
 class GroupMessageSender(
     private val userController: UserController,
     private val conversationRepository: ConversationRepository = ConversationRepository(),
+    private val logs: AdminLogRepository = AdminLogRepository(),
     private val messagesIn: (String) -> MessageRepository = { MessageRepository(it) }
 ) {
 
     /**
      * Sends [content] from the signed-in owner to every entrant in [entries] who can still
-     * message them. Each entrant is messaged once even if they have several entries, and one
-     * failure does not stop the rest.
+     * message them, then logs the send. Each entrant is messaged once even if they have
+     * several entries, and one failure does not stop the rest.
      *
      * @param entries The lottery's waitlist entries.
      * @param content The message text.
+     * @param campsiteId The campsite the lottery is for, recorded in the log.
+     * @param campsiteName That campsite's name, recorded in the log.
      * @return How many entrants were messaged and which could not be.
      * @throws IllegalArgumentException If [content] is blank.
      */
-    suspend fun sendToWaitlist(entries: List<WaitlistEntry>, content: String): GroupMessageResult {
+    suspend fun sendToWaitlist(
+        entries: List<WaitlistEntry>,
+        content: String,
+        campsiteId: String = "",
+        campsiteName: String = ""
+    ): GroupMessageResult {
         require(content.isNotBlank()) { "Message cannot be empty" }
 
-        val ownerId = userController.user.deviceId
+        val owner = userController.user
         val recipients = recipientsOf(entries)
-        val failed = recipients.filterNot { entrantId -> trySend(ownerId, entrantId, content) }
-        return GroupMessageResult(recipients.size - failed.size, failed)
+        val failed = recipients.filterNot { entrantId -> trySend(owner.deviceId, entrantId, content) }
+        val reached = recipients - failed.toSet()
+        if (reached.isNotEmpty()) {
+            tryLog(owner.deviceId, owner.name, reached, content, campsiteId, campsiteName)
+        }
+        return GroupMessageResult(reached.size, failed)
+    }
+
+    /**
+     * Logs a send for admins. A failure is ignored, since the messages have already gone out.
+     *
+     * @param ownerId Device ID of the owner who sent it.
+     * @param ownerName The owner's name.
+     * @param reached Device IDs of the entrants it reached.
+     * @param content The message text.
+     * @param campsiteId The campsite it was about.
+     * @param campsiteName That campsite's name.
+     */
+    private suspend fun tryLog(
+        ownerId: String,
+        ownerName: String,
+        reached: List<String>,
+        content: String,
+        campsiteId: String,
+        campsiteName: String
+    ) {
+        try {
+            logs.logNotification(
+                title = LOG_TITLE,
+                senderId = ownerId,
+                senderName = ownerName,
+                recipientIds = reached,
+                content = content.trim(),
+                recipientNames = reached.associateWith { userController.getUserName(it) },
+                campsiteId = campsiteId,
+                campsiteName = campsiteName
+            )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            return
+        }
     }
 
     /**
@@ -107,6 +159,9 @@ class GroupMessageSender(
         }
 
     companion object {
+        /** The title of the log written for each send. */
+        const val LOG_TITLE = "Message to lottery waitlist"
+
         /**
          * Entry statuses whose entrants can still message the owner, matching the messaging
          * access check in [MessageRepository].

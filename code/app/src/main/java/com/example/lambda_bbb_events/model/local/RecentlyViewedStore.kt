@@ -82,6 +82,8 @@ class InMemoryRecentlyViewedStore : RecentlyViewedStore {
  * - [RECENTLY_VIEWED_TABLE]: campsites viewed on this device, used by [SqliteRecentlyViewedStore].
  * - [SETTINGS_TABLE]: device settings as key-value pairs, such as the theme saved by
  *   [SqliteThemePreferenceStore]. Added in version 2.
+ * - [NOTIFICATION_LOGS_TABLE]: a local copy of the notification logs admins review, kept in
+ *   sync by [SqliteNotificationLogStore]. Added in version 3.
  *
  * @param context The application context.
  * @param name The database file name, or `null` for a database held in memory.
@@ -105,7 +107,7 @@ class LocalDatabase(
         const val DATABASE_NAME = "lambda_local.db"
 
         /** The current database version. */
-        const val DATABASE_VERSION = 2
+        const val DATABASE_VERSION = 3
 
         /** The recently viewed campsites table. */
         const val RECENTLY_VIEWED_TABLE = "recently_viewed"
@@ -124,6 +126,9 @@ class LocalDatabase(
 
         /** The setting's value column. */
         const val COLUMN_VALUE = "value"
+
+        /** The local copy of the notification logs. */
+        const val NOTIFICATION_LOGS_TABLE = "notification_logs"
     }
 
     /**
@@ -141,11 +146,12 @@ class LocalDatabase(
             """.trimIndent()
         )
         createSettingsTable(db)
+        SqliteNotificationLogStore.createTable(db)
     }
 
     /**
-     * Adds the settings table to databases made before version 2,
-     * keeping the recently viewed campsites already saved.
+     * Adds the tables that databases made by older versions are missing, keeping the data
+     * already saved: the settings table (version 2) and the notification logs table (version 3).
      *
      * @param db The database to upgrade.
      * @param oldVersion The previous database version.
@@ -154,6 +160,9 @@ class LocalDatabase(
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) {
             createSettingsTable(db)
+        }
+        if (oldVersion < 3) {
+            SqliteNotificationLogStore.createTable(db)
         }
     }
 

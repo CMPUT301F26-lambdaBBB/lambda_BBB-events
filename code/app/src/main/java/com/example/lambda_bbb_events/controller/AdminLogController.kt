@@ -2,7 +2,15 @@ package com.example.lambda_bbb_events.controller
 
 import com.example.lambda_bbb_events.model.admin.AdminLog
 import com.example.lambda_bbb_events.model.admin.LogType
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import com.example.lambda_bbb_events.model.local.InMemoryNotificationLogStore
+import com.example.lambda_bbb_events.model.local.NotificationLogStore
 import com.example.lambda_bbb_events.model.repository.AdminLogRepository
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Controller responsible for managing notification and message
@@ -12,21 +20,37 @@ import com.example.lambda_bbb_events.model.repository.AdminLogRepository
  * resolves user and campsite identifiers into display names,
  * and supports filtering logs based on a search query.
  *
+ * Notification logs are read from a local copy kept in sync with the database, so paging and
+ * searching them needs no database reads.
+ *
  * @property repository The repository used to retrieve admin logs.
+ * @property logStore The local copy of the notification logs.
+ * @property ioDispatcher Where disk work runs.
  */
 class AdminLogController(
     private val repository: AdminLogRepository =
-        AdminLogRepository()
+        AdminLogRepository(),
+    private val logStore: NotificationLogStore = InMemoryNotificationLogStore(),
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
 
+    /** Splits the local notification logs into numbered pages. */
+    val notificationPages = LogPager(logStore)
+
+    /** Goes up by one each time new notification logs reach the local copy. */
+    var syncedCount by mutableIntStateOf(0)
+        private set
+
     /**
-     * Retrieves all notification logs.
-     *
-     * @return A list of notification logs sorted by timestamp
-     * in descending order.
+     * Copies new and changed notification logs into the local copy for as long as the caller
+     * keeps running it, starting from the newest log already saved.
      */
-    suspend fun getNotificationLogs(): List<AdminLog> {
-        return repository.getNotificationLogs()
+    suspend fun syncNotificationLogs() {
+        val since = withContext(ioDispatcher) { logStore.newestTimestamp() }
+        repository.observeNotificationLogsSince(since).collect { logs ->
+            withContext(ioDispatcher) { logStore.upsert(logs) }
+            syncedCount++
+        }
     }
 
     /**
@@ -40,14 +64,17 @@ class AdminLogController(
     }
 
     /**
-     * Retrieves logs based on the specified log type.
+     * Retrieves logs of the specified type. Notification logs are the current page of
+     * [notificationPages] matching [query], searched across every saved log; message logs
+     * are all loaded and [query] is ignored, so filter them with [searchLogs].
      *
      * @param type The type of logs to retrieve.
-     * @return A list of logs matching the specified type.
+     * @param query Text to search notification logs for; blank matches all.
+     * @return The logs, newest first.
      */
-    suspend fun getLogs(type: LogType): List<AdminLog> {
+    suspend fun getLogs(type: LogType, query: String = ""): List<AdminLog> {
         return when (type) {
-            LogType.NOTIFICATION -> getNotificationLogs()
+            LogType.NOTIFICATION -> withContext(ioDispatcher) { notificationPages.load(query) }
             LogType.MESSAGE -> getMessageLogs()
         }
     }

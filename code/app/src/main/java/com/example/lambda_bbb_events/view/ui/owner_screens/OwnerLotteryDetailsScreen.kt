@@ -235,9 +235,12 @@ fun OwnerLotteryDetailsScreen(
 
                 if (entries.isNotEmpty()) {
                     item {
+                        val campsiteId = currentLottery.campsiteIds.firstOrNull().orEmpty()
                         WaitlistMessageButton(
                             entries = entries,
-                            sender = remember { GroupMessageSender(controllers.users) }
+                            sender = remember { GroupMessageSender(controllers.users) },
+                            campsiteId = campsiteId,
+                            campsiteName = controllers.campsites.getCampsite(campsiteId)?.campsiteName.orEmpty()
                         )
                     }
                 }

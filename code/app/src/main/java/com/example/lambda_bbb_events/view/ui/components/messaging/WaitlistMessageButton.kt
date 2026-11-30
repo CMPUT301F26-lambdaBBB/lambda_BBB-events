@@ -33,6 +33,8 @@ private const val MAX_MESSAGE_LENGTH = 2000
  *
  * @param entries The lottery's waitlist entries.
  * @param sender Sends the message to each entrant.
+ * @param campsiteId The campsite the lottery is for, recorded in the admin log.
+ * @param campsiteName That campsite's name, recorded in the admin log.
  * @param modifier Modifier applied to the button and its result text.
  *
  * Reference:
@@ -49,6 +51,8 @@ private const val MAX_MESSAGE_LENGTH = 2000
 fun WaitlistMessageButton(
     entries: List<WaitlistEntry>,
     sender: GroupMessageSender,
+    campsiteId: String = "",
+    campsiteName: String = "",
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
@@ -88,7 +92,7 @@ fun WaitlistMessageButton(
                 showDialog = false
                 isSending = true
                 scope.launch {
-                    resultText = sender.sendToWaitlist(entries, content).summary()
+                    resultText = sender.sendToWaitlist(entries, content, campsiteId, campsiteName).summary()
                     isSending = false
                 }
             }

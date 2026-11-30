@@ -240,5 +240,27 @@ service cloud.firestore {
         && request.resource.data.token.size() > 0
         && request.resource.data.updatedAt == request.time;
     }
+
+    // Notifications users sent to others, for admins to review.
+    // A log can be written once, by the app, and never changed or removed,
+    // so a sender cannot hide what they sent.
+    match /notificationLogs/{logId} {
+      allow read: if true;
+      allow update, delete: if false;
+      allow create:
+        if request.resource.data.keys().hasOnly([
+             'id', 'type', 'title', 'senderId', 'senderName', 'recipientIds',
+             'recipientNames', 'content', 'campsiteId', 'campsiteName', 'timestamp'
+           ])
+        && request.resource.data.id == logId
+        && request.resource.data.type == 'NOTIFICATION'
+        && request.resource.data.senderId is string
+        && request.resource.data.senderId.size() > 0
+        && request.resource.data.recipientIds is list
+        && request.resource.data.recipientIds.size() > 0
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 2000
+        && request.resource.data.timestamp is int;
+    }
   }
 }

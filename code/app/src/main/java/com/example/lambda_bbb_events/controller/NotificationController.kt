@@ -37,6 +37,10 @@ class NotificationController(
     private val historyStore = NotificationHistoryStore(context)
     private val categoryStore = NotificationCategoryStore(context)
 
+    fun logMessage() {
+
+    }
+
     /**
      * Creates the notification channel and calls at app startup.
      */
