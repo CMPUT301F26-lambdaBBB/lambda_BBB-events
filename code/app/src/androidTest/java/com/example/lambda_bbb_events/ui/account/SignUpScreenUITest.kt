@@ -16,6 +16,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the sign up screen.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the sign-up flow through the Android UI. */
 @RunWith(AndroidJUnit4::class)
 class SignUpScreenUITest {

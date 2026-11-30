@@ -12,7 +12,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.CampsiteController
+import com.example.lambda_bbb_events.controller.campsite.CampsiteController
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.campsite.CampsiteStore
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.ExploreDefaultScreen
@@ -29,6 +29,12 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+
+/*
+ * UI tests for searching campsites from the home screen (US 01.01.01).
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Tests searching from the home screen, which opens the explore screen with the results, using

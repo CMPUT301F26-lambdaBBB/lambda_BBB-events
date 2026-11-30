@@ -27,6 +27,8 @@ import kotlinx.coroutines.CancellationException
 
 /*
  * Displays administrative notification and message logs.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

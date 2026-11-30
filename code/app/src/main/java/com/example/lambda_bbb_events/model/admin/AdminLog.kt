@@ -3,6 +3,13 @@ package com.example.lambda_bbb_events.model.admin
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 
+/*
+ * Model of a notification or message log that admins review.
+ *
+ * Outstanding issues: Sender and recipient names are saved when a notification is sent, so a
+ * later name change is not reflected in searches.
+ */
+
 /**
  * Represents the types of logs available to an administrator.
  */

@@ -22,6 +22,8 @@ import java.util.Locale
 
 /*
  * Displays a campsite registration summary.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

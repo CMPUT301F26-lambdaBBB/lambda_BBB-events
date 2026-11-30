@@ -5,6 +5,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the ReviewReaction model's IDs and allowed emojis.
+ *
+ * Outstanding issues: None known.
+ */
+
 class ReviewReactionUnitTest {
     private val reaction = ReviewReaction("site-1_user-1_user-2", "site-1_user-1", "user-2", "👍")
 

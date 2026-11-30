@@ -51,6 +51,8 @@ import kotlinx.coroutines.launch
 
 /*
  * Provides reusable composables for displaying images stored in the database.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Width of the photo on list cards, the campsite's thumbnail. */

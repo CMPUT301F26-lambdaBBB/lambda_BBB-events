@@ -10,6 +10,12 @@ import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.admin.AdminLog
 import com.example.lambda_bbb_events.model.admin.LogType
 
+/*
+ * A dialog showing every detail of one admin log.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the complete details of an administrative log.
  *

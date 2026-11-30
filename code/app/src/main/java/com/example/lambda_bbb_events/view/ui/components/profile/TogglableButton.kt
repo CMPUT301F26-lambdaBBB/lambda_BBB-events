@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 
 /*
 Provides togglable buttons to be re-used throughout the app to switch between options
+ *
+ * Outstanding issues: None known.
  */
 
 /**

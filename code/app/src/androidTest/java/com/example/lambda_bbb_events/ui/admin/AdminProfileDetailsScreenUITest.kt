@@ -42,6 +42,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for admins messaging, promoting and removing users (US 03.02.01, 03.07.01).
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests messaging, promoting users to admin, and removing users from [AdminProfileDetailsScreen], opened
  * by clicking the user in [AdminProfilesScreen]. Controllers are mocked, so nothing is written

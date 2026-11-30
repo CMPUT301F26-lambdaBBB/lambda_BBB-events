@@ -3,6 +3,12 @@ package com.example.lambda_bbb_events.view.ui.components.common
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+/*
+ * Unit tests for matching ranges to the stops of range sliders.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests matching ranges to the stops of range sliders.
  */

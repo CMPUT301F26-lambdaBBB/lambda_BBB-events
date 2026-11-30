@@ -10,6 +10,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
 
+/*
+ * Unit tests for switching place search from Google to OpenStreetMap when Google's key does not
+ * work.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests switching from Google to OpenStreetMap when Google's key does not work.
  */

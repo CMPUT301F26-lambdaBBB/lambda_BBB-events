@@ -26,6 +26,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for logging out and deleting the account from settings (US 01.08.01).
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Verifies the log out and delete account dialogs on the settings screen.
  *

@@ -19,9 +19,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.GroupMessageSender
+import com.example.lambda_bbb_events.controller.messaging.GroupMessageSender
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
 import kotlinx.coroutines.launch
+
+/*
+ * The Message Waitlist button and dialog an owner uses to message everyone on a lottery's
+ * waitlist.
+ *
+ * Outstanding issues: None known.
+ */
 
 /** The longest message allowed, matching the limit for chat messages. */
 private const val MAX_MESSAGE_LENGTH = 2000

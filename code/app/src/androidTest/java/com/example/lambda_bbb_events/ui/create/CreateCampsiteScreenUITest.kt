@@ -43,6 +43,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the campsite creation form (US 02.01.01, 02.01.02).
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the campsite creation flow across its form steps. */
 @RunWith(AndroidJUnit4::class)
 class CreateCampsiteScreenUITest {

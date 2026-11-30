@@ -9,6 +9,8 @@ import com.example.lambda_bbb_events.model.formatting.formatLocalNumber
 
 /*
  * Defines transformations for phone number fields.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

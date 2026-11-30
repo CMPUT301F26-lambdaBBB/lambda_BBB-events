@@ -22,6 +22,8 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackA
 
 /*
  * Displays app policy and guidelines.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -18,6 +19,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.lambda_bbb_events.controller.AppControllers
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.CampsiteDetailsScreen
+import com.example.lambda_bbb_events.view.ui.user_screens.explore.CampsiteSection
+import com.example.lambda_bbb_events.view.ui.user_screens.explore.SeeAllCampsitesScreen
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.ExploreMapScreen
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.ExploreDefaultScreen
 import io.mockk.clearAllMocks
@@ -29,6 +32,12 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+
+/*
+ * UI tests for browsing campsites on the Explore screen (US 01.01.01, 01.01.03).
+ *
+ * Outstanding issues: None known.
+ */
 
 /** Verifies campsite browsing through the Explore screen. */
 @RunWith(AndroidJUnit4::class)
@@ -74,6 +83,17 @@ class ExploreScreenUITest {
                         Modifier.fillMaxSize().testTag("test_explore_default")
                     ) {
                         ExploreDefaultScreen(navController, controllers)
+                    }
+                }
+
+                composable("see_all_campsites/{source}/{section}") { backStackEntry ->
+                    val section = CampsiteSection.valueOf(
+                        backStackEntry.arguments?.getString("section") ?: return@composable
+                    )
+                    Box(
+                        Modifier.fillMaxSize().testTag("test_see_all")
+                    ) {
+                        SeeAllCampsitesScreen(navController, section, emptyList())
                     }
                 }
 
@@ -126,7 +146,7 @@ class ExploreScreenUITest {
         composeTestRule.onNodeWithTag("seeAllButton")
             .performClick()
 
-        composeTestRule.onNodeWithTag("test_explore_default")
+        composeTestRule.onNodeWithTag("test_see_all")
             .assertIsDisplayed()
     }
 
@@ -135,10 +155,10 @@ class ExploreScreenUITest {
         composeTestRule.onNodeWithTag("seeAllButton")
             .performClick()
 
-        composeTestRule.onNodeWithTag("test_explore_default")
+        composeTestRule.onNodeWithTag("test_see_all")
             .assertIsDisplayed()
 
-        composeTestRule.onNodeWithTag("nav_explore")
+        composeTestRule.onNodeWithContentDescription("Back")
             .performClick()
 
         composeTestRule.onNodeWithTag("test_explore_map")

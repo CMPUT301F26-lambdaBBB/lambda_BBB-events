@@ -21,6 +21,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for adding, changing and removing a profile picture (US 01.08.02).
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests adding and removing a profile picture on the edit profile screen.
  *

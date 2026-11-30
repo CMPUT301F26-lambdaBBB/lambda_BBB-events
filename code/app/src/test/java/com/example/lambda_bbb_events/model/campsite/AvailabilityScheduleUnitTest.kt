@@ -7,6 +7,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
+/*
+ * Unit tests for the AvailabilitySchedule model's date and booking rules.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the availability schedule's date and booking rules. */
 class AvailabilityScheduleUnitTest {
     private fun day(n: Int): LocalDate = LocalDate.of(2026, 1, n)

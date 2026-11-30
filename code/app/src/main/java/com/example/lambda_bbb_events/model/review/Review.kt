@@ -5,6 +5,8 @@ import java.util.Date
 
 /*
  * Defines the reviews users write about campsites.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -5,6 +5,12 @@ import androidx.compose.runtime.LaunchedEffect
 import com.example.lambda_bbb_events.controller.AppControllers
 import kotlinx.coroutines.CancellationException
 
+/*
+ * Keeps the local copy of the notification logs in sync while the admin logs screen is open.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Keeps the local copy of the notification logs in sync while it is on screen. Draws nothing.
  * A failed sync is reported through [onError] and starts again when [retryKey] changes.

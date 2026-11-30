@@ -10,7 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import com.example.lambda_bbb_events.controller.LogPager
+import com.example.lambda_bbb_events.controller.admin.LogPager
+
+/*
+ * Previous and Next buttons with the page number, for moving through notification log pages.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Previous and Next buttons with the current page number, for moving through log pages.

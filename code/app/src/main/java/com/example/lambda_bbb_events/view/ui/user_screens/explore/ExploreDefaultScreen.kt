@@ -38,6 +38,12 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.common.SearchBar
 import com.example.lambda_bbb_events.view.ui.components.campsite.VerticalCampsiteCard
 
+/*
+ * The Explore screen's list view of campsites, with search and filters.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the campsite exploration screen.
  *
@@ -59,8 +65,6 @@ fun ExploreDefaultScreen(
     var openFilter by remember {
         mutableStateOf(false)
     }
-
-    val results = controllers.campsites.getSearchResults()
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -149,6 +153,8 @@ fun ExploreDefaultScreen(
             Spacer(modifier = Modifier.height(2.dp))
 
             // Campsite search results.
+            val results = controllers.campsites.getSearchResults()
+
             LazyColumn(
                 modifier = Modifier
                     .weight(1f)

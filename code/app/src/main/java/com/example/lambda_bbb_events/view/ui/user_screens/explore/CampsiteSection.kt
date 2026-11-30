@@ -1,5 +1,11 @@
 package com.example.lambda_bbb_events.view.ui.user_screens.explore
 
+/*
+ * The campsite lists users can expand to see in full.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Categories of campsite lists that users can expand.
  *

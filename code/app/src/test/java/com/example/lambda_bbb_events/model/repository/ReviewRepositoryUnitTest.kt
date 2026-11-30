@@ -16,6 +16,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/*
+ * Unit tests for ReviewRepository keeping campsite ratings up to date, with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies review repository behavior with mocked persistence. */
 class ReviewRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

@@ -19,6 +19,8 @@ import java.util.Date
 
 /*
  * Handles storing, retrieving, and deleting messages within a conversation.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

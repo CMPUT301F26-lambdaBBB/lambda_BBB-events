@@ -15,6 +15,12 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
+/*
+ * UI tests that tapping back repeatedly only goes back one screen at a time.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests that spamming the back arrow only goes back one screen.
  */

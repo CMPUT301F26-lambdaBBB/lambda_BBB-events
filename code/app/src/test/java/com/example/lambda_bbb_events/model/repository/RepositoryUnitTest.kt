@@ -14,6 +14,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/*
+ * Unit tests for the shared Repository base class, through a minimal subclass.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests the shared behaviour of [Repository] through a minimal subclass.
  */

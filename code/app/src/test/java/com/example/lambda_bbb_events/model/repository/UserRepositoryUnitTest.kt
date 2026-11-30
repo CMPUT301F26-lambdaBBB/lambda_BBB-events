@@ -21,6 +21,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/*
+ * Unit tests for UserRepository with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies user repository behavior with mocked persistence. */
 class UserRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

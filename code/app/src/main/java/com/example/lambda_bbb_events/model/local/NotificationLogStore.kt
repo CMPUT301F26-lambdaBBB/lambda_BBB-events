@@ -8,6 +8,13 @@ import com.example.lambda_bbb_events.model.admin.LogType
 import org.json.JSONArray
 import org.json.JSONObject
 
+/*
+ * The device's local copy of the notification logs, in SQLite, so admins can page and search
+ * them without database reads.
+ *
+ * Outstanding issues: Searches match names as they were when each notification was sent.
+ */
+
 /**
  * A local copy of the notification logs admins review. Paging and searching it needs no
  * database reads, however many logs there are.

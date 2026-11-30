@@ -22,6 +22,8 @@ import com.example.lambda_bbb_events.view.ui.components.common.AppLogo
 /*
  * The first screen shown to a device without an account, where the user picks
  * between logging in and signing up.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

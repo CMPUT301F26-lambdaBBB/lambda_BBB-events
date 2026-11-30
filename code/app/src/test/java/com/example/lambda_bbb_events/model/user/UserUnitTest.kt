@@ -6,6 +6,12 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the User model and its roles.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests the [User] model and its roles.
  */

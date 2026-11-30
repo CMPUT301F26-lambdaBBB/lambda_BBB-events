@@ -4,6 +4,8 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 /*
  * Stores and retrieves user's theme preference using the local SQLite database.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

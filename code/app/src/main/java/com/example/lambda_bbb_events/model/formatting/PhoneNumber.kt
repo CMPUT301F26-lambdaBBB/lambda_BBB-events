@@ -5,6 +5,8 @@ import java.util.Locale
 
 /*
  * Defines country calling codes and how phone numbers are stored.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

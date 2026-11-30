@@ -24,6 +24,8 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackA
 
 /*
  * Displays a reusable screen title with optional navigation and notification buttons.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

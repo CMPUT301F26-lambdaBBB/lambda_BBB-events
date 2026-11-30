@@ -4,6 +4,8 @@ import com.google.firebase.Timestamp
 
 /*
  * Stores notification preferences for individual contacts.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

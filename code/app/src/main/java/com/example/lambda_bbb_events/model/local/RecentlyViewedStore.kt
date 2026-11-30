@@ -7,6 +7,8 @@ import android.database.sqlite.SQLiteOpenHelper
 
 /*
  * Provides local storage for recently viewed campsites and device settings.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.message
 
 /*
  * Defines messaging permissions between users and campsite owners.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

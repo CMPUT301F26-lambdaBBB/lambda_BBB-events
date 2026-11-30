@@ -35,6 +35,12 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/*
+ * A card showing the owner one reservation at their campsite.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * A card for info on reservation of an entrant on the owner's campsite. It shows the name
  * of the entrant, the status of the reservation, the reservation dates, the number of guests,

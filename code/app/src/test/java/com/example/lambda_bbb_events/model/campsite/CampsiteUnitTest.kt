@@ -7,6 +7,12 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the Campsite model.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests the [Campsite] model.
  */

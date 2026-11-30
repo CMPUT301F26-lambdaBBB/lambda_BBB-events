@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.dp
 /*
  * Defines reusable notification settings rows
  * for displaying notification options.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

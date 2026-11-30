@@ -56,6 +56,13 @@ import kotlinx.coroutines.launch
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 import com.example.lambda_bbb_events.view.ui.components.rating.RatingSummary
 
+/*
+ * Screen where a campsite owner creates a lottery covering several campsites, including other
+ * owners' campsites.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Screen where a campsite owner can create a lottery for their campsite.
  *

@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 /*
  * Defines reusable profile navigation rows and section headers
  * for organizing user profile options.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

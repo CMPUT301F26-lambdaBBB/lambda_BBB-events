@@ -14,6 +14,8 @@ import com.example.lambda_bbb_events.model.services.MapProvider
 
 /*
  * Provides a map showing where campsites are.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Zoom level used when showing a single campsite. */

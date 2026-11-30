@@ -34,6 +34,12 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigat
 import com.example.lambda_bbb_events.view.ui.components.profile.ToggleButton
 import kotlinx.coroutines.launch
 
+/*
+ * Screen where the user opts in to or out of notifications.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Lets the signed-in user opt in to or out of notifications (US 01.10.01).
  *

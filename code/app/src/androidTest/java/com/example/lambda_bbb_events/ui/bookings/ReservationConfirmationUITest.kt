@@ -15,7 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.ReservationController
+import com.example.lambda_bbb_events.controller.reservation.ReservationController
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
 import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
@@ -30,6 +30,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.YearMonth
+
+/*
+ * UI tests for a lottery winner confirming a reservation and seeing the receipt (US 01.05.01).
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Tests that an entrant who won a lottery can confirm their reservation and then sees the

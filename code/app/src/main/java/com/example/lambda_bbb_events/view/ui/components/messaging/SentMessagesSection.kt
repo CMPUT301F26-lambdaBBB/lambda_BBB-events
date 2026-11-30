@@ -20,6 +20,13 @@ import com.example.lambda_bbb_events.view.ui.components.logs.formatLogTimestamp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 
+/*
+ * The list of waitlist messages a campsite owner has sent, kept up to date as they send more.
+ *
+ * Outstanding issues: Messages are grouped by campsite, not by lottery, because logs do not
+ * store a lottery ID.
+ */
+
 /**
  * What the owner sees of their sent notifications: still loading, loaded, or failed.
  */

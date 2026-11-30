@@ -15,6 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
+/*
+ * The message shown when someone without the admin role opens an admin screen.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displayed to user that opens admin screens without having admin role.
  *

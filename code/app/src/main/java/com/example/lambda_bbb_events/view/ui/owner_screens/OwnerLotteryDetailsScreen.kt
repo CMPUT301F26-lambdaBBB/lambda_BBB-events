@@ -37,8 +37,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.LotteryFilter
-import com.example.lambda_bbb_events.controller.LotteryPhase
+import com.example.lambda_bbb_events.controller.lottery.LotteryFilter
+import com.example.lambda_bbb_events.controller.lottery.LotteryPhase
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
@@ -46,9 +46,16 @@ import com.example.lambda_bbb_events.view.ui.components.lottery.EntryStatusPill
 import com.example.lambda_bbb_events.view.ui.components.lottery.OwnerLotteryCard
 import com.example.lambda_bbb_events.view.ui.components.lottery.formatSingleDate
 import com.example.lambda_bbb_events.view.ui.components.messaging.WaitlistMessageButton
-import com.example.lambda_bbb_events.controller.GroupMessageSender
+import com.example.lambda_bbb_events.controller.messaging.GroupMessageSender
 import kotlinx.coroutines.launch
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
+
+/*
+ * Screen showing an owner one lottery and the entrants on its waitlist, where they can message
+ * the waitlist.
+ *
+ * Outstanding issues: Refreshing reloads the lottery, every entry and every entrant's name.
+ */
 
 /**
  * Displays a lottery and the list of entrants who joined its waitlist.

@@ -9,6 +9,8 @@ import com.google.firebase.firestore.firestore
 
 /*
  * Manages a user's notification preferences in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

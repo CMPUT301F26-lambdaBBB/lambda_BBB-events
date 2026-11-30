@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.notifications
 
 /*
  * Defines notification history entries saved locally for each user.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

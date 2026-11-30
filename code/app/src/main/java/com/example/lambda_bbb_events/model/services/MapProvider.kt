@@ -7,6 +7,8 @@ import com.example.lambda_bbb_events.BuildConfig
 
 /*
  * Chooses the service used for maps and for searching for places.
+ *
+ * Outstanding issues: None known.
  */
 
 /** A service that provides maps and place search. */

@@ -13,6 +13,13 @@ import androidx.navigation.NavController
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigationBar
 
+/*
+ * Screen showing the receipt of a confirmed reservation.
+ *
+ * Outstanding issues: The file name is misspelled ("Reciept"); the screen inside is named
+ * BookingReceiptScreen.
+ */
+
 /**
  * Displays the receipt of a confirmed campsite reservation.
  *

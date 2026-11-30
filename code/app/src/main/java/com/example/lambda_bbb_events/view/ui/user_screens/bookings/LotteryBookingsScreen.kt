@@ -21,6 +21,12 @@ import com.example.lambda_bbb_events.view.ui.components.lottery.LotteryEntryCard
 import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigationBar
 import kotlinx.coroutines.CancellationException
 
+/*
+ * Screen listing the user's lottery entries.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the user's lottery bookings.
  *

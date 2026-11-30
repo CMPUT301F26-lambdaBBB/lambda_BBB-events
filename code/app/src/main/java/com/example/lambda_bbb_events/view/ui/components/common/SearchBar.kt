@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 /*
  * Defines a reusable search bar using the application's
  * Material 3 theme.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

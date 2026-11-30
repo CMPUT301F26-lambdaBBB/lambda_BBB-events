@@ -12,7 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.lambda_bbb_events.LambdaEventsApp
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.UserController
+import com.example.lambda_bbb_events.controller.user.UserController
 import com.example.lambda_bbb_events.model.repository.UserRepository
 import com.example.lambda_bbb_events.model.user.Entrant
 import com.example.lambda_bbb_events.model.user.User
@@ -25,6 +25,12 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+
+/*
+ * UI tests that the app returns to the welcome screen when the signed-in account is removed.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Tests that the app leaves whatever screen is open and goes back to the welcome screen, without

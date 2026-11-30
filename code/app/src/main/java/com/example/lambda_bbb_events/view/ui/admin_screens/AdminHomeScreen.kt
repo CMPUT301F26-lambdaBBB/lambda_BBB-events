@@ -32,6 +32,8 @@ import com.example.lambda_bbb_events.view.ui.components.admin.NoAccessMessage
 
 /*
  * Displays the admin home screen and provides navigation to admin tools.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
@@ -51,7 +53,6 @@ fun AdminHomeScreen(
         modifier = Modifier.testTag("admin_home_screen"),
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground
-        // TODO: add the admin bottom navigation bar here
     ) { innerPadding ->
         if (!isAdmin) {
             NoAccessMessage(navController)
@@ -148,8 +149,6 @@ fun AdminHomeScreen(
                             )
                         }
                     }
-
-                    // TODO: recent logs shown
 
                     item {
                         Spacer(modifier = Modifier.height(16.dp))

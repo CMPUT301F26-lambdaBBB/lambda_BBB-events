@@ -22,6 +22,12 @@ import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 import java.text.SimpleDateFormat
 
+/*
+ * A preview of one conversation in the messages tab.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a conversation preview within the messaging tab.
  *

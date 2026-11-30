@@ -4,6 +4,8 @@ import com.google.firebase.firestore.Exclude
 
 /*
  * Defines the emoji reactions users leave on campsite reviews.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -23,6 +23,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
  * between active, past, and lottery reservations.
  *
  * Uses Material 3 theme colors for selected and unselected tabs.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Displays tabs with a selected index and reports the index the user selects. */

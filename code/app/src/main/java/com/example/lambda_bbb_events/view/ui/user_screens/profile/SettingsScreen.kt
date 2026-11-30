@@ -41,6 +41,8 @@ import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
  * Test tags: each row is "settings_<route>" (for example "settings_log_out"), and the
  * dialogs are "dialog_log_out" and "dialog_delete_account", with "_confirm" and "_cancel"
  * added for their buttons.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

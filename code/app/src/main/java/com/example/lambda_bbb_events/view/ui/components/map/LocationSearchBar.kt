@@ -59,6 +59,8 @@ import java.util.UUID
 
 /*
  * Provides a search bar that recommends places while the user types.
+ *
+ * Outstanding issues: None known.
  */
 
 /** How long typing must pause before searching, so that not every letter is a request. */

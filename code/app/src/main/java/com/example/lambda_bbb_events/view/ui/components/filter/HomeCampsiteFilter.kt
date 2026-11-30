@@ -1,7 +1,6 @@
 
 package com.example.lambda_bbb_events.view.ui.components.filter
 
-import RangePicker
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,13 +11,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.CampsiteController
+import com.example.lambda_bbb_events.controller.campsite.CampsiteController
 import com.example.lambda_bbb_events.model.campsite.SearchArea
 import com.example.lambda_bbb_events.view.ui.components.map.AreaMap
 import java.util.Locale
 import com.example.lambda_bbb_events.model.formatting.parseDateOrNull
 import com.example.lambda_bbb_events.view.ui.components.rating.PickRatingStars
 import com.example.lambda_bbb_events.view.ui.components.calendar.DatePickerField
+import com.example.lambda_bbb_events.view.ui.components.common.RangePicker
 import com.example.lambda_bbb_events.view.ui.components.common.FormTextField
 import com.example.lambda_bbb_events.view.ui.components.common.closestStops
 import kotlin.math.roundToInt
@@ -26,6 +26,8 @@ import kotlin.math.roundToInt
 /*
  * Provides filtering campsites by date, location,
  * guest capacity, and minimum rating.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

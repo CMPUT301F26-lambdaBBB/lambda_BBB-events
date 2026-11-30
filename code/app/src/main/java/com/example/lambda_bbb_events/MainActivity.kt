@@ -21,15 +21,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.lambda_bbb_events.controller.AdminLogController
+import com.example.lambda_bbb_events.controller.admin.AdminLogController
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.CampsiteController
-import com.example.lambda_bbb_events.controller.LotteryController
-import com.example.lambda_bbb_events.controller.ReservationController
-import com.example.lambda_bbb_events.controller.ReviewController
-import com.example.lambda_bbb_events.controller.UserController
-import com.example.lambda_bbb_events.controller.WaitlistEntryController
-import com.example.lambda_bbb_events.controller.NotificationController
+import com.example.lambda_bbb_events.controller.campsite.CampsiteController
+import com.example.lambda_bbb_events.controller.lottery.LotteryController
+import com.example.lambda_bbb_events.controller.reservation.ReservationController
+import com.example.lambda_bbb_events.controller.review.ReviewController
+import com.example.lambda_bbb_events.controller.user.UserController
+import com.example.lambda_bbb_events.controller.lottery.WaitlistEntryController
+import com.example.lambda_bbb_events.controller.notification.NotificationController
 import com.example.lambda_bbb_events.model.local.LocalDatabase
 import com.example.lambda_bbb_events.model.local.SqliteNotificationLogStore
 import com.example.lambda_bbb_events.model.local.SharedPreferencesSessionStore
@@ -63,6 +63,8 @@ import kotlinx.coroutines.delay
  * Defines the application's main Android activity.
  * Initializes repositories and controllers, retrieves
  * the device identifier, and launches the Compose UI.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

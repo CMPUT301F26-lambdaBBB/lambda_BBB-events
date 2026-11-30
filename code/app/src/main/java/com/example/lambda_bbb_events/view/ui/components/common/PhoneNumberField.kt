@@ -42,6 +42,8 @@ import com.example.lambda_bbb_events.model.formatting.maxLocalNumberLength
 
 /*
  * Defines a phone number input with a country calling code picker.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

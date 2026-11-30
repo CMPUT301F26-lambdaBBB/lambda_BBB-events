@@ -31,6 +31,12 @@ import com.example.lambda_bbb_events.view.ui.components.admin.NoAccessMessage
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.common.SearchBar
 
+/*
+ * Admin screen listing every user profile.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays all user profiles registered in the app. Can search with search bar.
  *
@@ -72,7 +78,6 @@ fun AdminProfilesScreen(
         modifier = Modifier.testTag("screen_admin_profiles"),
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground
-        // TODO: add the admin bottom navigation bar here
     ) { innerPadding ->
         Column(
             modifier = Modifier

@@ -4,6 +4,12 @@ import androidx.navigation.NavController
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.CampsiteSection
 
+/*
+ * Opens the full list of campsites for one section, such as nearby or recently added.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Opens the expanded campsite list for a selected section.
  *

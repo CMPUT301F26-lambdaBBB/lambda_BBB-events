@@ -25,6 +25,8 @@ import java.util.Locale
  *
  * Uses Material 3 theme colors to display available,
  * unavailable, and selected dates in light and dark modes.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

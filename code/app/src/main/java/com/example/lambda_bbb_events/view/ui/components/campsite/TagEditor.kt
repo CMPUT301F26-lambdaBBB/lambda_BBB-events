@@ -31,6 +31,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 
+/*
+ * An editor for adding and removing campsite tags.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Allows users to add and remove campsite tags.
  *

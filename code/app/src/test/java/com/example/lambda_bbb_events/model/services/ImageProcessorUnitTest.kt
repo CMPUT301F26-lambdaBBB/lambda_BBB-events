@@ -4,6 +4,12 @@ import com.example.lambda_bbb_events.model.services.ImageProcessor.Companion.sam
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+/*
+ * Unit tests for ImageProcessor's resizing helpers.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies image processing helpers. */
 class ImageProcessorUnitTest {
 

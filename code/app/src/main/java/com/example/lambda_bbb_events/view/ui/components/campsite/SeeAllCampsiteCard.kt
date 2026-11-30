@@ -20,6 +20,8 @@ import com.example.lambda_bbb_events.view.ui.components.rating.formatRating
 
 /*
  * Defines a campsite card used in expanded campsite list.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

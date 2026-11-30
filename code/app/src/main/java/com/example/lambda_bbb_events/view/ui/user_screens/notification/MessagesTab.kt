@@ -20,7 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.lambda_bbb_events.controller.MessageController
+import com.example.lambda_bbb_events.controller.messaging.MessageController
 import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 import com.example.lambda_bbb_events.view.ui.components.messaging.ConversationCard
 import com.example.lambda_bbb_events.view.ui.components.notification.NotificationRow
@@ -39,6 +39,8 @@ import kotlinx.coroutines.launch
  *   is to fix the notification page so that the spacing looks right."
  * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
  *   chats per admin".
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.asSharedFlow
 
 /*
  * Receives Firebase Cloud Messaging messages and handles token updates.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

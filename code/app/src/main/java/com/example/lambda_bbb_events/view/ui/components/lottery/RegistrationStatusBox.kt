@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.dp
 
 /*
  * Defines a status box for displaying campsite registration status.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

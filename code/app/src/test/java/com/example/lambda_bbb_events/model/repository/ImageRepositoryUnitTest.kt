@@ -18,6 +18,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/*
+ * Unit tests for ImageRepository storing and reading images in chunks, with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies image repository behavior with mocked persistence. */
 class ImageRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

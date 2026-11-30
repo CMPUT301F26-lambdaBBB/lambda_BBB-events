@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 
 /*
  * Lets owners choose which part of a photo stays in view when it is cropped.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Size of the ring that marks the chosen spot. */

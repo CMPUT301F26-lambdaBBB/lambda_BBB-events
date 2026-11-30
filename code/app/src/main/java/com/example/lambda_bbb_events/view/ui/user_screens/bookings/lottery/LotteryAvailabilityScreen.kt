@@ -17,6 +17,12 @@ import com.example.lambda_bbb_events.view.ui.components.lottery.RegistrationStat
 import com.example.lambda_bbb_events.view.ui.theme.bookingStatusColors
 import java.time.LocalDate
 
+/*
+ * Screen showing a campsite's lottery and whether the user can join it.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the lottery availability for a selected campsite.
  *

@@ -9,6 +9,12 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 
+/*
+ * Unit tests for the Lottery model.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the lottery model's values and behavior. */
 class LotteryUnitTest {
     @Test

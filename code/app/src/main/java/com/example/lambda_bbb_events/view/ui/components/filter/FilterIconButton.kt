@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.dp
 
 /*
  * Defines a reusable icon button for opening search filters.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

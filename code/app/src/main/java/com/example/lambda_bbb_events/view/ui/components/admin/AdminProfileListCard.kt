@@ -30,6 +30,12 @@ import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.user.User
 import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 
+/*
+ * A card summarizing one user in the admin profile list.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a card of the user's information.
  *

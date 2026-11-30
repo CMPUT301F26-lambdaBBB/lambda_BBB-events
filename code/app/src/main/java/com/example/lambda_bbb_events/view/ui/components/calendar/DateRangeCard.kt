@@ -20,6 +20,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 
+/*
+ * A card for choosing a start and end date.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * A card asking users to select a date range.
  *

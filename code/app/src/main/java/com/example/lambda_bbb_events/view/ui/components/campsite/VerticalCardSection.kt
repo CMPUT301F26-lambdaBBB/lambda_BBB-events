@@ -18,6 +18,8 @@ import com.example.lambda_bbb_events.model.campsite.Campsite
 /*
  * Defines a vertically arranged section of campsite cards with a title and a "See All" action
  * that allows the user to see all cards in selection.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

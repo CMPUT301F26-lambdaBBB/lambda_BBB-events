@@ -10,8 +10,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.lambda_bbb_events.controller.GroupMessageResult
-import com.example.lambda_bbb_events.controller.GroupMessageSender
+import com.example.lambda_bbb_events.controller.messaging.GroupMessageResult
+import com.example.lambda_bbb_events.controller.messaging.GroupMessageSender
 import com.example.lambda_bbb_events.model.lottery.WaitlistEntry
 import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
 import com.example.lambda_bbb_events.view.ui.components.messaging.WaitlistMessageButton
@@ -21,6 +21,12 @@ import io.mockk.mockk
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+
+/*
+ * UI tests for an owner messaging their lottery's waitlist (US 02.10.01).
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Tests that a campsite owner can write one message and send it to their lottery's waitlist.

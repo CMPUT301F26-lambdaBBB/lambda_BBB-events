@@ -19,7 +19,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.lambda_bbb_events.controller.CampsiteController
+import com.example.lambda_bbb_events.controller.campsite.CampsiteController
 import com.example.lambda_bbb_events.model.campsite.CampsiteFilters
 import com.example.lambda_bbb_events.view.ui.components.filter.HomeCampsiteFilter
 import io.mockk.clearAllMocks
@@ -36,6 +36,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.LocalDate
+
+/*
+ * UI tests for the campsite filters and their effect on results (US 01.01.02).
+ *
+ * Outstanding issues: None known.
+ */
 
 /** Verifies the campsite filter controls and their effects on results. */
 @RunWith(AndroidJUnit4::class)

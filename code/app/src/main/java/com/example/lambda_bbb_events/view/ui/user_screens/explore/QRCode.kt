@@ -24,6 +24,12 @@ import com.example.lambda_bbb_events.model.services.saveBitmapToGallery
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
+/*
+ * Shows a campsite's QR code full screen, with an option to save it.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a full-screen view for a campsite's QR Code with option to download.
  *

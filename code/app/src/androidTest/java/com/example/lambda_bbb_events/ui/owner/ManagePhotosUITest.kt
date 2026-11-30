@@ -41,6 +41,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
+/*
+ * UI tests for changing a campsite's photos (US 02.01.03).
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests changing a campsite's photos from the edit campsite screen. Photos are stored by a mock,
  * and Android's photo picker is replaced, so nothing is uploaded.

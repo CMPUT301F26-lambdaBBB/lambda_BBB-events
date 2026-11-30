@@ -35,6 +35,8 @@ import kotlin.math.roundToInt
 
 /*
  * The Google version of AreaMap, using the native Maps SDK for Android.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Metres in a kilometre, for Google's circle radius. */

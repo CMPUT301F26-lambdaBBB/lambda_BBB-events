@@ -33,6 +33,12 @@ import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
+/*
+ * A card showing one review: its author, date, stars and comment.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a review: who wrote it and when, their stars, and their comment.
  *

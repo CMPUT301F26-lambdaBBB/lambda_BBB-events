@@ -1,7 +1,7 @@
 package com.example.lambda_bbb_events.view.ui.user_screens.notification
 
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.LotteryFilter
+import com.example.lambda_bbb_events.controller.lottery.LotteryFilter
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import com.example.lambda_bbb_events.model.lottery.LotteryStatus
 import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
@@ -10,6 +10,8 @@ import com.example.lambda_bbb_events.model.lottery.WaitlistStatus
  * Finds the campers a campsite owner can start a conversation with (US 02.12.01). Everyone
  * who reserves a campsite entered its lottery first, so the owner's lottery entrants include
  * everyone reserving their campsites.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Entry statuses whose campers lost their messaging access to the owner. */

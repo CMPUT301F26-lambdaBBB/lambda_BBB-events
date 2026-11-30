@@ -12,6 +12,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 
+/*
+ * Repository for the notification and message logs admins review.
+ *
+ * Outstanding issues: Message logs read every conversation and message at once, so loading them
+ * slows as messaging grows.
+ */
+
 /**
  * Repository responsible for retrieving notification and message
  * logs for the administrator.

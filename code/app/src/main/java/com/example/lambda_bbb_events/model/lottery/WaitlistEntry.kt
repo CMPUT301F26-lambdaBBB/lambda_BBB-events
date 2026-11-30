@@ -5,6 +5,8 @@ import java.util.Date
 /*
  * Defines lottery waitlist entries, participant details,
  * and possible entry statuses.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

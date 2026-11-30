@@ -20,6 +20,12 @@ import com.example.lambda_bbb_events.view.ui.components.map.LocationSearchBar
 import com.example.lambda_bbb_events.view.ui.components.map.MapMove
 import com.google.android.gms.maps.model.LatLng
 
+/*
+ * The second step of creating a campsite: choosing where it is.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * The second step of creating a campsite, for choosing where it is. The location can be
  * searched for by name or tapped on the map, and its address can then be edited.

@@ -23,6 +23,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.time.LocalDate
 
+/*
+ * UI tests for confirming campsite rules before joining a lottery (US 02.11.01).
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the rules confirmation screen and its user interactions. */
 @RunWith(AndroidJUnit4::class)
 class RuleConfirmScreenTest {

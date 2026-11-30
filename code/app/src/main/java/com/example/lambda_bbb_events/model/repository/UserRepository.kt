@@ -19,6 +19,8 @@ import kotlinx.coroutines.tasks.await
 
 /*
  * Manages user data and cached profiles using Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

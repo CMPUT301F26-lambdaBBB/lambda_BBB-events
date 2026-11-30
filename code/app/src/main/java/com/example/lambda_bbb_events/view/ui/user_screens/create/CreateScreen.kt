@@ -36,6 +36,12 @@ import com.example.lambda_bbb_events.model.services.decodePhoto
 import androidx.compose.ui.geometry.Offset
 
 
+/*
+ * Runs the three-step campsite creation form and saves the campsite and its lottery.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Coordinates the three-step campsite creation form and saves the campsite
  * and associated lottery when the owner presses Done.

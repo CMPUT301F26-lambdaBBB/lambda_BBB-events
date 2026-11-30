@@ -35,6 +35,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/*
+ * A card for one of the user's lottery entries on the lottery bookings screen.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * A card for the lottery tab in the lottery bookings screen. It shows the campsite, the
  * state of the entry (e.g. in waitlist, won, lost, etc.), when the registration ends,

@@ -14,6 +14,12 @@ import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 
+/*
+ * Unit tests for CampsiteRepository with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies campsite repository behavior with mocked persistence. */
 class CampsiteRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

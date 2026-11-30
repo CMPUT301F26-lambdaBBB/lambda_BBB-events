@@ -9,6 +9,8 @@ import androidx.core.app.NotificationManagerCompat
 
 /*
  * Creates notification channels and posts notifications through the Android push notifications.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

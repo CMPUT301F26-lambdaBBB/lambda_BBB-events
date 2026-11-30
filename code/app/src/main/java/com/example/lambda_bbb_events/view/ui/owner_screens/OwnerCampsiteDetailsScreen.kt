@@ -31,7 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.ReservationFilter
+import com.example.lambda_bbb_events.controller.reservation.ReservationFilter
 import com.example.lambda_bbb_events.model.reservation.Reservation
 import com.example.lambda_bbb_events.model.services.generateQR
 import com.example.lambda_bbb_events.view.ui.components.rating.RatingSummary
@@ -45,6 +45,8 @@ import kotlinx.coroutines.launch
 /*
  * Displays campsite details and provides management actions
  * for owners in managing lotteries.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

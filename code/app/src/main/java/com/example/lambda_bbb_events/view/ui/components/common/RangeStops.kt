@@ -4,6 +4,8 @@ import kotlin.math.abs
 
 /*
  * Matches ranges of values to the stops of a range slider.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

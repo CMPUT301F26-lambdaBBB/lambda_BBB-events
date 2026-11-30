@@ -35,6 +35,8 @@ import kotlin.coroutines.resume
 
 /*
  * Provides an interactive map for selecting campsite locations
+ *
+ * Outstanding issues: None known.
  */
 
 /**

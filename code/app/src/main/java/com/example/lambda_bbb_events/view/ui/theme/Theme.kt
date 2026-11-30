@@ -18,6 +18,8 @@ import androidx.compose.ui.platform.LocalContext
  *
  * Supports customized Coastal Blue colors
  * for both light and dark modes.
+ *
+ * Outstanding issues: None known.
  */
 
 // ========================================

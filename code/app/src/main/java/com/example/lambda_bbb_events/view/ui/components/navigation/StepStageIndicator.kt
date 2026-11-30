@@ -15,6 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+/*
+ * Shows which step of creating a campsite the owner is on.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a navigation indicator for the campsite
  * creation process.

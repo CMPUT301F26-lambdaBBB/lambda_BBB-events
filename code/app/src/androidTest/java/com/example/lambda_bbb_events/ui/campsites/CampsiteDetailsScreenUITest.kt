@@ -23,6 +23,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the campsite details screen (US 01.01.05).
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the campsite details screen and its user interactions. */
 @RunWith(AndroidJUnit4::class)
 class CampsiteDetailsScreenUITest {

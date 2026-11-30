@@ -3,6 +3,26 @@ package com.example.lambda_bbb_events.controller
 import com.example.lambda_bbb_events.model.services.FallbackPlaceSearch
 import com.example.lambda_bbb_events.model.services.ImageProcessor
 import com.example.lambda_bbb_events.model.services.PlaceSearch
+import com.example.lambda_bbb_events.controller.admin.AdminLogController
+import com.example.lambda_bbb_events.controller.admin.AdminLotteryController
+import com.example.lambda_bbb_events.controller.campsite.CampsiteController
+import com.example.lambda_bbb_events.controller.lottery.LotteryController
+import com.example.lambda_bbb_events.controller.lottery.WaitlistEntryController
+import com.example.lambda_bbb_events.controller.messaging.MessageController
+import com.example.lambda_bbb_events.controller.notification.MessageNotificationController
+import com.example.lambda_bbb_events.controller.notification.NotificationController
+import com.example.lambda_bbb_events.controller.notification.NotificationPreferenceController
+import com.example.lambda_bbb_events.controller.reservation.ReservationController
+import com.example.lambda_bbb_events.controller.review.ReviewController
+import com.example.lambda_bbb_events.controller.review.ReviewReactionController
+import com.example.lambda_bbb_events.controller.review.ReviewReplyController
+import com.example.lambda_bbb_events.controller.user.UserController
+
+/*
+ * Holds every controller the app uses, so screens receive them as one object.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Groups the application's controllers into a single container.

@@ -15,6 +15,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the list of messages an owner sent to their waitlists (US 02.10.02).
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests that a campsite owner sees the messages they sent to their lotteries' waitlists, and
  * that new ones appear without leaving the screen.

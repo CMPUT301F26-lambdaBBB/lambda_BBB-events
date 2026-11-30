@@ -14,6 +14,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/*
+ * Unit tests for WaitlistEntryRepository with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies waitlist entry repository behavior with mocked persistence. */
 class WaitlistEntryRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

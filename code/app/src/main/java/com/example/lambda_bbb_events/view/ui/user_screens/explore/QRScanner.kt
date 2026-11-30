@@ -31,6 +31,12 @@ import com.example.lambda_bbb_events.model.services.scanAndGoToPage
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigationBar
 
+/*
+ * Scans a campsite's QR code and opens its details page.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Screen that launches the QR code scanner to scan a campsite QR code and navigate to its details page.
  *

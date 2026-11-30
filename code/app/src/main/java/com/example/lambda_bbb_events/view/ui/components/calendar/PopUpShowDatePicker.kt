@@ -6,6 +6,8 @@ import java.util.Calendar
 
 /*
  * Provides a date picker dialog for selecting calendar dates.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

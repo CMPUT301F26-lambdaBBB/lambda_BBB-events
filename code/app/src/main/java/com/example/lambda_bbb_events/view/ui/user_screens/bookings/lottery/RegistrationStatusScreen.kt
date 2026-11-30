@@ -21,6 +21,12 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 
+/*
+ * Screen showing the status of the user's lottery entry.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the registration status of a waitlist entry.
  *

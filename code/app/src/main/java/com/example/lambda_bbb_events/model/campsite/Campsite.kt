@@ -4,6 +4,8 @@ import com.example.lambda_bbb_events.model.image.ImageMetaData
 
 /*
  * Defines campsite information to represent a listing for campsite
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -23,6 +23,8 @@ import java.time.LocalDate
 /*
  * Displays the lottery entry confirmation screen,
  * including campsite and reservation information.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

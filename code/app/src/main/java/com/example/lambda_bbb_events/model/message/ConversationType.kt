@@ -1,5 +1,11 @@
 package com.example.lambda_bbb_events.model.message
 
+/*
+ * The kinds of conversation: camper with campsite owner, or camper with admin.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Defines the supported conversation types.
  */

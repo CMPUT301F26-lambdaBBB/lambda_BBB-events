@@ -22,6 +22,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the bookings screens' active, past and lottery tabs (US 01.06.01, 01.06.02).
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies reservation information shown in the bookings UI. */
 @RunWith(AndroidJUnit4::class)
 class MyReservationsScreenUITest {

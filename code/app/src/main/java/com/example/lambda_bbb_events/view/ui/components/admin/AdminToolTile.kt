@@ -25,6 +25,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/*
+ * A tile for one admin tool on the admin home screen.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays an admin tool as a tile containing an icon and title.
  *

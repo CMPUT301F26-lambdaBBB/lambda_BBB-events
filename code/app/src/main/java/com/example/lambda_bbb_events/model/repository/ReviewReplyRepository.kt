@@ -10,6 +10,8 @@ import com.google.firebase.firestore.firestore
 
 /*
  * Manages replies to campsite reviews in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

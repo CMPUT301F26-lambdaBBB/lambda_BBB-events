@@ -61,7 +61,6 @@ import com.example.lambda_bbb_events.view.ui.user_screens.profile.Theme_Toggle
 import com.example.lambda_bbb_events.view.ui.user_screens.signup.LoginScreen
 import com.example.lambda_bbb_events.view.ui.user_screens.signup.RuleConfirmScreen
 import com.example.lambda_bbb_events.view.ui.user_screens.signup.SignupScreen
-import com.example.lambda_bbb_events.view.ui.user_screens.signup.Test_screen
 import com.example.lambda_bbb_events.view.ui.user_screens.signup.WelcomeScreen
 import androidx.compose.runtime.remember
 import java.time.LocalDate
@@ -87,6 +86,8 @@ import com.example.lambda_bbb_events.view.ui.user_screens.explore.SeeAllCampsite
  * campsite browsing, reservations, lotteries, and profiles.
  *
  * layout issues on smaller screens could be an issue.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
@@ -480,7 +481,6 @@ private fun MainApp(
             composable("profile") { ProfileScreen(navController, controllers) }
             composable("edit_profile") { EditProfileScreen(navController, controllers) }
             composable("settings") { Settings(navController, controllers) }
-            composable("test_nav"){ Test_screen(navController, controllers) }
             composable("theme_toggle"){ Theme_Toggle(
                 navController,
                 controllers,

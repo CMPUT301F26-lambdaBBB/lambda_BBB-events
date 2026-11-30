@@ -9,6 +9,8 @@ import com.google.firebase.firestore.firestore
 
 /*
  * Registers and saves the device's Firebase Cloud Messaging token.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

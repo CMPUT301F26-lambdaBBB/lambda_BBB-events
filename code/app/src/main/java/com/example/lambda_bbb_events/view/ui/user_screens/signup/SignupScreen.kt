@@ -34,6 +34,12 @@ import com.example.lambda_bbb_events.view.ui.components.common.PhoneNumberFieldW
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import kotlinx.coroutines.launch
 
+/*
+ * Screen for creating an account.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the account registration screen.
  *

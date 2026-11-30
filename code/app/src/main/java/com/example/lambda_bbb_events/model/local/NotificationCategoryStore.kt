@@ -5,6 +5,12 @@ import com.example.lambda_bbb_events.model.notifications.NotificationCategory
 import com.example.lambda_bbb_events.model.notifications.NotificationMode
 import java.util.concurrent.TimeUnit
 
+/*
+ * Saves each user's notification category settings on the device.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Stores notification category preferences for each user.
  *

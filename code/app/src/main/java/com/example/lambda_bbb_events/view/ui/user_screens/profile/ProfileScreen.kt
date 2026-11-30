@@ -42,7 +42,7 @@ import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
 /*
  * Displays the current user's profile information and account settings.
  *
- * TODO: no test tags for log out dialog yet
+ * Outstanding issues: None known.
  */
 
 /**

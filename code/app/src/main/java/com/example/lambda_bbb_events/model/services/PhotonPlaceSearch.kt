@@ -16,6 +16,8 @@ import java.net.URLEncoder
  *
  * Reference:
  * https://photon.komoot.io/
+ *
+ * Outstanding issues: None known.
  */
 
 private const val PHOTON_URL = "https://photon.komoot.io/api/"

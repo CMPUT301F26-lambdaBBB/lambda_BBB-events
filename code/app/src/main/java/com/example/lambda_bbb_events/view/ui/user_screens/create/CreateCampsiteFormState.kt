@@ -8,6 +8,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 
+/*
+ * The state shared by the three steps of the campsite creation form.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Shared state for the three steps of the campsite creation form.
  *

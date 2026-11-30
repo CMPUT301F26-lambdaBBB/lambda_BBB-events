@@ -15,6 +15,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.admin.LogType
 
+/*
+ * Tabs for switching between notification logs and message logs.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a segmented tab selector for the admin logs screen.
  *

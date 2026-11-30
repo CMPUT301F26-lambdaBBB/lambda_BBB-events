@@ -4,6 +4,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the in-memory store of recently viewed campsites.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the in-memory implementation of recently viewed campsite storage. */
 class InMemoryRecentlyViewedStoreUnitTest {
     private val store = InMemoryRecentlyViewedStore()

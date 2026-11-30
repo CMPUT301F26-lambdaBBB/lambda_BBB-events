@@ -38,6 +38,8 @@ import org.maplibre.geojson.Polygon
 /*
  * The OpenStreetMap version of AreaMap, drawn natively with MapLibre. The circle is a polygon
  * layer under the marker layer.
+ *
+ * Outstanding issues: None known.
  */
 
 /** The ID of the source that holds the area's circle. */

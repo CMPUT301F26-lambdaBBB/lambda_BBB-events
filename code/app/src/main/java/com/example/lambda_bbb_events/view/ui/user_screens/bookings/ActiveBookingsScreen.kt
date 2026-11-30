@@ -39,6 +39,12 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
+/*
+ * Screen listing the user's active reservations, where they can cancel one.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the user's active campsite reservations.
  *

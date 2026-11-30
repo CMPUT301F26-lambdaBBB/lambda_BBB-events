@@ -27,11 +27,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.LotteryPhase
+import com.example.lambda_bbb_events.controller.lottery.LotteryPhase
 import com.example.lambda_bbb_events.model.lottery.Lottery
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+/*
+ * A card showing an owner's lottery: its periods, winners, waitlist and phase.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * A card that shows the details of a lottery including the registration and booking

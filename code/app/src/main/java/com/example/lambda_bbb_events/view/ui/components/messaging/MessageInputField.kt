@@ -29,6 +29,12 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.view.ui.components.common.formTextFieldColors
 
+/*
+ * The text field and send button for writing a chat message.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a text input field and send button for messaging.
  *
