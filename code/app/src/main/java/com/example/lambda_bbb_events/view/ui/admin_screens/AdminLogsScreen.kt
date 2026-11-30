@@ -154,7 +154,13 @@ private fun AdminLogsContent(
     val notificationPages = controllers.adminLogs.notificationPages
     val notificationSearch = if (selectedTab == LogType.NOTIFICATION) searchQuery else ""
 
-    NotificationLogSync(controllers, refreshTrigger) { errorMessage = it }
+    var syncError by remember {
+        mutableStateOf<String?>(null)
+    }
+
+    NotificationLogSync(controllers, refreshTrigger) { syncError = it }
+
+    val shownError = errorMessage ?: syncError
 
     LaunchedEffect(
         selectedTab,
@@ -264,7 +270,7 @@ private fun AdminLogsContent(
             }
 
             // Display an error message and retry button.
-            errorMessage != null -> {
+            shownError != null -> {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -274,13 +280,14 @@ private fun AdminLogsContent(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = errorMessage.orEmpty(),
+                        text = shownError.orEmpty(),
                         color = MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.bodyMedium
                     )
 
                     TextButton(
                         onClick = {
+                            syncError = null
                             refreshTrigger++
                         }
                     ) {
@@ -344,7 +351,7 @@ private fun AdminLogsContent(
             }
         }
 
-        if (selectedTab == LogType.NOTIFICATION && errorMessage == null) {
+        if (selectedTab == LogType.NOTIFICATION && shownError == null) {
             LogPageControls(pager = notificationPages)
         }
     }

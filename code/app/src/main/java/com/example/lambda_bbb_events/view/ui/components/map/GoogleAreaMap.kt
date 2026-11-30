@@ -97,7 +97,8 @@ private fun GoogleAreaShape(area: SearchArea, color: Color) {
 
 /**
  * The Google version of [AreaMap]. The map frames the area once it loads, if one was already
- * chosen, and the resize handle is drawn over it once it is ready.
+ * chosen. The resize handle is drawn over it as soon as the map is attached, which is when taps
+ * start working, without waiting for the tiles to finish loading.
  *
  * @param area The chosen area, or `null` if none is chosen yet.
  * @param onAreaChange Called with the new area each time it is placed, moved or resized.
@@ -133,10 +134,8 @@ internal fun GoogleAreaMap(
             }
             area?.let { GoogleAreaShape(it, color) }
         }
-        if (isLoaded) {
-            key(cameraPositionState.position) {
-                AreaResizeHandle(area, projector, onAreaChange)
-            }
+        key(cameraPositionState.position) {
+            AreaResizeHandle(area, projector, onAreaChange)
         }
     }
 }
