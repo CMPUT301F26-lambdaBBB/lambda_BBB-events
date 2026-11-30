@@ -30,6 +30,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the screen showing a lottery entry's status.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests the screen showing the status of an entrant's lottery registration.
  */

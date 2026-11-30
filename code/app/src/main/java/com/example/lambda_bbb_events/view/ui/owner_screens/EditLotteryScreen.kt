@@ -44,6 +44,12 @@ import java.time.ZoneId
 import java.util.Date
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
+/*
+ * Screen where a campsite owner edits one of their lotteries.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Screen where a campsite owner can edit a lottery for their campsite.
  *

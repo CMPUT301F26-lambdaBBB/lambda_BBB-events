@@ -59,6 +59,12 @@ import com.example.lambda_bbb_events.view.ui.components.campsite.TagEditor
 import com.example.lambda_bbb_events.view.ui.components.common.FormTextFieldWithTitle
 import com.example.lambda_bbb_events.view.ui.components.common.PhotoFocusDialog
 
+/*
+ * The first step of creating a campsite: its name, description, occupancy, photos and tags.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Most digits the max occupancy can have, so the value always fits in an Int. */
 internal const val MAX_OCCUPANCY_DIGITS = 4
 

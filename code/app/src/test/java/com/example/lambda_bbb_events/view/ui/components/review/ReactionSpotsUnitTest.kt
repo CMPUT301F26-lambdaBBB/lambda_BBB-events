@@ -5,6 +5,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for where emoji reactions are placed on a review.
+ *
+ * Outstanding issues: None known.
+ */
+
 class ReactionSpotsUnitTest {
     @Test
     fun spotIsOnTheEdgeOfTheReview() {

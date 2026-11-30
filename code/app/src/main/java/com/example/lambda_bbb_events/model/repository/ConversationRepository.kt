@@ -17,6 +17,8 @@ import kotlinx.coroutines.tasks.await
 
 /*
  * Handles creating, retrieving, and observing conversations in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /*

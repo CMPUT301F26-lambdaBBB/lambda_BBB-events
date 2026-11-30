@@ -12,6 +12,8 @@ import kotlinx.coroutines.withContext
 
 /*
  * Decodes photos selected by the user into bitmaps.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

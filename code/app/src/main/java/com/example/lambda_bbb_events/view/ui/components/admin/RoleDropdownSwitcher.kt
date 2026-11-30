@@ -26,6 +26,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
+/*
+ * A dropdown for switching between the user and admin views.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a dropdown menu for the user to switch between user and admin roles.
  *

@@ -7,6 +7,8 @@ import androidx.compose.ui.graphics.Color
  *
  * Includes light theme colors, dark theme colors,
  * and booking/lottery status colors.
+ *
+ * Outstanding issues: None known.
  */
 
 // ========================================

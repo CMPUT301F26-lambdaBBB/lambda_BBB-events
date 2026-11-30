@@ -16,6 +16,12 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
+/*
+ * Unit tests for ReservationRepository with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies reservation repository behavior with mocked persistence. */
 class ReservationRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

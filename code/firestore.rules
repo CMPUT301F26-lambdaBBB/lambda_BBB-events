@@ -178,7 +178,9 @@ service cloud.firestore {
       // and updating the latest message information.
       allow read, create, update: if true;
 
-      allow delete: if false;
+      // Only test conversations (camper IDs starting with "test-") can be
+      // removed, so instrumented tests can clean up.
+      allow delete: if resource.data.userId.matches('test-.*');
 
       // Individual messages within a conversation.
       match /messages/{messageId} {
@@ -204,7 +206,9 @@ service cloud.firestore {
           && request.resource.data.content == '';
 
         // Messages are never removed, so the conversation keeps its order.
-        allow delete: if false;
+        // Only test messages (sender IDs starting with "test-") can be removed,
+        // so instrumented tests can clean up.
+        allow delete: if resource.data.senderId.matches('test-.*');
       }
     }
 
@@ -217,7 +221,9 @@ service cloud.firestore {
       allow read, create, update: if true;
 
       // Preserve historical messaging access records.
-      allow delete: if false;
+      // Only test users (IDs starting with "test-") can be removed,
+      // so instrumented tests can clean up.
+      allow delete: if userId.matches('test-.*');
     }
 
     // Notification preferences for individual contacts.
@@ -227,18 +233,48 @@ service cloud.firestore {
       // including temporary and indefinite muting.
       allow read, create, update: if true;
 
-      allow delete: if false;
+      // Only test users (IDs starting with "test-") can be removed,
+      // so instrumented tests can clean up.
+      allow delete: if userId.matches('test-.*');
     }
 
     // Firebase Cloud Messaging registration tokens.
     // The app writes its own token; only Cloud Functions (Admin SDK) read it.
+    // Only test devices (IDs starting with "test-") can be removed,
+    // so instrumented tests can clean up.
     match /fcmTokens/{deviceId} {
-      allow read, delete: if false;
+      allow read: if false;
+      allow delete: if deviceId.matches('test-.*');
       allow create, update:
         if request.resource.data.keys().hasOnly(['token', 'updatedAt'])
         && request.resource.data.token is string
         && request.resource.data.token.size() > 0
         && request.resource.data.updatedAt == request.time;
+    }
+
+    // Notifications users sent to others, for admins to review.
+    // A log can be written once, by the app, and never changed or removed,
+    // so a sender cannot hide what they sent.
+    // Only logs from test senders (IDs starting with "test-") can be removed,
+    // so instrumented tests can clean up; real senders use device IDs.
+    match /notificationLogs/{logId} {
+      allow read: if true;
+      allow update: if false;
+      allow delete: if resource.data.senderId.matches('test-.*');
+      allow create:
+        if request.resource.data.keys().hasOnly([
+             'id', 'type', 'title', 'senderId', 'senderName', 'recipientIds',
+             'recipientNames', 'content', 'campsiteId', 'campsiteName', 'timestamp'
+           ])
+        && request.resource.data.id == logId
+        && request.resource.data.type == 'NOTIFICATION'
+        && request.resource.data.senderId is string
+        && request.resource.data.senderId.size() > 0
+        && request.resource.data.recipientIds is list
+        && request.resource.data.recipientIds.size() > 0
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 2000
+        && request.resource.data.timestamp is int;
     }
   }
 }

@@ -8,6 +8,8 @@ import androidx.navigation.NavController
 
 /*
  * Provides back navigation that cannot be triggered more than once per screen.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

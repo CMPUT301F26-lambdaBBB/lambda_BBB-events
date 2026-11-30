@@ -26,6 +26,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.view.ui.components.calendar.DatePickerField
 
+/*
+ * The third step of creating a campsite: optionally setting up its first lottery.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Most digits the number of spots can have, so the value always fits in an Int. */
 internal const val MAX_SPOTS_DIGITS = 4
 

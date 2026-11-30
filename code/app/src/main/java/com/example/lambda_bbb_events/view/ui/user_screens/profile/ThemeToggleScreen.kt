@@ -14,6 +14,8 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigat
 import com.example.lambda_bbb_events.view.ui.components.profile.ChoiceToggle
 /*
 Provides togglable buttons to switch between light mode, dark mode, and Android's setting
+ *
+ * Outstanding issues: None known.
  */
 
 /**

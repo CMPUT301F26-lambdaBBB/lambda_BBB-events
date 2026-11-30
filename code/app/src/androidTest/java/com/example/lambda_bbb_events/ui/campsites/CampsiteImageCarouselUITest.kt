@@ -21,6 +21,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for moving between a campsite's photos.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests moving between a campsite's images with the carousel's Previous and Next buttons.
  */

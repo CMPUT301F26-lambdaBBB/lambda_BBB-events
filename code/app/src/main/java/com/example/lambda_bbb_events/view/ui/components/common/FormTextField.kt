@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
  *
  * Uses Material 3 colors and typography to support
  * the application's light and dark themes.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

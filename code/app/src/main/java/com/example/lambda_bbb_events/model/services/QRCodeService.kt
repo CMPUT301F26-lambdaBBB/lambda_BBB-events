@@ -16,6 +16,8 @@ import com.google.zxing.qrcode.QRCodeWriter
 
 /*
  * Defines generating and scanning QR codes to navigate to campsite details.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

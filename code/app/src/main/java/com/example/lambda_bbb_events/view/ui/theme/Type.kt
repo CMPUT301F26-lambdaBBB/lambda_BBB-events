@@ -7,6 +7,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/*
+ * The app's Material 3 text styles.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Defines the application's Material 3 typography styles.
  *

@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.notifications
 
 /*
  * Model classes for notifications.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

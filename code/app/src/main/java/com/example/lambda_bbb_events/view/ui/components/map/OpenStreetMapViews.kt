@@ -68,6 +68,8 @@ import com.google.android.gms.maps.model.LatLng as GoogleLatLng
  * marking points.
  *
  * The tile policy is at https://operations.osmfoundation.org/policies/tiles/.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Zoom used by the location picker, the same as the Google picker. */

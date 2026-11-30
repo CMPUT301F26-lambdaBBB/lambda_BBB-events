@@ -32,6 +32,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 
 
+/*
+ * A card showing the owner an entrant who booked their campsite.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * A card to display to the owner that has information of an entrant who booked a campsite.
  * It shows the entrant's profile picture, name, the reservation status, the reserved dates,

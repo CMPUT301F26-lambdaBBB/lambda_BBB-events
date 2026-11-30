@@ -10,10 +10,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.NotificationController
+import com.example.lambda_bbb_events.controller.notification.NotificationController
 import com.example.lambda_bbb_events.model.notifications.NotificationHistory
 import java.text.DateFormat
 import java.util.Date
+
+/*
+ * The tab listing the user's system notification history.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Displays the current user's system notification history.

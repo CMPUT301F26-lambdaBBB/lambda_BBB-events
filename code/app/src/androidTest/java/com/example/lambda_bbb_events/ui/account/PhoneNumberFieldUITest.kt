@@ -19,6 +19,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for choosing a country calling code for a phone number on sign up.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests picking a country calling code from the dropdown for the phone number on the sign up screen.
  */

@@ -28,6 +28,12 @@ import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.message.Message
 import java.text.SimpleDateFormat
 
+/*
+ * One chat message in a conversation.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays an individual message within a conversation.
  *

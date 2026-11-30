@@ -17,6 +17,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
+/*
+ * A dialog asking for the admin password before a user is made an admin.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a dialog that asks for the admin password before a user is made an admin. The
  * password is hidden while it is typed, and is forgotten when the dialog closes.

@@ -26,9 +26,9 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.ReviewController
-import com.example.lambda_bbb_events.controller.ReviewReactionController
-import com.example.lambda_bbb_events.controller.ReviewReplyController
+import com.example.lambda_bbb_events.controller.review.ReviewController
+import com.example.lambda_bbb_events.controller.review.ReviewReactionController
+import com.example.lambda_bbb_events.controller.review.ReviewReplyController
 import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.model.repository.ReviewReactionRepository
 import com.example.lambda_bbb_events.model.repository.ReviewReplyRepository
@@ -55,6 +55,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Date
 import kotlin.math.abs
+
+/*
+ * UI tests for writing, editing, deleting and reacting to reviews (US 01.13.01, 01.13.02).
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Tests reading, writing, editing, and deleting reviews on a campsite's page. The repository is

@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.services
 
 /*
  * Searches for places with Google, or with OpenStreetMap if Google's API key does not work.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

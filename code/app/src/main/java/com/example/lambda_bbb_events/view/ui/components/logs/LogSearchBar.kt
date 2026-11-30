@@ -14,6 +14,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/*
+ * The search bar on the admin logs screen.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a search bar for filtering administrative logs.
  *

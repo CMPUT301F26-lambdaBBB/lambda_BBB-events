@@ -28,6 +28,12 @@ import org.junit.runner.RunWith
 import androidx.navigation.NavHostController
 import com.example.lambda_bbb_events.view.ui.user_screens.explore.ExploreMapScreen
 
+/*
+ * UI tests for moving between the app's main screens with the bottom bar.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies navigation between the app's main destinations. */
 @RunWith(AndroidJUnit4::class)
 class NavigationScreenUITest {

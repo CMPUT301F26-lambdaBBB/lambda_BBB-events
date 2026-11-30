@@ -4,6 +4,8 @@ import com.example.lambda_bbb_events.model.lottery.Lottery
 
 /*
  * The function for drawing lottery winners and losers.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

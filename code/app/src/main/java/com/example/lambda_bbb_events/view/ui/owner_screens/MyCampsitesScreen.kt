@@ -38,6 +38,8 @@ import kotlinx.coroutines.launch
  * navigation for creating campsites and managing lotteries.
  *
  * Owner registration before campsite creation might need some work.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -18,6 +18,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.message.NotificationPreference
 
+/*
+ * A dialog for muting a contact's notifications for a while or indefinitely.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Represents the available notification mute options.
  *

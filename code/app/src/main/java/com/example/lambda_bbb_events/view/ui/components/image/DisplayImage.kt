@@ -16,6 +16,8 @@ import coil3.compose.AsyncImage
  * from URLs using Coil.
  *
  * Uses Material 3 theme colors for fallback content.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

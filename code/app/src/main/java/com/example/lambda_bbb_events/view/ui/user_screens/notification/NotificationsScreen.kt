@@ -8,8 +8,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
-import com.example.lambda_bbb_events.controller.MessageController
-import com.example.lambda_bbb_events.controller.NotificationPreferenceController
+import com.example.lambda_bbb_events.controller.messaging.MessageController
+import com.example.lambda_bbb_events.controller.notification.NotificationPreferenceController
 import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.model.repository.MessagingAccessRepository
 import com.example.lambda_bbb_events.model.user.User
@@ -18,7 +18,13 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.BottomNavigat
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
-import com.example.lambda_bbb_events.controller.NotificationController
+import com.example.lambda_bbb_events.controller.notification.NotificationController
+
+/*
+ * Screen with the user's conversations, notification history and notification settings.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Displays the user's conversations and notification settings.

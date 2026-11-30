@@ -23,6 +23,12 @@ import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import java.util.Locale
 
+/*
+ * A date field that opens a calendar picker.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays an editable date field with a calendar picker.
  *

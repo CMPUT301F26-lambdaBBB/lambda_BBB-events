@@ -38,6 +38,8 @@ import com.example.lambda_bbb_events.view.ui.components.filter.HomeCampsiteFilte
 
 /*
  * Displays and filters campsite listings in the admin screen.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
@@ -56,13 +58,10 @@ fun AdminCampsitesScreen(
     var query by remember { mutableStateOf(controllers.campsites.searchQuery) }
     var openFilter by remember { mutableStateOf(false) }
 
-    val results = controllers.campsites.getSearchResults()
-
     Scaffold(
         modifier = Modifier.testTag("screen_admin_campsites"),
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground
-        // TODO: add the admin bottom navigation bar here
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -127,6 +126,8 @@ fun AdminCampsitesScreen(
                     )
 
                     Spacer(modifier = Modifier.height(2.dp))
+
+                    val results = controllers.campsites.getSearchResults()
 
                     LazyColumn(
                         modifier = Modifier

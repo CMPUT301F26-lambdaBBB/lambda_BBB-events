@@ -4,6 +4,8 @@ import android.content.Context
 
 /*
  * Remembers whether the user has logged out on this device.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

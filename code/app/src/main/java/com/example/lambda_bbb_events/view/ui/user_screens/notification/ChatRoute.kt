@@ -16,6 +16,12 @@ import com.example.lambda_bbb_events.model.repository.MessageRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
+/*
+ * Loads a conversation and opens the chat screen for it.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Loads conversation information and displays the chat screen.
  *

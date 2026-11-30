@@ -5,6 +5,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for GeoPoint distances and SearchArea checks, resizing and outlines.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests [GeoPoint] distances and [SearchArea] checks, resizing, and outlines.
  */

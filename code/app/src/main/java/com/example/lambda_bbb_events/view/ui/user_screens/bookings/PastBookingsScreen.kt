@@ -21,6 +21,12 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.ui.theme.BookingsTypeBar
 import java.time.LocalDate
 
+/*
+ * Screen listing the user's past reservations.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the user's past campsite reservations.
  *

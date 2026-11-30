@@ -19,6 +19,8 @@ import java.util.Date
 
 /*
  * Manages campsite reservations in Firestore and maintains messaging eligibility.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -26,14 +26,16 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.ReviewReactionController
-import com.example.lambda_bbb_events.controller.ReviewReplyController
+import com.example.lambda_bbb_events.controller.review.ReviewReactionController
+import com.example.lambda_bbb_events.controller.review.ReviewReplyController
 import com.example.lambda_bbb_events.model.review.Review
 import com.example.lambda_bbb_events.model.user.User
 import kotlinx.coroutines.launch
 
 /*
  * Shows a campsite review with the emoji reactions around it and the replies under it.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

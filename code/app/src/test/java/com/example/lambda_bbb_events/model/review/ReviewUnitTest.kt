@@ -5,6 +5,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the Review model.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the review model's values and behavior. */
 class ReviewUnitTest {
     private val review = Review(

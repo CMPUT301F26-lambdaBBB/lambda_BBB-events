@@ -6,6 +6,8 @@ import java.time.format.DateTimeParseException
 
 /*
  * Defines campsite reservations and its details.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

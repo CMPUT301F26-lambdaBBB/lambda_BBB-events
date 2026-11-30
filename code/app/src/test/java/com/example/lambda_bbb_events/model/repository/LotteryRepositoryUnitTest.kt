@@ -26,6 +26,12 @@ import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 
+/*
+ * Unit tests for LotteryRepository with a mocked database.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies lottery repository behavior with mocked persistence. */
 class LotteryRepositoryUnitTest {
     private val db = mockk<FirebaseFirestore>()

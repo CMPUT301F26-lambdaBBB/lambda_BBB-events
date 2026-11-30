@@ -11,6 +11,8 @@ import kotlinx.coroutines.tasks.await
 
 /*
  * Image functions such as storing, retrieving and deleting metadata and chunks in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

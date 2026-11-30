@@ -35,6 +35,8 @@ import kotlin.math.roundToInt
  * Provides a map for choosing an area to filter campsites by. Tapping the map places the
  * area's centre, and dragging the handle on its edge resizes it. The Google and OpenStreetMap
  * versions are in GoogleAreaMap.kt and OpenStreetAreaMap.kt.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Where the map looks before an area is chosen, the same place as the location picker. */

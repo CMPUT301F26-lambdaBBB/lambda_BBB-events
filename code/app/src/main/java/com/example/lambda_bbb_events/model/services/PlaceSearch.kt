@@ -14,6 +14,8 @@ import java.net.URLEncoder
  *
  * Reference:
  * https://developers.google.com/maps/documentation/places/web-service/place-autocomplete
+ *
+ * Outstanding issues: None known.
  */
 
 private const val PLACES_URL = "https://places.googleapis.com/v1/places"

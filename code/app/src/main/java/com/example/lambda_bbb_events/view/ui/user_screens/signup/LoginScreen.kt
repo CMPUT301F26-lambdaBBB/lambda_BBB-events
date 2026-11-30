@@ -34,6 +34,8 @@ import kotlinx.coroutines.launch
 
 /*
  * Lets a user log back in to the account on this device after logging out.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -21,6 +21,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/*
+ * A card summarizing one notification or message log on the admin logs screen.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays an individual notification or message log.
  *

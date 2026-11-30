@@ -41,6 +41,13 @@ import com.example.lambda_bbb_events.view.ui.components.campsite.VerticalCardSec
 import com.example.lambda_bbb_events.view.ui.components.map.CampsiteMap
 import com.example.lambda_bbb_events.view.ui.components.navigation.navigateToSeeAll
 
+/*
+ * The Explore screen's map view of campsites.
+ *
+ * Outstanding issues: The Nearby list shows every active campsite; it is not yet narrowed to
+ * campsites near the map's location.
+ */
+
 /**
  * Displays the campsite exploration screen with an interactive map.
  *
@@ -68,7 +75,6 @@ fun ExploreMapScreen(
         mutableStateOf(false)
     }
 
-    // TODO: Filter campsites based on the selected map location.
     val nearbyCampsites = controllers.campsites
         .activeCampsites.values.toList()
 

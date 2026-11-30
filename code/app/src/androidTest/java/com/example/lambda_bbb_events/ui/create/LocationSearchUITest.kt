@@ -32,6 +32,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.IOException
 
+/*
+ * UI tests for searching for a campsite's location by name.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests searching for a campsite's location by name. The search is mocked, so nothing is sent
  * to the search service.

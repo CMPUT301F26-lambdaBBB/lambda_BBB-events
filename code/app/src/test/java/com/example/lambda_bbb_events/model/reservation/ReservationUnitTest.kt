@@ -5,6 +5,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the Reservation model.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the reservation model's values and behavior. */
 class ReservationUnitTest {
     @Test

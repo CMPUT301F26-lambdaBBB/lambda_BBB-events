@@ -31,6 +31,8 @@ import com.example.lambda_bbb_events.view.ui.components.common.ProfilePicture
  *   top area and the fact you can't press enter to send a message and also because the profile
  *   photo isn't shown."
  * - "Can you make sure the new messages stuff follows the previous app layouts."
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -24,6 +24,8 @@ import kotlin.math.roundToInt
 
 /*
  * Shows the emoji reactions around a campsite review, and the tray to pick one.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

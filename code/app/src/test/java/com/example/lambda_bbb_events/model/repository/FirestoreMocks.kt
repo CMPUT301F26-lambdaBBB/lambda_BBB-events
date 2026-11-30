@@ -15,6 +15,8 @@ import io.mockk.slot
 
 /*
  * Shared helpers for unit testing repositories against a mocked Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

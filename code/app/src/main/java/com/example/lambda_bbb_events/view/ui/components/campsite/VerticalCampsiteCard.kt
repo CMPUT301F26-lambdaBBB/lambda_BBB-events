@@ -35,6 +35,8 @@ import com.example.lambda_bbb_events.view.ui.components.common.THUMBNAIL_WIDTH
 
 /*
  * Defines a clickable campsite card.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

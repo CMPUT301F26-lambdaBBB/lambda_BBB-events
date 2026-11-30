@@ -16,6 +16,8 @@ import kotlinx.coroutines.tasks.await
 /*
  * Manages waitlist entries in Firestore using the repository pattern.
  *
+ *
+ * Outstanding issues: None known.
  */
 
 

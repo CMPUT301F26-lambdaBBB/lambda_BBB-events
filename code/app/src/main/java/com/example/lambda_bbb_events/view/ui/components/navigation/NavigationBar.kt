@@ -36,6 +36,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
  * and Profile screens.
  *
  * Uses the application's Material 3 theme.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

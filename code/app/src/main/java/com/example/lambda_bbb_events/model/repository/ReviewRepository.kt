@@ -14,6 +14,8 @@ import kotlin.math.roundToInt
 
 /*
  * Manages campsite reviews in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.asSharedFlow
 
 /*
  * Receives Firebase Cloud Messaging messages and handles token updates.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
@@ -32,10 +34,15 @@ class FirebaseNotificationService : FirebaseMessagingService() {
     /**
      * Handles an incoming Firebase Cloud Messaging message.
      *
+     * Chat message pushes are skipped, since this only runs while the app is open and
+     * [IncomingMessageListener] already notifies about chat messages then.
+     *
      * @param message The message received from Firebase.
      */
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
+
+        if (isChatMessage(message)) return
 
         val title = message.notification?.title
             ?: message.data["title"]
@@ -54,6 +61,16 @@ class FirebaseNotificationService : FirebaseMessagingService() {
 
         Log.d("FCM", "Notification received")
     }
+
+    /**
+     * Whether [message] is a push for a new chat message, which the `notifyNewChatMessage`
+     * Cloud Function marks with `type` = `chat`.
+     *
+     * @param message The message received from Firebase.
+     * @return `true` for chat message pushes.
+     */
+    private fun isChatMessage(message: RemoteMessage): Boolean =
+        message.data["type"] == "chat"
 
     /**
      * Saves the new Firebase Cloud Messaging registration token.

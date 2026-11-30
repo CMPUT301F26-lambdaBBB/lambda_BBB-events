@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.user
 
 /*
  * Defines user model roles
+ *
+ * Outstanding issues: None known.
  */
 
 

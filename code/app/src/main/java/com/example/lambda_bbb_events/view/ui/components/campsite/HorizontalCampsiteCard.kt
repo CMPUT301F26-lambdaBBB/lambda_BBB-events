@@ -33,6 +33,8 @@ import com.example.lambda_bbb_events.view.ui.components.common.ImageFraming
 
 /*
  * Defines a compact campsite card for horizontally scrolling lists.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

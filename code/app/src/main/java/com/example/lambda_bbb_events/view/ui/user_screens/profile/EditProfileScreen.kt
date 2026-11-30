@@ -55,6 +55,8 @@ import java.util.UUID
 
 /*
  * Provides a screen for editing the current user's profile.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

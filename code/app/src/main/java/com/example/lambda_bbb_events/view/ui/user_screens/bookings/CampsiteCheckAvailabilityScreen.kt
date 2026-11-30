@@ -33,8 +33,8 @@ import androidx.compose.ui.draw.clip
  * Allows users to select campsite reservation dates
  * and guest counts before registration.
  *
- * TODO: Integrate the campsite's availability schedule
- * into calendar selection and reservation validation.
+ * Outstanding issues: The calendar does not mark the campsite's unavailable dates yet, so
+ * every date can be picked here.
  */
 
 /**

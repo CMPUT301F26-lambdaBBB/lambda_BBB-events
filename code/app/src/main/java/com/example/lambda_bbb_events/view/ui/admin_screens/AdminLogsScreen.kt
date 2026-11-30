@@ -19,12 +19,16 @@ import com.example.lambda_bbb_events.model.user.UserRole
 import com.example.lambda_bbb_events.view.ui.components.admin.NoAccessMessage
 import com.example.lambda_bbb_events.view.ui.components.logs.AdminLogCard
 import com.example.lambda_bbb_events.view.ui.components.logs.AdminLogDialog
+import com.example.lambda_bbb_events.view.ui.components.logs.LogPageControls
+import com.example.lambda_bbb_events.view.ui.components.logs.NotificationLogSync
 import com.example.lambda_bbb_events.view.ui.components.logs.LogSearchBar
 import com.example.lambda_bbb_events.view.ui.components.logs.LogTabSelector
 import kotlinx.coroutines.CancellationException
 
 /*
  * Displays administrative notification and message logs.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
@@ -147,14 +151,24 @@ private fun AdminLogsContent(
 
     // Retrieve logs when the selected tab changes
     // or the administrator requests a retry.
-    LaunchedEffect(selectedTab, refreshTrigger) {
+    val notificationPages = controllers.adminLogs.notificationPages
+    val notificationSearch = if (selectedTab == LogType.NOTIFICATION) searchQuery else ""
 
-        isLoading = true
+    NotificationLogSync(controllers, refreshTrigger) { errorMessage = it }
+
+    LaunchedEffect(
+        selectedTab,
+        refreshTrigger,
+        notificationPages.pageIndex,
+        notificationSearch,
+        controllers.adminLogs.syncedCount
+    ) {
+
+        isLoading = logs.isEmpty()
         errorMessage = null
-        logs = emptyList()
 
         try {
-            logs = controllers.adminLogs.getLogs(selectedTab)
+            logs = controllers.adminLogs.getLogs(selectedTab, notificationSearch)
 
         } catch (e: CancellationException) {
             throw e
@@ -202,7 +216,7 @@ private fun AdminLogsContent(
             logs = resolvedLogs.filter {
                 it.type == selectedTab
             },
-            query = searchQuery
+            query = searchQuery.takeIf { selectedTab == LogType.MESSAGE }.orEmpty()
         )
     }
 
@@ -231,6 +245,7 @@ private fun AdminLogsContent(
             searchQuery = searchQuery,
             onSearchQueryChange = {
                 searchQuery = it
+                notificationPages.reset()
             }
         )
 
@@ -327,6 +342,10 @@ private fun AdminLogsContent(
                     }
                 }
             }
+        }
+
+        if (selectedTab == LogType.NOTIFICATION && errorMessage == null) {
+            LogPageControls(pager = notificationPages)
         }
     }
 

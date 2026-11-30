@@ -2,8 +2,8 @@ package com.example.lambda_bbb_events.model.services
 
 import android.content.Context
 import android.util.Log
-import com.example.lambda_bbb_events.controller.MessageController
-import com.example.lambda_bbb_events.controller.MessageNotificationController
+import com.example.lambda_bbb_events.controller.messaging.MessageController
+import com.example.lambda_bbb_events.controller.notification.MessageNotificationController
 import com.example.lambda_bbb_events.model.message.Conversation
 import com.example.lambda_bbb_events.model.message.Message
 import com.google.firebase.Firebase
@@ -23,6 +23,8 @@ import kotlinx.coroutines.launch
 
 /*
  * Listens for incoming chat messages and triggers Android notifications.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -21,6 +21,8 @@ import java.util.Date
 
 /*
  * Manages lottery and waitlist data in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

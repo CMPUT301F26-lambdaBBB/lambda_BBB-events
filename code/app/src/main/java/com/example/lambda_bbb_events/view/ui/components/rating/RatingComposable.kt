@@ -28,6 +28,8 @@ import kotlin.math.roundToInt
  * review counts, and selecting star ratings.
  *
  * Uses the application's Material 3 theme.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

@@ -52,6 +52,8 @@ import kotlinx.coroutines.flow.filter
  *
  * Reference:
  * https://developers.google.com/maps/documentation/android-sdk/maps-compose
+ *
+ * Outstanding issues: None known.
  */
 
 /** Zoom used by the location picker, the same as the OpenStreetMap picker. */

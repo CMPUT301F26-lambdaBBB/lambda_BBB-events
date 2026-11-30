@@ -8,6 +8,12 @@ import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 
+/*
+ * Saves each user's notification history on the device.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Stores notification history locally for each user.
  *

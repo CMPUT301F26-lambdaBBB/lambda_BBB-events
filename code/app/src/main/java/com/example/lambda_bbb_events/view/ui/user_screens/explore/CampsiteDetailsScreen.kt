@@ -36,6 +36,8 @@ import com.example.lambda_bbb_events.view.ui.components.map.CampsiteMap
 /*
  * Displays campsite information, including ratings, location,
  * tags, description, and reservation availability.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

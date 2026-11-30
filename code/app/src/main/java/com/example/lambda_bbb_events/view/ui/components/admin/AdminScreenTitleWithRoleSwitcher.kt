@@ -16,6 +16,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
+/*
+ * The admin screens' title bar, with the role switcher and notifications button.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays the role switcher, title and the notifications button.
  *

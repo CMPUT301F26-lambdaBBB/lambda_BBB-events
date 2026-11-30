@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.user
 
 /*
  * Defines owner within the user model.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

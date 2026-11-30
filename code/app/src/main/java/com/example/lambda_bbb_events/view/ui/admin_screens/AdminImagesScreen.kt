@@ -49,6 +49,8 @@ import com.example.lambda_bbb_events.view.ui.components.profile.ShowAlertDialog
 import kotlinx.coroutines.launch
 /*
  * Displays and manages campsite and user images for administrator moderation.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
@@ -160,7 +162,6 @@ fun AdminImagesScreen(
         modifier = Modifier.testTag("screen_admin_images"),
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground
-        // TODO: add the admin bottom navigation bar here
     ) { innerPadding ->
         Column(
             modifier = Modifier

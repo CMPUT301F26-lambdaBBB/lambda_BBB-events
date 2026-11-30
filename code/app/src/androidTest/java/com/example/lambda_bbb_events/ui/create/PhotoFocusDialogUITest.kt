@@ -18,6 +18,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for choosing which part of a photo stays in view when cropped.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests choosing the part of a photo that stays in view when it is cropped.
  */

@@ -35,6 +35,12 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import kotlinx.coroutines.launch
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
+/*
+ * Screen where a campsite owner creates a lottery for one of their campsites.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Screen where a campsite owner can create a lottery for their campsite.
  *

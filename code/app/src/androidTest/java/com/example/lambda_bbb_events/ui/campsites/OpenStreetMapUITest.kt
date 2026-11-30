@@ -24,6 +24,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the OpenStreetMap maps drawn by MapLibre.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests the native OpenStreetMap maps drawn by MapLibre.
  */

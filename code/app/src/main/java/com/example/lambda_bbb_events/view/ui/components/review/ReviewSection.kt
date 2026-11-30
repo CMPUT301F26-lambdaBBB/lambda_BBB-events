@@ -24,6 +24,12 @@ import com.example.lambda_bbb_events.model.review.Review
 import com.example.lambda_bbb_events.view.ui.components.profile.ShowAlertDialog
 import kotlinx.coroutines.launch
 
+/*
+ * The reviews section of a campsite's page, with reactions, replies and the review form.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** How many reviews are shown before the rest are asked for. */
 private const val REVIEWS_SHOWN_AT_FIRST = 3
 

@@ -12,6 +12,8 @@ import kotlinx.coroutines.tasks.await
 
 /*
  * Provides common Firestore operations and caching for repository subclasses.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

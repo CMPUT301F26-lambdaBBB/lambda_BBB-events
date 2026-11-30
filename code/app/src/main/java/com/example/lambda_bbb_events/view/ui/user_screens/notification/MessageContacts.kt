@@ -20,6 +20,8 @@ import com.example.lambda_bbb_events.model.user.UserRole
  *   is to fix the notification page so that the spacing looks right."
  * - Answers chosen when the AI asked how to do this: "Merge repeated contacts" and "Separate
  *   chats per admin".
+ *
+ * Outstanding issues: None known.
  */
 
 /**

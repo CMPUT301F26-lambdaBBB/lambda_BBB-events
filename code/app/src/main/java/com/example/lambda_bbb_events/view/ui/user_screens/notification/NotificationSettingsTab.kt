@@ -13,8 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.NotificationController
-import com.example.lambda_bbb_events.controller.NotificationPreferenceController
+import com.example.lambda_bbb_events.controller.notification.NotificationController
+import com.example.lambda_bbb_events.controller.notification.NotificationPreferenceController
 import com.example.lambda_bbb_events.model.message.NotificationPreference
 import com.example.lambda_bbb_events.model.notifications.NotificationCategory
 import com.example.lambda_bbb_events.model.notifications.NotificationMode
@@ -25,6 +25,12 @@ import com.example.lambda_bbb_events.view.ui.components.notification.Notificatio
 import com.example.lambda_bbb_events.view.ui.components.notification.NotificationSectionHeader
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+
+/*
+ * The notification settings tab, organized by people and by notification category.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Displays notification settings organized by people

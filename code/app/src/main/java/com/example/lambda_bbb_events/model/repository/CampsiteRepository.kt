@@ -15,6 +15,8 @@ import java.time.LocalDate
 
 /*
  * Defines Firestore campsite data models and handles campsite data conversion and storage.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

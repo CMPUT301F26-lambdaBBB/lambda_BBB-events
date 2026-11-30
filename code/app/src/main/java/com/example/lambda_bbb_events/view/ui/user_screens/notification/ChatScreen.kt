@@ -11,7 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.MessageController
+import com.example.lambda_bbb_events.controller.messaging.MessageController
 import com.example.lambda_bbb_events.model.message.Message
 import com.example.lambda_bbb_events.view.ui.components.profile.ShowAlertDialog
 import androidx.navigation.NavController
@@ -21,6 +21,13 @@ import com.example.lambda_bbb_events.view.ui.components.messaging.MessageBubble
 import com.example.lambda_bbb_events.view.ui.components.messaging.MessageInputField
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+
+/*
+ * Screen showing a conversation's messages, where its participants can send and delete
+ * messages.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Displays messages belonging to a conversation and allows

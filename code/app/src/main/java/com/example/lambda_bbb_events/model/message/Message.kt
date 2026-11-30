@@ -3,6 +3,8 @@ package com.example.lambda_bbb_events.model.message
 import com.google.firebase.Timestamp
 /*
  * Defines messages exchanged between users, campsite owners, and administrators.
+ *
+ * Outstanding issues: None known.
  */
 
 //Reference:

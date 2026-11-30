@@ -61,6 +61,12 @@ import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackA
 import com.example.lambda_bbb_events.view.ui.components.profile.ShowAlertDialog
 import kotlinx.coroutines.launch
 
+/*
+ * Admin screen for one user's profile, where an admin can message, promote or remove them.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a user's profile to an admin, who can message the user, promote them to admin,
  * or remove them. Promoting and removing ask for confirmation first, and every action shows
@@ -125,7 +131,6 @@ fun AdminProfileDetailsScreen(
         modifier = Modifier.testTag("screen_admin_profile_details"),
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground
-        // TODO: add the admin bottom navigation bar here
     ) { innerPadding ->
         Column(
             modifier = Modifier

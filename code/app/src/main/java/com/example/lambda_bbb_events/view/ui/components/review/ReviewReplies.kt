@@ -31,6 +31,8 @@ import kotlinx.coroutines.launch
 
 /*
  * Shows the replies under a campsite review, and the box to write one.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

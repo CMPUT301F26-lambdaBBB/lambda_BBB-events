@@ -40,6 +40,12 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import com.example.lambda_bbb_events.view.ui.components.lottery.formatDateRange
 import kotlinx.coroutines.launch
 
+/*
+ * Screen where an owner accepts or declines lotteries other owners added their campsites to.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Screen where an owner accepts or declines multiple campsite lotteries that other
  * owners added their campsites to. Declining cancels the whole lottery.

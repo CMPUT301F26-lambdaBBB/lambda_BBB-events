@@ -22,7 +22,7 @@ import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 import java.time.YearMonth
 import com.example.lambda_bbb_events.view.ui.components.common.CampsiteThumbnail
 import androidx.compose.ui.draw.clip
-import com.example.lambda_bbb_events.controller.ReservationFilter
+import com.example.lambda_bbb_events.controller.reservation.ReservationFilter
 import com.example.lambda_bbb_events.model.reservation.Reservation
 import com.example.lambda_bbb_events.model.reservation.ReservationStatus
 import com.example.lambda_bbb_events.model.user.User
@@ -31,19 +31,14 @@ import kotlinx.coroutines.launch
 
 
 /*
- * Allows users to select campsite reservation dates
- * and guest counts before registration.
+ * Screen showing a campsite owner their campsite's booked dates and the entrants who booked
+ * them.
  *
- * TODO: Integrate the campsite's availability schedule
- * into calendar selection and reservation validation.
+ * Outstanding issues: None known.
  */
 
 /**
- * Displays campsite information and a form for selecting
- * reservation dates and guest count.
- *
- * Navigates to the registration status screen when the
- * entered dates and guest count pass validation.
+ * Displays a campsite's details, its booked dates, and the entrants who have booked it.
  *
  * @param navController Handles screen navigation.
  * @param controllers Retrieves campsite information.

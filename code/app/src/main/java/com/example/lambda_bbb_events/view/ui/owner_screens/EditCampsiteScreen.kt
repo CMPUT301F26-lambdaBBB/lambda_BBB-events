@@ -39,7 +39,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.CampsitePhotoController
+import com.example.lambda_bbb_events.controller.campsite.CampsitePhotoController
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.view.ui.components.campsite.PhotoManager
 import com.example.lambda_bbb_events.view.ui.components.campsite.TagEditor
@@ -58,6 +58,8 @@ import kotlinx.coroutines.launch
 /*
  * Provides a screen for editing campsite details.
  * Allows owners to save changes or cancel editing.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

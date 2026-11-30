@@ -5,6 +5,12 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.util.Date
 
+/*
+ * Unit tests for the WaitlistEntry model.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies the waitlist entry model's values and behavior. */
 class WaitlistEntryUnitTest {
     @Test

@@ -5,6 +5,8 @@ import kotlin.random.Random
 
 /*
  * Works out where emoji reactions sit around the edge of a review card.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

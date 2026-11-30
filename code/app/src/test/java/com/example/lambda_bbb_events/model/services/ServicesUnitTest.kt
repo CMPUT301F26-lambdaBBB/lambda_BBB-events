@@ -11,6 +11,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/*
+ * Unit tests for the lottery draw and other service helpers.
+ *
+ * Outstanding issues: None known.
+ */
+
 /** Verifies application service helpers. */
 class ServicesUnitTest {
 

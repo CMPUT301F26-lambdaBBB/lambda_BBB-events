@@ -14,6 +14,8 @@ import org.junit.Test
  * - "Also please clean up a database and offer a way for users to delete messages with a message
  *   deleted plus. Show also that messages are active."
  * - "So to clarify I want to allow users and admins to remove messages."
+ *
+ * Outstanding issues: None known.
  */
 
 /** Verifies the message model's values and behavior. */

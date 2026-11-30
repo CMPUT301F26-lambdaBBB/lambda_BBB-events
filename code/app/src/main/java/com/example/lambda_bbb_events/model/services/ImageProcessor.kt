@@ -14,6 +14,12 @@ import com.example.lambda_bbb_events.model.repository.ImageRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/*
+ * Resizes and compresses images for storage, and decodes them for display.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Prepares images for storage and loads them back for display.
  *

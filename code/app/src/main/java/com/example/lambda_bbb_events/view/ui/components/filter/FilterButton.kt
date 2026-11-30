@@ -16,6 +16,8 @@ import androidx.compose.ui.unit.dp
  * Defines a reusable filter button for opening search filters.
  *
  * Uses the application's Material 3 theme.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

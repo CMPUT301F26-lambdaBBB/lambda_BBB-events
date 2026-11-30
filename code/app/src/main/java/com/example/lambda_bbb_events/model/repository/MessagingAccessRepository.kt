@@ -8,6 +8,8 @@ import com.google.firebase.firestore.firestore
 
 /*
  * Manages a user's campsite messaging access records in Firestore.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

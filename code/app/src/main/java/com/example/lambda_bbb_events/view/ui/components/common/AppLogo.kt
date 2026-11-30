@@ -12,6 +12,8 @@ import com.example.lambda_bbb_events.R
 
 /*
  * Displays the Lambda Camping app logo.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

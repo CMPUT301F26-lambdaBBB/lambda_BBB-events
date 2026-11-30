@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.notifications
 
 /*
  * Defines notification categories and delivery modes.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

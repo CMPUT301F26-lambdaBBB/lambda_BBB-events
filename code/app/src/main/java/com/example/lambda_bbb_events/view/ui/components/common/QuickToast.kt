@@ -5,6 +5,8 @@ import android.content.Context
 
 /*
 * Quick function for toast pop-up that has the ability to update current toast on screen as well
+*
+* Outstanding issues: None known.
 */
 
 /** Toast currently displayed on screen, defaults to null*/

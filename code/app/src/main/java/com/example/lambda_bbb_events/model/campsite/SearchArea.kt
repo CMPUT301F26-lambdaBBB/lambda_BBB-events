@@ -9,6 +9,8 @@ import kotlin.math.sqrt
 
 /*
  * Describes a circle on the map that campsites can be filtered by.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

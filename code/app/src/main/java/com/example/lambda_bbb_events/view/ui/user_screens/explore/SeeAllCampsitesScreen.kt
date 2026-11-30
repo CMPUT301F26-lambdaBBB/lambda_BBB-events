@@ -14,6 +14,12 @@ import com.example.lambda_bbb_events.model.campsite.Campsite
 import com.example.lambda_bbb_events.view.ui.components.campsite.SeeAllCampsiteCard
 import com.example.lambda_bbb_events.view.ui.components.common.ScreenTitle
 
+/*
+ * Screen listing every campsite in one section.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays all campsites belonging to a selected section.
  *

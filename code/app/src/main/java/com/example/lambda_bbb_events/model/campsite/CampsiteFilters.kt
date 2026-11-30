@@ -9,6 +9,8 @@ import java.util.Date
 /*
  * Defines filters for browsing campsites and checks campsite availability
  * through lotteries.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

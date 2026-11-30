@@ -24,11 +24,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.lambda_bbb_events.controller.AdminLotteryController
+import com.example.lambda_bbb_events.controller.admin.AdminLotteryController
 import kotlinx.coroutines.launch
 
 /*
  * Allows administrators to manually run all lotteries after confirmation.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Logcat tag for run-lotteries failures. */

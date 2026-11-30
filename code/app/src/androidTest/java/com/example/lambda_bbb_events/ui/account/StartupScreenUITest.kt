@@ -20,6 +20,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/*
+ * UI tests for the loading and welcome screens shown when the app starts.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Tests the screens shown when the app starts, before the main app: the loading screen
  * while the account is checked, and sign up for devices without an account.

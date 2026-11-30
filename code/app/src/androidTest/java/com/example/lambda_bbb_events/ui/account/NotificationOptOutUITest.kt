@@ -14,7 +14,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.lambda_bbb_events.LambdaEventsApp
 import com.example.lambda_bbb_events.controller.AppControllers
-import com.example.lambda_bbb_events.controller.UserController
+import com.example.lambda_bbb_events.controller.user.UserController
 import com.example.lambda_bbb_events.model.repository.UserRepository
 import com.example.lambda_bbb_events.model.user.Entrant
 import io.mockk.clearAllMocks
@@ -27,6 +27,12 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+
+/*
+ * UI tests for opting out of and back in to notifications (US 01.10.01).
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Tests that an entrant can opt out of, and back in to, notifications from the notification

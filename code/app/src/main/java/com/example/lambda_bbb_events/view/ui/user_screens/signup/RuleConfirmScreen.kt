@@ -18,15 +18,19 @@ import com.example.lambda_bbb_events.view.ui.theme.bookingStatusColors
 import java.time.LocalDate
 import com.example.lambda_bbb_events.view.ui.components.navigation.rememberBackAction
 
+/*
+ * Screen where an entrant confirms the campsite rules and lottery policies before booking.
+ *
+ * Outstanding issues: There is no dedicated message for a lottery whose registration has
+ * closed.
+ */
+
 /**
  * Displays campsite rules and lottery service policies for user confirmation.
  *
  * Users must scroll to the bottom of the rules before confirming.
  * Confirming joins the lottery and navigates to the lottery entered screen,
  * while declining returns to the previous screen.
- *
- * TODO: Display a message when lottery registration is closed.
- * TODO: Finalize the lottery service policy information.
  *
  * @param navController The [NavController] used for navigation.
  * @param controllers The [AppControllers] used to access campsite and lottery info.

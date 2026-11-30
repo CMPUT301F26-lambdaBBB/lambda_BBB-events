@@ -42,6 +42,8 @@ import com.example.lambda_bbb_events.view.ui.user_screens.explore.CampsiteSectio
  * Defines the home screen with campsite searching,
  * filtering, and featured listing sections.
  *
+ *
+ * Outstanding issues: None known.
  */
 
 /**

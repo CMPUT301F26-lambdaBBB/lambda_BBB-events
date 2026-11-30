@@ -27,9 +27,15 @@ import java.time.LocalDate
 import java.time.YearMonth
 import com.example.lambda_bbb_events.view.ui.components.common.CampsiteThumbnail
 import androidx.compose.ui.draw.clip
-import com.example.lambda_bbb_events.controller.ReservationFilter
+import com.example.lambda_bbb_events.controller.reservation.ReservationFilter
 import com.example.lambda_bbb_events.view.ui.components.campsite.VerticalCampsiteCard
 import kotlinx.coroutines.launch
+
+/*
+ * Screen where a lottery winner chooses the dates to reserve.
+ *
+ * Outstanding issues: None known.
+ */
 
 /**
  * Displays campsite information and a form for selecting their

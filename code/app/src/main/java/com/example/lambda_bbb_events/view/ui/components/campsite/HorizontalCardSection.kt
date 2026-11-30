@@ -19,6 +19,8 @@ import com.example.lambda_bbb_events.model.campsite.Campsite
 /*
  * Defines a horizontally scrollable section of campsite cards
  * with a title and a "See All" action.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

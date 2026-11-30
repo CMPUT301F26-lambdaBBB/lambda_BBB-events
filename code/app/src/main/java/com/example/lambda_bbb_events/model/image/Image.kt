@@ -2,6 +2,8 @@ package com.example.lambda_bbb_events.model.image
 
 /*
  * Stores image metadata and URLs for user-uploaded images.
+ *
+ * Outstanding issues: None known.
  */
 
 /**

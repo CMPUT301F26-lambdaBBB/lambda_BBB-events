@@ -39,8 +39,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.controller.CampsitePhotoController
-import com.example.lambda_bbb_events.controller.CampsitePhotoController.Companion.MAX_PHOTOS
+import com.example.lambda_bbb_events.controller.campsite.CampsitePhotoController
+import com.example.lambda_bbb_events.controller.campsite.CampsitePhotoController.Companion.MAX_PHOTOS
 import com.example.lambda_bbb_events.model.image.ImageMetaData
 import com.example.lambda_bbb_events.model.services.decodePhoto
 import com.example.lambda_bbb_events.view.ui.components.common.StoredImage
@@ -50,6 +50,8 @@ import kotlinx.coroutines.launch
 
 /*
  * Lets owners change the photos of their campsites.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Longest side in pixels photos are shrunk to before uploading. They are stored no larger. */

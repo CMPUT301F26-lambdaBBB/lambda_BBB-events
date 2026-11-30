@@ -30,6 +30,12 @@ import androidx.compose.ui.unit.dp
 import com.example.lambda_bbb_events.model.review.Review
 import com.example.lambda_bbb_events.view.ui.components.rating.PickRatingStars
 
+/*
+ * A form that opens in place to write or edit a review.
+ *
+ * Outstanding issues: None known.
+ */
+
 /**
  * Displays a dropdown that opens in place to write a review, or edit one that was already
  * written. Closing it by its heading keeps what was entered, so it can be opened again.

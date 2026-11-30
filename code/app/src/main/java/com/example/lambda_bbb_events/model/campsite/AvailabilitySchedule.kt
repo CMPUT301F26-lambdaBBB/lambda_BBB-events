@@ -4,6 +4,8 @@ import java.time.LocalDate
 
 /*
  * Tracks campsite availability and manages bookings across date ranges.
+ *
+ * Outstanding issues: None known.
  */
 
 /** Tracks campsite availability by date alongside the date ranges of current bookings. */

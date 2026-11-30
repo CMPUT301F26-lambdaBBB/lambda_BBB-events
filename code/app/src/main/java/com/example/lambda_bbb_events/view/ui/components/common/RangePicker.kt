@@ -1,3 +1,5 @@
+package com.example.lambda_bbb_events.view.ui.components.common
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,12 +18,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.lambda_bbb_events.view.ui.components.common.closestStops
 import kotlin.math.roundToInt
 
 /*
  * Defines a reusable range slider for selecting
  * minimum and maximum numerical values.
+ *
+ * Outstanding issues: None known.
  */
 
 /**
